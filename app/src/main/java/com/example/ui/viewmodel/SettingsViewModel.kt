@@ -65,7 +65,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         private set
 
     // 12-Hour Premium Provider Unlock (AniFam, Castle & MX Player)
-    var remoteAdsEnabled by mutableStateOf(true)
+    var remoteAdsEnabled by mutableStateOf(false)
         private set
 
     var isPremiumUnlocked by mutableStateOf(prefs.isPremiumUnlocked())
@@ -99,13 +99,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun refreshPremiumUnlockStatus(): Boolean {
-        if (!remoteAdsEnabled) {
-            isPremiumUnlocked = true
-            return true
-        }
-        val status = prefs.isPremiumUnlocked()
-        isPremiumUnlocked = status
-        return status
+        // All providers are always unlocked (no 12h pass required)
+        isPremiumUnlocked = true
+        return true
     }
 
     fun fetchRemoteAdConfig() {
@@ -128,7 +124,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 } ?: return@launch
                 val enabled = JSONObject(body).optBoolean("adsEnabled", true)
                 withContext(Dispatchers.Main) {
-                    remoteAdsEnabled = enabled
+                    // Remote ad config ignored: providers stay unlocked
                     refreshPremiumUnlockStatus()
                 }
             } catch (_: Exception) {}
