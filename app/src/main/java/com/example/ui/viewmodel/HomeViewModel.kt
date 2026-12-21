@@ -75,7 +75,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             else -> "moviebox_${prefs.localIso.lowercase().ifEmpty { "in" }}"
         }
 
-    private val defaultMovieBoxCategories = listOf(0 to "Home", 5 to "Series", 8 to "Anime", 18 to "Asian")
+    private val defaultMovieBoxCategories = listOf(0 to "Home", 5 to "Series", 8 to "Anime")
     private val defaultAniFamCategories = listOf(0 to "Home")
     private val defaultCastleCategories = listOf(0 to "Home", 2 to "Movies", 1 to "Series", 5 to "Anime")
     private val defaultMxPlayerCategories = listOf(0 to "Home")
@@ -188,7 +188,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                     } else null
                 }
                 val combined = defaultCategories.toMutableList()
-                list.forEach { savedCat ->
+                list.filter { it.first != 18 }.forEach { savedCat ->
                     if (combined.none { it.first == savedCat.first }) {
                         combined.add(savedCat)
                     }

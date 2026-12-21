@@ -1337,11 +1337,7 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
                 try {
                     val liveTvPrefs = getApplication<Application>().getSharedPreferences("livetv_prefs", android.content.Context.MODE_PRIVATE)
                     if (!liveTvPrefs.getBoolean("livetv_user_manually_set", false)) {
-                        val (tvCode, tvName, tvFlag) = if (isoUpper == "IN" || finalIso == "in") {
-                            Triple("IN_GEO", "India Geo-Locked", "🇮🇳")
-                        } else {
-                            getLiveTvInfoForIso(isoUpper)
-                        }
+                        val (tvCode, tvName, tvFlag) = Triple("IR", "Iran", "🇮🇷")
                         liveTvPrefs.edit()
                             .putString("selected_country_code", tvCode)
                             .putString("selected_country_name", tvName)
