@@ -318,27 +318,6 @@ fun HomeScreen(viewModel: MovieViewModel) {
                 }
             }
 
-            // 2. OTT Platform Icons row (MovieBox & Castle separated)
-            if (viewModel.isMovieBox) {
-                item {
-                    OttPlatformRow(
-                        platforms = TmdbOttService.movieBoxPlatforms,
-                        onPlatformClick = { platform ->
-                            selectedOttPlatform = platform
-                        }
-                    )
-                }
-            } else if (viewModel.isCastle) {
-                item {
-                    OttPlatformRow(
-                        platforms = TmdbOttService.castlePlatforms,
-                        onPlatformClick = { platform ->
-                            selectedOttPlatform = platform
-                        }
-                    )
-                }
-            }
-
             // Horizontal Category filter chips (Immediately beneath OTT Row)
             item {
                 Column(modifier = Modifier.padding(top = 16.dp)) {

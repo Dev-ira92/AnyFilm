@@ -382,15 +382,15 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
         }
     }
 
-    // Persistent country selection (Default on fresh install is India Geo-Locked)
+    // Persistent country selection (Default on fresh install is Iran)
     var selectedCountryCode by remember {
-        mutableStateOf(prefs.getString("selected_country_code", "IN_GEO") ?: "IN_GEO")
+        mutableStateOf(prefs.getString("selected_country_code", "IR") ?: "IR")
     }
     var selectedCountryName by remember {
-        mutableStateOf(prefs.getString("selected_country_name", "India Geo-Locked") ?: "India Geo-Locked")
+        mutableStateOf(prefs.getString("selected_country_name", "Iran") ?: "Iran")
     }
     var selectedCountryFlag by remember {
-        mutableStateOf(prefs.getString("selected_country_flag", "🇮🇳") ?: "🇮🇳")
+        mutableStateOf(prefs.getString("selected_country_flag", "🇮🇷") ?: "🇮🇷")
     }
 
     var channels by remember(selectedCountryCode) {

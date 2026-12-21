@@ -15,6 +15,11 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.*
@@ -164,7 +169,7 @@ fun SearchScreen(viewModel: MovieViewModel) {
     val results by viewModel.searchResults.collectAsState()
     var searchInput by remember { mutableStateOf(viewModel.searchQuery) }
     var isSearchSubmitted by remember { mutableStateOf(false) }
-    val searchListState = rememberLazyListState()
+    val searchGridState = rememberLazyListState()
 
     LaunchedEffect(viewModel.customCountryIso) {
         viewModel.loadSearchSuggestions()
@@ -173,8 +178,8 @@ fun SearchScreen(viewModel: MovieViewModel) {
     // Auto-load more results when scrolling near the bottom of search results
     val shouldLoadMore = remember {
         derivedStateOf {
-            val totalItems = searchListState.layoutInfo.totalItemsCount
-            val lastVisible = searchListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            val totalItems = searchGridState.layoutInfo.totalItemsCount
+            val lastVisible = searchGridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
             totalItems > 0 && lastVisible >= totalItems - 4
         }
     }
@@ -269,17 +274,6 @@ fun SearchScreen(viewModel: MovieViewModel) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
-                if (suggestions.isNotEmpty()) {
-                    item {
-                        Text(
-                            text = if (searchInput.isEmpty()) "Trending Searches" else "Suggestions",
-                            color = TextPrimary,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(bottom = 8.dp)
-                        )
-                    }
-                }
                 
                 itemsIndexed(suggestions) { index, suggestion ->
                     Row(
@@ -295,37 +289,21 @@ fun SearchScreen(viewModel: MovieViewModel) {
                             .padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (searchInput.isEmpty()) {
-                            Text(
-                                text = "${index + 1}",
-                                color = if (index < 3) CinematicRed else TextSecondary,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp,
-                                modifier = Modifier.width(32.dp)
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Filled.Search,
-                                contentDescription = "Suggestion",
-                                tint = TextSecondary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                        }
+                        Icon(
+                            imageVector = Icons.Filled.Search,
+                            contentDescription = "Suggestion",
+                            tint = TextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+
                         Text(
                             text = suggestion,
                             color = TextPrimary,
                             fontSize = 14.sp,
                             modifier = Modifier.weight(1f)
                         )
-                        if (searchInput.isEmpty()) {
-                            Icon(
-                                imageVector = Icons.Filled.TrendingUp,
-                                contentDescription = "Trending",
-                                tint = if (index < 3) CinematicRed else TextSecondary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
+
                     }
                 }
             }
@@ -338,68 +316,27 @@ fun SearchScreen(viewModel: MovieViewModel) {
                 }
             }
         } else {
-            LazyColumn(
-                state = searchListState,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                state = searchGridState,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                contentPadding = PaddingValues(bottom = 80.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(results) { movie ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                focusManager.clearFocus()
-                                viewModel.selectSubject(movie)
-                            }
-                            .background(ObsidianCard, RoundedCornerShape(8.dp))
-                            .padding(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    MovieGridItem(
+                        movie = movie,
+                        modifier = Modifier.fillMaxWidth(),
+                        titleMaxLines = 2
                     ) {
-                        val searchThumb = androidx.compose.runtime.remember(movie.poster) {
-                            com.example.util.ImageOptimizer.getOptimalUrl(movie.poster, 180)
-                        }
-                        AsyncImage(
-                            model = searchThumb,
-                            contentDescription = movie.name,
-                            contentScale = ContentScale.Crop,
-                            placeholder = androidx.compose.ui.graphics.painter.ColorPainter(com.example.util.ImageOptimizer.parseAverageHue(movie.averageHue, androidx.compose.ui.graphics.Color.DarkGray)),
-                            error = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.DarkGray),
-                            modifier = Modifier
-                                .size(width = 60.dp, height = 90.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                        )
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(movie.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            if (movie.genres.isNotEmpty()) {
-                                Text(movie.genres.joinToString(", "), fontSize = 13.sp, color = TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (!movie.rating.isNullOrBlank() && movie.rating != "Not available") {
-                                    Icon(Icons.Filled.Star, contentDescription = "Rating", tint = AccentAmber, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(movie.rating, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                }
-                                Text(movie.year ?: "", fontSize = 12.sp, color = TextSecondary)
-                                if (movie.isTvShow) {
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Box(
-                                        modifier = Modifier
-                                            .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(3.dp))
-                                            .padding(horizontal = 4.dp, vertical = 1.dp)
-                                    ) {
-                                        Text("TV", fontSize = 10.sp, color = TextSecondary, fontWeight = FontWeight.Bold)
-                                    }
-                                }
-                            }
-                        }
+                        focusManager.clearFocus()
+                        viewModel.selectSubject(movie)
                     }
                 }
 
                 if (viewModel.isSearchLoadingMore) {
-                    item {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
