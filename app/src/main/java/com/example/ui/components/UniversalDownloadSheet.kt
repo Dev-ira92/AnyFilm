@@ -1,4 +1,5 @@
 package com.example.ui.components
+import com.example.util.tr
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -270,10 +271,9 @@ fun UniversalDownloadSheet(
                                 },
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
                             ) {
-                                Text("Select / deselect season", color = TextSecondary, fontSize = 12.sp)
+                                Text(tr("Select / deselect season"), color = TextSecondary, fontSize = 12.sp)
                             }
-                            Text(
-                                text = "${selectedEpisodes.size} selected",
+                            Text(text = "${selectedEpisodes.size} selected",
                                 color = CinematicRed,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
@@ -303,8 +303,7 @@ fun UniversalDownloadSheet(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(
-                                        text = "Episode ${ep.number.toString().padStart(2, '0')}",
+                                    Text(text = "Episode ${ep.number.toString().padStart(2, '0')}",
                                         color = TextPrimary,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold
@@ -362,12 +361,11 @@ fun UniversalDownloadSheet(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(Modifier.width(10.dp))
-                                Text("Checking this source…", color = TextSecondary, fontSize = 12.sp)
+                                Text(tr("Checking this source…"), color = TextSecondary, fontSize = 12.sp)
                             }
                         }
                         qualities.isEmpty() -> {
-                            Text(
-                                text = "The provider did not report downloadable qualities.",
+                            Text(text = tr("The provider did not report downloadable qualities."),
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -447,7 +445,7 @@ fun UniversalDownloadSheet(
                             FilterChip(
                                 selected = selectedSubtitles.isEmpty(),
                                 onClick = { selectedSubtitles = emptySet() },
-                                label = { Text("None", fontSize = 12.sp) },
+                                label = { Text(tr("None"), fontSize = 12.sp) },
                                 colors = sheetChipColors()
                             )
                             subtitleLanguages.forEach { lang ->
@@ -467,8 +465,7 @@ fun UniversalDownloadSheet(
                             }
                         }
                         Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = "Selected subtitle files are saved next to the video.",
+                        Text(text = tr("Selected subtitle files are saved next to the video."),
                             color = TextSecondary,
                             fontSize = 11.sp
                         )

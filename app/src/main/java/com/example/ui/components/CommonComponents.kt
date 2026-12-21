@@ -1,4 +1,5 @@
 package com.example.ui.components
+import com.example.util.tr
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -395,7 +396,7 @@ fun SupportUnlockDialog(
                             border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
                             colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = TextSecondary)
                         ) {
-                            Text("Cancel", fontSize = 14.sp)
+                            Text(tr("Cancel"), fontSize = 14.sp)
                         }
 
                         androidx.compose.material3.Button(
@@ -407,7 +408,7 @@ fun SupportUnlockDialog(
                             shape = RoundedCornerShape(12.dp),
                             colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = CinematicRed)
                         ) {
-                            Text("❤️ Support", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+                            Text(tr("❤️ Support"), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
                         }
                     } else {
                         androidx.compose.material3.Button(
@@ -416,7 +417,7 @@ fun SupportUnlockDialog(
                             shape = RoundedCornerShape(12.dp),
                             colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
                         ) {
-                            Text("🚀 Enjoy Streaming (12h)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+                            Text(tr("🚀 Enjoy Streaming (12h)"), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
                         }
                     }
                 }
@@ -493,8 +494,7 @@ fun DownloadQualityPickerSheet(
                             strokeWidth = 2.5.dp
                         )
                         Spacer(modifier = Modifier.height(12.dp))
-                        Text(
-                            text = "Fetching available qualities...",
+                        Text(text = tr("Fetching available qualities..."),
                             color = TextSecondary,
                             fontSize = 13.sp
                         )
