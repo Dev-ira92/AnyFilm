@@ -1,4 +1,5 @@
 package com.example.ui.music
+import com.example.util.tr
 
 import android.content.Intent
 import android.provider.Settings
@@ -103,8 +104,7 @@ fun MusicFullPlayerScreen(
                         Icon(Icons.Filled.KeyboardArrowDown, contentDescription = "Collapse", tint = Color.White, modifier = Modifier.size(30.dp))
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "PLAYING FROM",
+                        Text(text = tr("PLAYING FROM"),
                             color = Color.White.copy(alpha = 0.65f),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -129,7 +129,7 @@ fun MusicFullPlayerScreen(
                             containerColor = MusicCardDark
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Add to playlist", color = Color.White) },
+                                text = { Text(tr("Add to playlist"), color = Color.White) },
                                 leadingIcon = { Icon(Icons.Filled.PlaylistAdd, null, tint = Color.White) },
                                 onClick = {
                                     menuExpanded = false
@@ -137,7 +137,7 @@ fun MusicFullPlayerScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Share", color = Color.White) },
+                                text = { Text(tr("Share"), color = Color.White) },
                                 leadingIcon = { Icon(Icons.Filled.Share, null, tint = Color.White) },
                                 onClick = {
                                     menuExpanded = false
@@ -399,7 +399,7 @@ fun MusicFullPlayerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Lyrics", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(tr("Lyrics"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         if (lyrics != null) {
                             Box(
                                 modifier = Modifier
@@ -420,10 +420,10 @@ fun MusicFullPlayerScreen(
                     Spacer(modifier = Modifier.height(10.dp))
                     when {
                         isLyricsLoading -> {
-                            Text("Looking for lyrics...", color = Color.White.copy(alpha = 0.75f), fontSize = 15.sp)
+                            Text(tr("Looking for lyrics..."), color = Color.White.copy(alpha = 0.75f), fontSize = 15.sp)
                         }
                         lyrics == null -> {
-                            Text("No lyrics available for this track.", color = Color.White.copy(alpha = 0.65f), fontSize = 14.sp)
+                            Text(tr("No lyrics available for this track."), color = Color.White.copy(alpha = 0.65f), fontSize = 14.sp)
                         }
                         lyrics!!.syncedLines.isNotEmpty() -> {
                             val allLines = lyrics!!.syncedLines
@@ -466,8 +466,7 @@ fun MusicFullPlayerScreen(
 
             // Up Next header (Screenshot 2)
             item {
-                Text(
-                    text = "Up next",
+                Text(text = tr("Up next"),
                     color = Color.White,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
@@ -478,8 +477,7 @@ fun MusicFullPlayerScreen(
             val upNextTracks = if (currentIndex + 1 < queue.size) queue.drop(currentIndex + 1) else emptyList()
             if (upNextTracks.isEmpty()) {
                 item {
-                    Text(
-                        text = "Queue is empty",
+                    Text(text = tr("Queue is empty"),
                         color = Color.White.copy(alpha = 0.5f),
                         fontSize = 14.sp,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)

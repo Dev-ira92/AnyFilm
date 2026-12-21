@@ -1,4 +1,5 @@
 package com.example.ui.music
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -136,7 +137,7 @@ fun MusicRootShell(
                             icon = {
                                 Icon(if (currentTab == 0) Icons.Filled.Home else Icons.Outlined.Home, contentDescription = "Home")
                             },
-                            label = { Text("Home", fontSize = 11.sp) },
+                            label = { Text(tr("Home"), fontSize = 11.sp) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Color.White,
                                 selectedTextColor = Color.White,
@@ -158,7 +159,7 @@ fun MusicRootShell(
                             icon = {
                                 Icon(if (currentTab == 1) Icons.Filled.Search else Icons.Outlined.Search, contentDescription = "Search")
                             },
-                            label = { Text("Search", fontSize = 11.sp) },
+                            label = { Text(tr("Search"), fontSize = 11.sp) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Color.White,
                                 selectedTextColor = Color.White,
@@ -178,7 +179,7 @@ fun MusicRootShell(
                             icon = {
                                 Icon(if (currentTab == 2) Icons.Filled.LibraryMusic else Icons.Outlined.LibraryMusic, contentDescription = "Your Library")
                             },
-                            label = { Text("Your Library", fontSize = 11.sp) },
+                            label = { Text(tr("Your Library"), fontSize = 11.sp) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Color.White,
                                 selectedTextColor = Color.White,
@@ -453,7 +454,7 @@ fun MusicRootShell(
             AlertDialog(
                 onDismissRequest = { showProviderDialog = false },
                 containerColor = Color(0xFF1A1A22),
-                title = { Text("Select Provider", color = Color.White, fontWeight = FontWeight.Bold) },
+                title = { Text(tr("Select Provider"), color = Color.White, fontWeight = FontWeight.Bold) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val providers = listOf(
@@ -517,7 +518,7 @@ fun MusicRootShell(
                 },
                 confirmButton = {
                     TextButton(onClick = { showProviderDialog = false }) {
-                        Text("Close", color = Color.White.copy(alpha = 0.75f))
+                        Text(tr("Close"), color = Color.White.copy(alpha = 0.75f))
                     }
                 }
             )
@@ -567,8 +568,7 @@ private fun MusicHomeTab(
                         contentScale = ContentScale.Crop
                     )
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = "Music",
+                    Text(text = tr("Music"),
                         color = Color.White,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold
@@ -579,8 +579,7 @@ private fun MusicHomeTab(
 
         // Music OTT Platforms row
         item {
-            Text(
-                text = "Music Platforms",
+            Text(text = tr("Music Platforms"),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -636,14 +635,12 @@ private fun MusicHomeTab(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "Recently Played",
+                    Text(text = tr("Recently Played"),
                         color = Color.White,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
-                    Text(
-                        text = "All",
+                    Text(text = tr("All"),
                         color = SpotifyGreen,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -728,7 +725,7 @@ private fun MusicHomeTab(
                         onClick = { viewModel.loadHome(forceRefresh = true) },
                         colors = ButtonDefaults.buttonColors(containerColor = SpotifyGreen, contentColor = Color.Black)
                     ) {
-                        Text("Retry", fontWeight = FontWeight.Bold)
+                        Text(tr("Retry"), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -840,8 +837,7 @@ private fun MusicSearchTab(
             .fillMaxSize()
             .statusBarsPadding()
     ) {
-        Text(
-            text = "Search",
+        Text(text = tr("Search"),
             color = Color.White,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
@@ -869,8 +865,7 @@ private fun MusicSearchTab(
                 contentAlignment = Alignment.CenterStart
             ) {
                 if (input.isEmpty()) {
-                    Text(
-                        text = "What do you want to listen to?",
+                    Text(text = tr("What do you want to listen to?"),
                         color = Color(0xFF555555),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
@@ -995,8 +990,7 @@ private fun MusicSearchTab(
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
                 if (viewModel.searchPlaylists.isNotEmpty()) {
                     item {
-                        Text(
-                            text = "Playlists & Albums",
+                        Text(text = tr("Playlists & Albums"),
                             color = Color.White,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
@@ -1086,8 +1080,7 @@ private fun MusicSearchTab(
 
                 if (viewModel.searchTracks.isNotEmpty()) {
                     item {
-                        Text(
-                            text = "Songs",
+                        Text(text = tr("Songs"),
                             color = Color.White,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
@@ -1132,7 +1125,7 @@ private fun MusicLibraryTab(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Your Library", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text(tr("Your Library"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Row {
                     IconButton(onClick = onCreatePlaylist) {
                         Icon(Icons.Filled.Add, contentDescription = "Create Playlist", tint = Color.White, modifier = Modifier.size(28.dp))
@@ -1164,7 +1157,7 @@ private fun MusicLibraryTab(
                 }
                 Spacer(modifier = Modifier.width(14.dp))
                 Column {
-                    Text("Liked Songs", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(tr("Liked Songs"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                     Text("Playlist • $likedCount songs", color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp)
                 }
             }
@@ -1218,7 +1211,7 @@ private fun MusicLibraryTab(
                         containerColor = MusicCardDark
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Rename", color = Color.White) },
+                            text = { Text(tr("Rename"), color = Color.White) },
                             leadingIcon = { Icon(Icons.Filled.Edit, null, tint = Color.White) },
                             onClick = {
                                 menuExpanded = false
@@ -1226,7 +1219,7 @@ private fun MusicLibraryTab(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Delete", color = Color(0xFFFF6B6B)) },
+                            text = { Text(tr("Delete"), color = Color(0xFFFF6B6B)) },
                             leadingIcon = { Icon(Icons.Filled.DeleteOutline, null, tint = Color(0xFFFF6B6B)) },
                             onClick = {
                                 menuExpanded = false
@@ -1290,7 +1283,7 @@ private fun MusicPlaylistDetailView(
                         ) {
                             onRenamePlaylist?.let { rename ->
                                 DropdownMenuItem(
-                                    text = { Text("Rename playlist", color = Color.White) },
+                                    text = { Text(tr("Rename playlist"), color = Color.White) },
                                     onClick = {
                                         menuExpanded = false
                                         rename()
@@ -1299,7 +1292,7 @@ private fun MusicPlaylistDetailView(
                             }
                             onDeletePlaylist?.let { del ->
                                 DropdownMenuItem(
-                                    text = { Text("Delete playlist", color = Color(0xFFFF6B6B)) },
+                                    text = { Text(tr("Delete playlist"), color = Color(0xFFFF6B6B)) },
                                     onClick = {
                                         menuExpanded = false
                                         del()

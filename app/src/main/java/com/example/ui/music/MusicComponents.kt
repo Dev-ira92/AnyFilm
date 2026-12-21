@@ -1,4 +1,5 @@
 package com.example.ui.music
+import com.example.util.tr
 
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -230,7 +231,7 @@ fun MusicTrackRow(
                 containerColor = MusicCardDark
             ) {
                 DropdownMenuItem(
-                    text = { Text("Add to playlist", color = Color.White) },
+                    text = { Text(tr("Add to playlist"), color = Color.White) },
                     leadingIcon = { Icon(Icons.Filled.PlaylistAdd, null, tint = Color.White) },
                     onClick = {
                         menuExpanded = false
@@ -238,7 +239,7 @@ fun MusicTrackRow(
                     }
                 )
                 DropdownMenuItem(
-                    text = { Text("Play next", color = Color.White) },
+                    text = { Text(tr("Play next"), color = Color.White) },
                     leadingIcon = { Icon(Icons.Filled.SkipNext, null, tint = Color.White) },
                     onClick = {
                         menuExpanded = false
@@ -246,7 +247,7 @@ fun MusicTrackRow(
                     }
                 )
                 DropdownMenuItem(
-                    text = { Text("Add to queue", color = Color.White) },
+                    text = { Text(tr("Add to queue"), color = Color.White) },
                     leadingIcon = { Icon(Icons.Filled.QueueMusic, null, tint = Color.White) },
                     onClick = {
                         menuExpanded = false
@@ -264,7 +265,7 @@ fun MusicTrackRow(
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text("Share", color = Color.White) },
+                    text = { Text(tr("Share"), color = Color.White) },
                     leadingIcon = { Icon(Icons.Filled.Share, null, tint = Color.White) },
                     onClick = {
                         menuExpanded = false
@@ -294,15 +295,14 @@ fun AddToPlaylistSheet(
         contentColor = Color.White
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-            Text(
-                text = "Add to playlist",
+            Text(text = tr("Add to playlist"),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
             )
             ListItem(
-                headlineContent = { Text("New playlist", color = Color.White, fontWeight = FontWeight.SemiBold) },
+                headlineContent = { Text(tr("New playlist"), color = Color.White, fontWeight = FontWeight.SemiBold) },
                 leadingContent = {
                     Box(
                         modifier = Modifier
@@ -373,7 +373,7 @@ fun CreatePlaylistDialog(
                 value = name,
                 onValueChange = { name = it },
                 singleLine = true,
-                placeholder = { Text("My Playlist", color = Color.White.copy(alpha = 0.4f)) },
+                placeholder = { Text(tr("My Playlist"), color = Color.White.copy(alpha = 0.4f)) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.White,
                     unfocusedTextColor = Color.White,
@@ -392,7 +392,7 @@ fun CreatePlaylistDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = Color.White.copy(alpha = 0.7f))
+                Text(tr("Cancel"), color = Color.White.copy(alpha = 0.7f))
             }
         }
     )
