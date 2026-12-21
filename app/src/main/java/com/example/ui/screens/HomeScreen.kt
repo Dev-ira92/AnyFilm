@@ -343,7 +343,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                 FilterChip(
                                     selected = viewModel.selectedCategoryTab == cat.first,
                                     onClick = { viewModel.loadCategoryList(cat.first) },
-                                    label = { Text(cat.second) },
+                                    label = { Text(trGenre(cat.second)) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = CinematicRed,
                                         selectedLabelColor = Color.White,
@@ -797,7 +797,7 @@ fun AllCatalogScreen(
             }
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = screenTitle,
+                text = trGenre(screenTitle),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary,
@@ -860,7 +860,7 @@ fun AllCatalogScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = cat.name,
+                                text = trGenre(cat.name),
                                 color = if (isSelected) Color(0xFF10B981) else TextSecondary,
                                 fontSize = 13.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
@@ -879,7 +879,7 @@ fun AllCatalogScreen(
                         .padding(horizontal = 12.dp)
                 ) {
                     Text(
-                        text = activeCatName,
+                        text = trGenre(activeCatName),
                         color = TextPrimary,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
@@ -1040,7 +1040,7 @@ fun AllCatalogScreen(
                                 )
                         )
                         Text(
-                            text = screenTitle,
+                            text = trGenre(screenTitle),
                             color = Color.White,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,

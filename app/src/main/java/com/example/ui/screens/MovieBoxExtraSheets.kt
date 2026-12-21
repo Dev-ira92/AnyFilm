@@ -69,7 +69,7 @@ fun MovieBoxSectionRow(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = section.title,
+                    text = trGenre(section.title),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
@@ -137,7 +137,7 @@ fun MovieBoxSectionRow(
                                 )
                             }
                             Text(
-                                text = item.name,
+                                text = trGenre(item.name),
                                 color = Color.White,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -181,7 +181,7 @@ fun MovieBoxSectionRow(
                             )
                             if (item.name.isNotBlank()) {
                                 Text(
-                                    text = item.name,
+                                    text = if (item.deepLink.contains("/movie/detail", ignoreCase = true)) item.name else trGenre(item.name),
                                     color = Color.White,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold,
@@ -228,7 +228,7 @@ fun MovieBoxSectionRow(
                                         .padding(horizontal = 8.dp, vertical = 6.dp)
                                 ) {
                                     Text(
-                                        text = item.name,
+                                        text = if (item.deepLink.contains("/movie/detail", ignoreCase = true)) item.name else trGenre(item.name),
                                         color = Color.White,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
@@ -872,7 +872,7 @@ fun MovieBoxStaffSheet(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = profile?.role?.ifBlank { "Actor" } ?: "Actor",
+                            text = trGenre(profile?.role?.ifBlank { "Actor" } ?: "Actor"),
                             color = TextSecondary,
                             fontSize = 13.sp
                         )

@@ -348,7 +348,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                         modifier = Modifier.fillMaxWidth()
                                     )
                                     Text(
-                                        text = actor.role.ifEmpty { if (viewModel.isAniFam) "Character" else "Cast" },
+                                        text = trGenre(actor.role.ifEmpty { if (viewModel.isAniFam) "Character" else "Cast" }),
                                         fontSize = 9.sp,
                                         color = TextSecondary,
                                         maxLines = 1,

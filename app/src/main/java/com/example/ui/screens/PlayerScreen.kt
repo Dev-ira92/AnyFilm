@@ -3042,7 +3042,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                     )
                                                     if (member.role.isNotBlank()) {
                                                         Text(
-                                                            text = member.role,
+                                                            text = trGenre(member.role),
                                                             color = TextSecondary,
                                                             fontSize = 11.sp,
                                                             maxLines = 2,
