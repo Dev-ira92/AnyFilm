@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
@@ -131,7 +132,7 @@ fun SettingsScreen(
                             onClick = { showMxNoLoginDialog = false },
                             colors = ButtonDefaults.buttonColors(containerColor = CinematicRed)
                         ) {
-                            Text("Got It", color = Color.White, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.got_it), color = Color.White, fontWeight = FontWeight.Bold)
                         }
                     }
                 )
@@ -173,12 +174,12 @@ fun SettingsScreen(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = CinematicRed)
                         ) {
-                            Text("Save", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.save), fontWeight = FontWeight.Bold)
                         }
                     },
                     dismissButton = {
                         TextButton(onClick = { showEditNicknameDialog = false }) {
-                            Text("Cancel", color = TextSecondary)
+                            Text(stringResource(R.string.cancel), color = TextSecondary)
                         }
                     },
                     containerColor = ObsidianCard
@@ -403,6 +404,55 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(16.dp)
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {
+                        // Language Row
+                        var showLanguageDialog by remember { mutableStateOf(false) }
+                        val isPersianActive = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags().startsWith("fa")
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showLanguageDialog = true }
+                                .padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(stringResource(R.string.language), fontSize = 15.sp, color = TextPrimary)
+                            Text(
+                                text = if (isPersianActive) stringResource(R.string.language_persian) else stringResource(R.string.language_english),
+                                fontSize = 13.sp,
+                                color = TextSecondary
+                            )
+                        }
+                        if (showLanguageDialog) {
+                            AlertDialog(
+                                onDismissRequest = { showLanguageDialog = false },
+                                containerColor = ObsidianCard,
+                                title = { Text(stringResource(R.string.select_language), color = TextPrimary, fontWeight = FontWeight.Bold) },
+                                text = {
+                                    Column {
+                                        TextButton(onClick = {
+                                            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                                                androidx.core.os.LocaleListCompat.forLanguageTags("en")
+                                            )
+                                            showLanguageDialog = false
+                                        }) { Text(stringResource(R.string.language_english), color = TextPrimary) }
+                                        TextButton(onClick = {
+                                            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                                                androidx.core.os.LocaleListCompat.forLanguageTags("fa")
+                                            )
+                                            showLanguageDialog = false
+                                        }) { Text(stringResource(R.string.language_persian), color = TextPrimary) }
+                                    }
+                                },
+                                confirmButton = {},
+                                dismissButton = {
+                                    TextButton(onClick = { showLanguageDialog = false }) {
+                                        Text(stringResource(R.string.close), color = TextSecondary)
+                                    }
+                                }
+                            )
+                        }
+                        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
+
                         // Manage Providers Row
                         Row(
                             modifier = Modifier
@@ -431,7 +481,7 @@ fun SettingsScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
-                                        text = "Manage Providers",
+                                        text = stringResource(R.string.manage_providers),
                                         fontSize = 15.sp,
                                         color = TextPrimary,
                                         fontWeight = FontWeight.SemiBold
@@ -918,7 +968,7 @@ fun SettingsScreen(
                                 },
                                 confirmButton = {
                                     TextButton(onClick = { showDownloadPrefsDialog = false }) {
-                                        Text("Done", color = CinematicRed, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(R.string.done), color = CinematicRed, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             )
@@ -1141,7 +1191,7 @@ fun SettingsScreen(
                                 },
                                 confirmButton = {
                                     TextButton(onClick = { showPlayerPrefsDialog = false }) {
-                                        Text("Done", color = CinematicRed, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(R.string.done), color = CinematicRed, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             )
@@ -1230,7 +1280,7 @@ fun SettingsScreen(
                                             strokeWidth = 2.dp
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Testing...", color = CinematicRed, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(stringResource(R.string.testing), color = CinematicRed, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     } else {
                                         Icon(
                                             imageVector = Icons.Filled.Speed,
@@ -1239,7 +1289,7 @@ fun SettingsScreen(
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Test Speed", color = CinematicRed, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(R.string.test_speed), color = CinematicRed, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -1362,12 +1412,12 @@ fun SettingsScreen(
                                     showDohDialog = false
                                 }
                             ) {
-                                Text("Save", color = CinematicRed, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.save), color = CinematicRed, fontWeight = FontWeight.Bold)
                             }
                         },
                         dismissButton = {
                             TextButton(onClick = { showDohDialog = false }) {
-                                Text("Cancel", color = TextSecondary)
+                                Text(stringResource(R.string.cancel), color = TextSecondary)
                             }
                         }
                     )
@@ -1542,7 +1592,7 @@ fun SettingsScreen(
                 if (showProviderDialog) {
                     AlertDialog(
                         onDismissRequest = { showProviderDialog = false },
-                        title = { Text("Select Provider", color = TextPrimary, fontWeight = FontWeight.Bold) },
+                        title = { Text(stringResource(R.string.select_provider), color = TextPrimary, fontWeight = FontWeight.Bold) },
                         text = {
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 val providers = listOf(
@@ -1636,7 +1686,7 @@ fun SettingsScreen(
                 if (showLocationDialog) {
                     AlertDialog(
                         onDismissRequest = { showLocationDialog = false },
-                        title = { Text("Select Region", color = TextPrimary, fontWeight = FontWeight.Bold) },
+                        title = { Text(stringResource(R.string.select_region), color = TextPrimary, fontWeight = FontWeight.Bold) },
                         text = {
                             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                                 val regions = listOf(
@@ -1688,7 +1738,7 @@ fun SettingsScreen(
                         },
                         confirmButton = {
                             TextButton(onClick = { showLocationDialog = false }) {
-                                Text("Close", color = TextSecondary)
+                                Text(stringResource(R.string.close), color = TextSecondary)
                             }
                         },
                         containerColor = ObsidianCard
@@ -2036,7 +2086,7 @@ fun WatchTogetherHubDialog(
                             },
                             dismissButton = {
                                 TextButton(onClick = { showJoinCodeDialog = false }) {
-                                    Text("Cancel", color = TextSecondary)
+                                    Text(stringResource(R.string.cancel), color = TextSecondary)
                                 }
                             }
                         )

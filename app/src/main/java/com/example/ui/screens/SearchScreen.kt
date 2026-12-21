@@ -36,6 +36,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.clip
@@ -213,7 +214,7 @@ fun SearchScreen(viewModel: MovieViewModel) {
                     viewModel.loadSearchSuggestions(it)
                 }
             },
-            placeholder = { Text("Search", color = TextSecondary) },
+            placeholder = { Text(stringResource(R.string.search), color = TextSecondary) },
             leadingIcon = {
                 IconButton(onClick = {
                     if (searchInput.isNotBlank()) {
@@ -222,7 +223,7 @@ fun SearchScreen(viewModel: MovieViewModel) {
                         focusManager.clearFocus()
                     }
                 }) {
-                    Icon(Icons.Filled.Search, contentDescription = "Search", tint = if (searchInput.isNotBlank()) CinematicRed else TextSecondary)
+                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search), tint = if (searchInput.isNotBlank()) CinematicRed else TextSecondary)
                 }
             },
             trailingIcon = {
@@ -232,7 +233,7 @@ fun SearchScreen(viewModel: MovieViewModel) {
                         isSearchSubmitted = false
                         viewModel.searchMovies("")
                     }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Clear", tint = TextSecondary)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_clear), tint = TextSecondary)
                     }
                 }
             },
@@ -272,9 +273,9 @@ fun SearchScreen(viewModel: MovieViewModel) {
         } else if (results.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Filled.SearchOff, contentDescription = "No Results", tint = TextSecondary, modifier = Modifier.size(64.dp))
+                    Icon(Icons.Filled.SearchOff, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(64.dp))
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("No results found for \"$searchInput\"", color = TextSecondary, fontSize = 15.sp)
+                    Text(stringResource(R.string.no_results_for, searchInput), color = TextSecondary, fontSize = 15.sp)
                 }
             }
         } else {

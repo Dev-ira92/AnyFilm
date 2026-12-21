@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -280,7 +282,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                                 modifier = Modifier.size(20.dp)
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
-                                            Text("Play", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                            Text(stringResource(R.string.play), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                         }
 
                                         // Secondary Watchlist Button
@@ -502,7 +504,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
                             ) {
                                 Icon(Icons.Filled.Refresh, contentDescription = "Retry", modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Retry", fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.retry), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -890,7 +892,7 @@ fun AllCatalogScreen(
                         }
                     } else if (displayList.isEmpty()) {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("No items found", color = TextSecondary, fontSize = 14.sp)
+                            Text(stringResource(R.string.no_items_found), color = TextSecondary, fontSize = 14.sp)
                         }
                     } else {
                         LazyColumn(
@@ -1176,7 +1178,7 @@ fun AllCatalogScreen(
                 if (isLoadingCatalog) {
                     CircularProgressIndicator(color = CinematicRed)
                 } else {
-                    Text("No anime found", color = TextSecondary, fontSize = 14.sp)
+                    Text(stringResource(R.string.no_anime_found), color = TextSecondary, fontSize = 14.sp)
                 }
             }
         } else {
