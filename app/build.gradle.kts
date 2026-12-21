@@ -116,6 +116,7 @@ dependencies {
   implementation("com.squareup.okhttp3:okhttp-dnsoverhttps:4.10.0")
   // implementation(libs.play.services.location)
   implementation(libs.retrofit)
+  implementation("com.google.mlkit:translate:17.0.3")
   debugImplementation(libs.androidx.compose.ui.tooling)
   "ksp"(libs.androidx.room.compiler)
   "ksp"(libs.moshi.kotlin.codegen)
