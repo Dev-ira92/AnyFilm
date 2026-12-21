@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -1648,8 +1649,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "2X Speed",
+                            Text(text = tr("2X Speed"),
                                 color = Color.White,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
@@ -1684,8 +1684,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "2X Speed",
+                    Text(text = tr("2X Speed"),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -1979,8 +1978,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         .padding(horizontal = 18.dp, vertical = 10.dp)
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            text = "Next Episode",
+                                        Text(text = tr("Next Episode"),
                                             color = Color.White,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Bold
@@ -2236,8 +2234,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                     modifier = Modifier.size(13.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text(
-                                                    text = "Sync with host",
+                                                Text(text = tr("Sync with host"),
                                                     color = Color.White,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold
@@ -2407,8 +2404,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     )
 
                                     // Position / Duration text
-                                    Text(
-                                        text = "${formatTime(if (isSeeking) seekPositionMs else currentProgressMs)}/${formatTime(durationMs)}",
+                                    Text(text = "${formatTime(if (isSeeking) seekPositionMs else currentProgressMs)}/${formatTime(durationMs)}",
                                         color = Color.White,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Medium
@@ -2518,8 +2514,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                             .padding(horizontal = 18.dp, vertical = 10.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "Skip Intro",
+                            Text(text = tr("Skip Intro"),
                                 color = Color.White,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
@@ -2640,7 +2635,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 modifier = Modifier.size(20.dp)
                                             )
                                             Spacer(modifier = Modifier.width(16.dp))
-                                            Text("Cast to TV", color = Color.White, fontSize = 14.sp)
+                                            Text(tr("Cast to TV"), color = Color.White, fontSize = 14.sp)
                                         }
                                         Text(
                                             text = if (isCastConnected) "Connected (Playing on TV)" else "Not connected",
@@ -2681,7 +2676,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(Icons.Filled.ClosedCaption, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                             Spacer(modifier = Modifier.width(16.dp))
-                                            Text("Subtitles", color = Color.White, fontSize = 14.sp)
+                                            Text(tr("Subtitles"), color = Color.White, fontSize = 14.sp)
                                         }
                                         Text(currentSub, color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                     }
@@ -2698,7 +2693,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(Icons.Filled.Speed, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                             Spacer(modifier = Modifier.width(16.dp))
-                                            Text("Playback Speed", color = Color.White, fontSize = 14.sp)
+                                            Text(tr("Playback Speed"), color = Color.White, fontSize = 14.sp)
                                         }
                                         Text("${selectedSpeed}x", color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                     }
@@ -2716,7 +2711,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(Icons.Filled.Settings, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                             Spacer(modifier = Modifier.width(16.dp))
-                                            Text("Video Quality", color = Color.White, fontSize = 14.sp)
+                                            Text(tr("Video Quality"), color = Color.White, fontSize = 14.sp)
                                         }
                                         Text(currentQuality, color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                     }
@@ -2734,7 +2729,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             Row(verticalAlignment = Alignment.CenterVertically) {
                                                 Icon(Icons.Filled.MenuBook, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                                 Spacer(modifier = Modifier.width(16.dp))
-                                                Text("Episodes List", color = Color.White, fontSize = 14.sp)
+                                                Text(tr("Episodes List"), color = Color.White, fontSize = 14.sp)
                                             }
                                             Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(20.dp))
                                         }
@@ -2907,8 +2902,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "More details",
+                                Text(text = tr("More details"),
                                     color = TextPrimary,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold
@@ -2966,8 +2960,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         if (!subject.rating.isNullOrBlank() && subject.rating != "Not available" && subject.rating != "0" && subject.rating != "0.0") {
-                                            Text(
-                                                text = "★ ${subject.rating}",
+                                            Text(text = "★ ${subject.rating}",
                                                 color = Color(0xFFFACC15),
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold
@@ -2986,8 +2979,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                             }
 
                             if (subject.description.isNotBlank()) {
-                                Text(
-                                    text = "Info",
+                                Text(text = tr("Info"),
                                     color = TextPrimary,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
@@ -3003,8 +2995,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                             }
 
                             if (subject.cast.isNotEmpty()) {
-                                Text(
-                                    text = "Starring (${subject.cast.size})",
+                                Text(text = "Starring (${subject.cast.size})",
                                     color = TextPrimary,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
@@ -3102,14 +3093,13 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                                     modifier = Modifier.height(36.dp)
                                 ) {
-                                    Text(
-                                        text = "Season ${viewModel.selectedSeason.toString().padStart(2, '0')}",
+                                    Text(text = "Season ${viewModel.selectedSeason.toString().padStart(2, '0')}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium
                                     )
                                     if (viewModel.seasonsList.size > 1) {
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("⌄", fontSize = 14.sp)
+                                        Text(tr("⌄"), fontSize = 14.sp)
                                     }
                                 }
 
@@ -3150,8 +3140,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 .padding(horizontal = 12.dp, vertical = 6.dp),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Text(
-                                                text = "$firstNum–$lastNum",
+                                            Text(text = "$firstNum–$lastNum",
                                                 color = if (isSelectedPage) Color(0xFF2DD4BF) else Color(0xFF9CA3AF),
                                                 fontWeight = if (isSelectedPage) FontWeight.Bold else FontWeight.Medium,
                                                 fontSize = 12.sp
@@ -3253,8 +3242,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     modifier = Modifier.weight(1f, fill = false)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "Info ›",
+                                Text(text = tr("Info ›"),
                                     color = TextSecondary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
@@ -3277,8 +3265,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 if (!subject.rating.isNullOrBlank() && subject.rating != "Not available" && subject.rating != "0" && subject.rating != "0.0") {
-                                    Text(
-                                        text = "★ ${subject.rating}",
+                                    Text(text = "★ ${subject.rating}",
                                         color = Color(0xFFFACC15),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.SemiBold
@@ -3360,7 +3347,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     modifier = Modifier.size(15.dp)
                                 )
                                 Spacer(modifier = Modifier.width(5.dp))
-                                Text("Share", color = Color.White, fontSize = 12.sp, maxLines = 1)
+                                Text(tr("Share"), color = Color.White, fontSize = 12.sp, maxLines = 1)
                             }
 
                             Button(
@@ -3386,8 +3373,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(5.dp))
-                                Text(
-                                    text = "Download",
+                                Text(text = tr("Download"),
                                     color = if (isDownloadSelectionMode) Color(0xFF2DD4BF) else Color.White,
                                     fontSize = 12.sp,
                                     maxLines = 1,
@@ -3397,8 +3383,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                         }
 
                         // 3. Resources Header (no "Uploaded by" text) + Audio / Season dropdown pills
-                        Text(
-                            text = "Resources",
+                        Text(text = tr("Resources"),
                             color = TextPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
@@ -3421,8 +3406,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                                 ) {
                                     val currentDub = viewModel.selectedResource?.name ?: effectiveDetectors.firstOrNull()?.name ?: if (viewModel.isAniFam) "Sub" else "Audio"
-                                    Text(
-                                        text = "$currentDub ▾",
+                                    Text(text = "$currentDub ▾",
                                         color = Color.White,
                                         fontSize = 13.sp
                                     )
@@ -3437,8 +3421,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                                 ) {
-                                    Text(
-                                        text = "Season ${viewModel.selectedSeason.toString().padStart(2, '0')} ▾",
+                                    Text(text = "Season ${viewModel.selectedSeason.toString().padStart(2, '0')} ▾",
                                         color = Color.White,
                                         fontSize = 13.sp
                                     )
@@ -3456,8 +3439,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                                 ) {
-                                    Text(
-                                        text = "$activeAudioLabel ▾",
+                                    Text(text = "$activeAudioLabel ▾",
                                         color = Color.White,
                                         fontSize = 13.sp
                                     )
@@ -3559,8 +3541,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         onDismissRequest = { showCreateW2GDialog = false },
                                         containerColor = ObsidianCard,
                                         title = {
-                                            Text(
-                                                text = "Watch Party Created!",
+                                            Text(text = tr("Watch Party Created!"),
                                                 color = TextPrimary,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 18.sp
@@ -3568,8 +3549,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         },
                                         text = {
                                             Column {
-                                                Text(
-                                                    text = "Share this Room Code with your friends:",
+                                                Text(text = tr("Share this Room Code with your friends:"),
                                                     color = TextSecondary,
                                                     fontSize = 13.sp
                                                 )
@@ -3594,7 +3574,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                         IconButton(
                                                             onClick = {
                                                                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                                                                val clip = android.content.ClipData.newPlainText("Room Code", createdRoomCode)
+                                                                val clip = android.content.ClipData.newPlainText(tr("Room Code"), createdRoomCode)
                                                                 clipboard?.setPrimaryClip(clip)
                                                                 Toast.makeText(context, "Room Code copied!", Toast.LENGTH_SHORT).show()
                                                             }
@@ -3610,7 +3590,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 onClick = { showCreateW2GDialog = false },
                                                 colors = ButtonDefaults.buttonColors(containerColor = CinematicRed)
                                             ) {
-                                                Text("Start Watching", fontWeight = FontWeight.Bold)
+                                                Text(tr("Start Watching"), fontWeight = FontWeight.Bold)
                                             }
                                         }
                                     )
@@ -3622,8 +3602,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         onDismissRequest = { viewModel.showActiveRoomDialog = false },
                                         containerColor = ObsidianCard,
                                         title = {
-                                            Text(
-                                                text = "Active Watch Party Found",
+                                            Text(text = tr("Active Watch Party Found"),
                                                 color = Color.White,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 18.sp
@@ -3631,8 +3610,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         },
                                         text = {
                                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                Text(
-                                                    text = "You already have an active room on the server. AniFam requires ending your previous room before creating a new one.",
+                                                Text(text = tr("You already have an active room on the server. AniFam requires ending your previous room before creating a new one."),
                                                     color = Color.White.copy(alpha = 0.8f),
                                                     fontSize = 13.sp
                                                 )
@@ -3647,8 +3625,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                             fontWeight = FontWeight.Bold,
                                                             fontSize = 14.sp
                                                         )
-                                                        Text(
-                                                            text = "Episode ${existing.episode?.episodeNumber ?: 1} • Code: ${existing.public_id}",
+                                                        Text(text = "Episode ${existing.episode?.episodeNumber ?: 1} • Code: ${existing.public_id}",
                                                             color = Color.White.copy(alpha = 0.6f),
                                                             fontSize = 12.sp
                                                         )
@@ -3676,7 +3653,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 },
                                                 colors = ButtonDefaults.buttonColors(containerColor = CinematicRed)
                                             ) {
-                                                Text("End Old & Create New")
+                                                Text(tr("End Old & Create New"))
                                             }
                                         },
                                         dismissButton = {
@@ -3684,7 +3661,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 TextButton(
                                                     onClick = { viewModel.showActiveRoomDialog = false }
                                                 ) {
-                                                    Text("Cancel", color = Color.White.copy(alpha = 0.6f))
+                                                    Text(tr("Cancel"), color = Color.White.copy(alpha = 0.6f))
                                                 }
                                                 Button(
                                                     onClick = {
@@ -3701,7 +3678,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                     },
                                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2D2D30))
                                                 ) {
-                                                    Text("Rejoin Room", color = Color.White)
+                                                    Text(tr("Rejoin Room"), color = Color.White)
                                                 }
                                             }
                                         }
@@ -3767,8 +3744,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(
-                                        text = "Select Episodes (${selectedDownloadEpisodes.size})",
+                                    Text(text = "Select Episodes (${selectedDownloadEpisodes.size})",
                                         color = TextPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold
@@ -3783,8 +3759,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             }
                                             .padding(horizontal = 12.dp, vertical = 5.dp)
                                     ) {
-                                        Text(
-                                            text = "Cancel",
+                                        Text(text = tr("Cancel"),
                                             color = Color(0xFFEF4444),
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold
@@ -3836,8 +3811,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 // Left Side: Episode Name only (Clean, no length, no size)
-                                                Text(
-                                                    text = "Episode ${ep.episodeNumber.toString().padStart(2, '0')}",
+                                                Text(text = "Episode ${ep.episodeNumber.toString().padStart(2, '0')}",
                                                     color = Color.White,
                                                     fontSize = 15.sp,
                                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
@@ -3921,8 +3895,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                     .padding(horizontal = 12.dp, vertical = 6.dp),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(
-                                                    text = "$firstNum–$lastNum",
+                                                Text(text = "$firstNum–$lastNum",
                                                     color = if (isSelectedPage) Color(0xFF2DD4BF) else Color(0xFF9CA3AF),
                                                     fontWeight = if (isSelectedPage) FontWeight.Bold else FontWeight.Medium,
                                                     fontSize = 12.sp
@@ -3972,7 +3945,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             colors = CardDefaults.cardColors(containerColor = Color(0xFF222227))
                                         ) {
                                             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                                Text("All", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                                                Text(tr("All"), color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                                             }
                                         }
                                     }
@@ -4021,8 +3994,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                             }
                             if (filteredRecs.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = "More Like This",
+                                Text(text = tr("More Like This"),
                                     color = TextPrimary,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
@@ -4114,8 +4086,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                 }
                             }
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "Select All",
+                            Text(text = tr("Select All"),
                                 color = Color.White,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold
@@ -4203,8 +4174,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         modifier = Modifier.size(24.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = "Episodes",
+                                    Text(text = tr("Episodes"),
                                         color = Color.White,
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold
@@ -4214,8 +4184,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         shape = RoundedCornerShape(12.dp),
                                         color = Color.White.copy(alpha = 0.15f)
                                     ) {
-                                        Text(
-                                            text = "${viewModel.episodesList.size}",
+                                        Text(text = "${viewModel.episodesList.size}",
                                             color = Color.White,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.SemiBold,
@@ -4243,8 +4212,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 .clip(RoundedCornerShape(16.dp))
                                                 .clickable { viewModel.loadEpisodesForSeason(seasonNum) }
                                         ) {
-                                            Text(
-                                                text = "Season $seasonNum",
+                                            Text(text = "Season $seasonNum",
                                                 color = Color.White,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Medium,
@@ -4326,8 +4294,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             }
                                             Spacer(modifier = Modifier.width(12.dp))
                                             Column(modifier = Modifier.weight(1f)) {
-                                                Text(
-                                                    text = "Episode ${ep.episodeNumber}",
+                                                Text(text = "Episode ${ep.episodeNumber}",
                                                     color = if (isCurrent) CinematicRed else AccentAmber,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold
@@ -4420,7 +4387,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Filled.Tv, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Text("Cast to TV", color = Color.White, fontSize = 14.sp)
+                                        Text(tr("Cast to TV"), color = Color.White, fontSize = 14.sp)
                                         AndroidView(
                                             factory = { ctx ->
                                                 val themeCtx = android.view.ContextThemeWrapper(ctx, androidx.appcompat.R.style.Theme_AppCompat)
@@ -4472,7 +4439,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Filled.ClosedCaption, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Text("Subtitles", color = Color.White, fontSize = 14.sp)
+                                        Text(tr("Subtitles"), color = Color.White, fontSize = 14.sp)
                                     }
                                     Text(currentSub, color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 }
@@ -4489,7 +4456,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Filled.Speed, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Text("Playback Speed", color = Color.White, fontSize = 14.sp)
+                                        Text(tr("Playback Speed"), color = Color.White, fontSize = 14.sp)
                                     }
                                     Text("${selectedSpeed}x", color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 }
@@ -4507,7 +4474,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Filled.Settings, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Text("Video Quality", color = Color.White, fontSize = 14.sp)
+                                        Text(tr("Video Quality"), color = Color.White, fontSize = 14.sp)
                                     }
                                     Text(currentQuality, color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 }
@@ -4525,7 +4492,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(Icons.Filled.MenuBook, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                             Spacer(modifier = Modifier.width(16.dp))
-                                            Text("Episodes List", color = Color.White, fontSize = 14.sp)
+                                            Text(tr("Episodes List"), color = Color.White, fontSize = 14.sp)
                                         }
                                         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(20.dp))
                                     }
@@ -5569,8 +5536,7 @@ fun OfflinePlayerScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "2X Speed",
+                    Text(text = tr("2X Speed"),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -5722,8 +5688,7 @@ fun OfflinePlayerScreen(
                                 .padding(horizontal = 18.dp, vertical = 10.dp)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = "Next Episode",
+                                Text(text = tr("Next Episode"),
                                     color = Color.White,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
@@ -5978,7 +5943,7 @@ fun OfflinePlayerScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Filled.ClosedCaption, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Text("Subtitles", color = Color.White, fontSize = 14.sp)
+                                        Text(tr("Subtitles"), color = Color.White, fontSize = 14.sp)
                                     }
                                     Text(currentSubText, color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 }
@@ -5995,7 +5960,7 @@ fun OfflinePlayerScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Filled.Speed, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Text("Playback Speed", color = Color.White, fontSize = 14.sp)
+                                        Text(tr("Playback Speed"), color = Color.White, fontSize = 14.sp)
                                     }
                                     Text("${selectedOfflineSpeed}x", color = CinematicRed, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 }
@@ -6141,8 +6106,7 @@ fun W2GPartyPlayerBottomView(
                     .background(Color(0xFF22C55E))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
-                Text(
-                    text = "LIVE",
+                Text(text = tr("LIVE"),
                     color = Color.White,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold
@@ -6153,8 +6117,7 @@ fun W2GPartyPlayerBottomView(
 
             if (!viewModel.isHostingW2G && viewModel.isGuestWatchingOnOwn) {
                 // "Watching on your own" + [Sync with host] button (matches AniFam official app)
-                Text(
-                    text = "Watching on your own",
+                Text(text = tr("Watching on your own"),
                     color = Color.White.copy(alpha = 0.9f),
                     fontSize = 12.sp,
                     maxLines = 1,
@@ -6181,8 +6144,7 @@ fun W2GPartyPlayerBottomView(
                             modifier = Modifier.size(13.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Sync with host",
+                        Text(text = tr("Sync with host"),
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
@@ -6230,8 +6192,7 @@ fun W2GPartyPlayerBottomView(
                     modifier = Modifier.size(15.dp)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = "${room.members ?: 1}",
+                Text(text = "${room.members ?: 1}",
                     color = Color.White,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
@@ -6303,14 +6264,13 @@ fun W2GPartyPlayerBottomView(
                     .background(Color(0xFF1E1F24))
                     .clickable {
                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                        val clip = android.content.ClipData.newPlainText("Room Code", room.public_id)
+                        val clip = android.content.ClipData.newPlainText(tr("Room Code"), room.public_id)
                         clipboard?.setPrimaryClip(clip)
                         Toast.makeText(context, "Code copied: ${room.public_id}", Toast.LENGTH_SHORT).show()
                     }
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
-                Text(
-                    text = "Code: ${room.public_id}",
+                Text(text = "Code: ${room.public_id}",
                     color = Color(0xFFF87171),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -6341,8 +6301,7 @@ fun W2GPartyPlayerBottomView(
                         .padding(top = 40.dp),
                     contentAlignment = Alignment.TopCenter
                 ) {
-                    Text(
-                        text = "No messages yet. Say hi!",
+                    Text(text = tr("No messages yet. Say hi!"),
                         color = Color.White.copy(alpha = 0.45f),
                         fontSize = 13.sp
                     )
@@ -6482,8 +6441,7 @@ fun W2GPartyPlayerBottomView(
                     modifier = Modifier.size(40.dp)
                 ) {
                     if (viewModel.w2gSlowModeRemaining > 0) {
-                        Text(
-                            text = "${viewModel.w2gSlowModeRemaining}s",
+                        Text(text = "${viewModel.w2gSlowModeRemaining}s",
                             color = TextSecondary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp

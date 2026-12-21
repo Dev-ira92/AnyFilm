@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -110,8 +111,7 @@ fun SettingsScreen(
                     onDismissRequest = { showMxNoLoginDialog = false },
                     containerColor = ObsidianCard,
                     title = {
-                        Text(
-                            text = "Not Supported",
+                        Text(text = tr("Not Supported"),
                             color = TextPrimary,
                             fontWeight = FontWeight.Bold
                         )
@@ -141,12 +141,12 @@ fun SettingsScreen(
             if (showEditNicknameDialog && viewModel.isLoggedIn) {
                 AlertDialog(
                     onDismissRequest = { showEditNicknameDialog = false },
-                    title = { Text("Edit Nickname", color = TextPrimary, fontWeight = FontWeight.Bold) },
+                    title = { Text(tr("Edit Nickname"), color = TextPrimary, fontWeight = FontWeight.Bold) },
                     text = {
                         OutlinedTextField(
                             value = editNickname,
                             onValueChange = { editNickname = it },
-                            label = { Text("Nickname") },
+                            label = { Text(tr("Nickname")) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
@@ -194,8 +194,7 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.Top
             ) {
                 // Section Label: MEDIA LIBRARY
-                Text(
-                    text = "MEDIA LIBRARY",
+                Text(text = tr("MEDIA LIBRARY"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextSecondary.copy(alpha = 0.8f),
@@ -232,8 +231,7 @@ fun SettingsScreen(
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Text(
-                                                text = "Watch History",
+                                            Text(text = tr("Watch History"),
                                                 fontSize = 15.sp,
                                                 color = TextPrimary,
                                                 fontWeight = FontWeight.SemiBold
@@ -245,8 +243,7 @@ fun SettingsScreen(
                                                         .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
                                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                                 ) {
-                                                    Text(
-                                                        text = "${groupedHistory.size}",
+                                                    Text(text = "${groupedHistory.size}",
                                                         fontSize = 10.sp,
                                                         fontWeight = FontWeight.Bold,
                                                         color = TextPrimary
@@ -343,8 +340,7 @@ fun SettingsScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            text = "My Watchlist",
+                                        Text(text = tr("My Watchlist"),
                                             fontSize = 15.sp,
                                             color = TextPrimary,
                                             fontWeight = FontWeight.SemiBold
@@ -356,8 +352,7 @@ fun SettingsScreen(
                                                     .background(CinematicRed.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
                                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                                             ) {
-                                                Text(
-                                                    text = "${favorites.size}",
+                                                Text(text = "${favorites.size}",
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = CinematicRed
@@ -385,8 +380,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(18.dp))
 
                 // Section Label: PREFERENCES
-                Text(
-                    text = "PREFERENCES",
+                Text(text = tr("PREFERENCES"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextSecondary.copy(alpha = 0.8f),
@@ -538,14 +532,12 @@ fun SettingsScreen(
                                     )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column {
-                                        Text(
-                                            text = "Watch Together (W2G)",
+                                        Text(text = tr("Watch Together (W2G)"),
                                             fontSize = 15.sp,
                                             color = TextPrimary,
                                             fontWeight = FontWeight.SemiBold
                                         )
-                                        Text(
-                                            text = "Browse live rooms & join party",
+                                        Text(text = tr("Browse live rooms & join party"),
                                             fontSize = 12.sp,
                                             color = TextSecondary
                                         )
@@ -590,8 +582,7 @@ fun SettingsScreen(
                                     )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column {
-                                        Text(
-                                            text = "Location",
+                                        Text(text = tr("Location"),
                                             fontSize = 15.sp,
                                             color = TextPrimary,
                                             fontWeight = FontWeight.SemiBold
@@ -671,14 +662,12 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text(
-                                        text = "Download",
+                                    Text(text = tr("Download"),
                                         fontSize = 15.sp,
                                         color = TextPrimary,
                                         fontWeight = FontWeight.SemiBold
                                     )
-                                    Text(
-                                        text = "${viewModel.maxParallelDownloads} parallel • $storageLabel",
+                                    Text(text = "${viewModel.maxParallelDownloads} parallel • $storageLabel",
                                         fontSize = 12.sp,
                                         color = TextSecondary
                                     )
@@ -715,8 +704,7 @@ fun SettingsScreen(
                                 containerColor = ObsidianCard,
                                 shape = RoundedCornerShape(20.dp),
                                 title = {
-                                    Text(
-                                        text = "Download Preferences",
+                                    Text(text = tr("Download Preferences"),
                                         color = TextPrimary,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 18.sp
@@ -743,14 +731,12 @@ fun SettingsScreen(
                                             )
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Column {
-                                                Text(
-                                                    text = "Parallel downloads",
+                                                Text(text = tr("Parallel downloads"),
                                                     fontSize = 14.sp,
                                                     color = TextPrimary,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
-                                                Text(
-                                                    text = "Items downloaded in parallel",
+                                                Text(text = tr("Items downloaded in parallel"),
                                                     fontSize = 11.sp,
                                                     color = TextSecondary
                                                 )
@@ -784,8 +770,7 @@ fun SettingsScreen(
                                                     .padding(horizontal = 10.dp, vertical = 4.dp),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(
-                                                    text = "${viewModel.maxParallelDownloads}",
+                                                Text(text = "${viewModel.maxParallelDownloads}",
                                                     fontSize = 14.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = TextPrimary
@@ -814,14 +799,12 @@ fun SettingsScreen(
                                             )
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Column {
-                                                Text(
-                                                    text = "Concurrent connections",
+                                                Text(text = tr("Concurrent connections"),
                                                     fontSize = 14.sp,
                                                     color = TextPrimary,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
-                                                Text(
-                                                    text = "Connections per download",
+                                                Text(text = tr("Connections per download"),
                                                     fontSize = 11.sp,
                                                     color = TextSecondary
                                                 )
@@ -855,8 +838,7 @@ fun SettingsScreen(
                                                     .padding(horizontal = 10.dp, vertical = 4.dp),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(
-                                                    text = "${viewModel.maxConcurrentConnections}",
+                                                Text(text = "${viewModel.maxConcurrentConnections}",
                                                     fontSize = 14.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = TextPrimary
@@ -871,8 +853,7 @@ fun SettingsScreen(
                                         )
 
                                         // Download Location
-                                        Text(
-                                            text = "Download Location",
+                                        Text(text = tr("Download Location"),
                                             fontSize = 13.sp,
                                             color = TextSecondary,
                                             fontWeight = FontWeight.SemiBold,
@@ -905,8 +886,7 @@ fun SettingsScreen(
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Column {
-                                                Text(
-                                                    text = "Phone Storage",
+                                                Text(text = tr("Phone Storage"),
                                                     color = TextPrimary,
                                                     fontSize = 14.sp,
                                                     fontWeight = if (isPhoneSelected) FontWeight.SemiBold else FontWeight.Normal
@@ -1008,14 +988,12 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text(
-                                        text = "Player",
+                                    Text(text = tr("Player"),
                                         fontSize = 15.sp,
                                         color = TextPrimary,
                                         fontWeight = FontWeight.SemiBold
                                     )
-                                    Text(
-                                        text = "Skip Intro: ${if (skipIntroEnabled) "On" else "Off"} • $nextEpSummary",
+                                    Text(text = "Skip Intro: ${if (skipIntroEnabled) "On" else "Off"} • $nextEpSummary",
                                         fontSize = 12.sp,
                                         color = TextSecondary
                                     )
@@ -1035,8 +1013,7 @@ fun SettingsScreen(
                                 containerColor = ObsidianCard,
                                 shape = RoundedCornerShape(20.dp),
                                 title = {
-                                    Text(
-                                        text = "Player Preferences",
+                                    Text(text = tr("Player Preferences"),
                                         color = TextPrimary,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 18.sp
@@ -1063,14 +1040,12 @@ fun SettingsScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
                                             Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
-                                                Text(
-                                                    text = "Skip Intro Button",
+                                                Text(text = tr("Skip Intro Button"),
                                                     fontSize = 14.sp,
                                                     color = TextPrimary,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
-                                                Text(
-                                                    text = "Show Skip Intro on supported episodes",
+                                                Text(text = tr("Show Skip Intro on supported episodes"),
                                                     fontSize = 11.sp,
                                                     color = TextSecondary
                                                 )
@@ -1094,8 +1069,7 @@ fun SettingsScreen(
                                             modifier = Modifier.padding(vertical = 12.dp)
                                         )
 
-                                        Text(
-                                            text = "Next Episode Button Timing",
+                                        Text(text = tr("Next Episode Button Timing"),
                                             fontSize = 13.sp,
                                             color = TextSecondary,
                                             fontWeight = FontWeight.SemiBold,
@@ -1178,8 +1152,7 @@ fun SettingsScreen(
                                                         .padding(horizontal = 10.dp, vertical = 4.dp),
                                                     contentAlignment = Alignment.Center
                                                 ) {
-                                                    Text(
-                                                        text = "${nextEpCustomMins}m",
+                                                    Text(text = "${nextEpCustomMins}m",
                                                         fontSize = 13.sp,
                                                         fontWeight = FontWeight.Bold,
                                                         color = TextPrimary
@@ -1204,8 +1177,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(18.dp))
 
                 // Section Label: NETWORK
-                Text(
-                    text = "NETWORK",
+                Text(text = tr("NETWORK"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextSecondary.copy(alpha = 0.8f),
@@ -1248,8 +1220,7 @@ fun SettingsScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text(
-                                    text = "DNS over HTTPS",
+                                Text(text = tr("DNS over HTTPS"),
                                     color = TextPrimary,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 18.sp
@@ -1299,8 +1270,7 @@ fun SettingsScreen(
                                 modifier = Modifier.verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
-                                Text(
-                                    text = "Encrypts DNS queries for posters, metadata & streams.",
+                                Text(text = tr("Encrypts DNS queries for posters, metadata & streams."),
                                     color = TextSecondary,
                                     fontSize = 12.sp,
                                     modifier = Modifier.padding(bottom = 6.dp)
@@ -1338,8 +1308,7 @@ fun SettingsScreen(
                                                 )
                                                 if (isFastest) {
                                                     Spacer(modifier = Modifier.width(6.dp))
-                                                    Text(
-                                                        text = "FASTEST",
+                                                    Text(text = tr("FASTEST"),
                                                         color = Color(0xFF4CAF50),
                                                         fontSize = 9.sp,
                                                         fontWeight = FontWeight.Bold,
@@ -1379,8 +1348,8 @@ fun SettingsScreen(
                                     OutlinedTextField(
                                         value = tempCustomUrl,
                                         onValueChange = { tempCustomUrl = it },
-                                        label = { Text("Custom DoH URL", color = TextSecondary, fontSize = 12.sp) },
-                                        placeholder = { Text("https://dns.example.com/dns-query", color = TextSecondary.copy(alpha = 0.5f), fontSize = 12.sp) },
+                                        label = { Text(tr("Custom DoH URL"), color = TextSecondary, fontSize = 12.sp) },
+                                        placeholder = { Text(tr("https://dns.example.com/dns-query"), color = TextSecondary.copy(alpha = 0.5f), fontSize = 12.sp) },
                                         singleLine = true,
                                         colors = OutlinedTextFieldDefaults.colors(
                                             focusedTextColor = TextPrimary,
@@ -1443,8 +1412,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "DNS over HTTPS (DoH)",
+                            Text(text = tr("DNS over HTTPS (DoH)"),
                                 fontSize = 15.sp,
                                 color = TextPrimary,
                                 fontWeight = FontWeight.SemiBold
@@ -1467,8 +1435,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(18.dp))
 
                 // Section Label: ABOUT & COMMUNITY
-                Text(
-                    text = "ABOUT & COMMUNITY",
+                Text(text = tr("ABOUT & COMMUNITY"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextSecondary.copy(alpha = 0.8f),
@@ -1513,14 +1480,12 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text(
-                                        text = "Join Telegram Channel",
+                                    Text(text = tr("Join Telegram Channel"),
                                         fontSize = 15.sp,
                                         color = TextPrimary,
                                         fontWeight = FontWeight.SemiBold
                                     )
-                                    Text(
-                                        text = "Get early access, requests & updates",
+                                    Text(text = tr("Get early access, requests & updates"),
                                         fontSize = 12.sp,
                                         color = TextSecondary
                                     )
@@ -1565,14 +1530,12 @@ fun SettingsScreen(
                             )
                             Spacer(modifier = Modifier.width(14.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Official Website",
+                                Text(text = tr("Official Website"),
                                     color = TextPrimary,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
-                                Text(
-                                    text = "Visit anyfilm.pages.dev",
+                                Text(text = tr("Visit anyfilm.pages.dev"),
                                     color = TextSecondary,
                                     fontSize = 12.sp
                                 )
@@ -1644,8 +1607,7 @@ fun SettingsScreen(
                                                 )
                                                 if (false) {
                                                     if (isUnlocked) {
-                                                        Text(
-                                                            text = "Unlocked (${viewModel.getRemainingUnlockTimeFormatted()})",
+                                                        Text(text = "Unlocked (${viewModel.getRemainingUnlockTimeFormatted()})",
                                                             fontSize = 11.sp,
                                                             color = Color(0xFF4CAF50),
                                                             fontWeight = FontWeight.Medium
@@ -1659,8 +1621,7 @@ fun SettingsScreen(
                                                                 modifier = Modifier.size(11.dp)
                                                             )
                                                             Spacer(modifier = Modifier.width(3.dp))
-                                                            Text(
-                                                                text = "12h Pass (Free)",
+                                                            Text(text = tr("12h Pass (Free)"),
                                                                 fontSize = 11.sp,
                                                                 color = TextSecondary
                                                             )
@@ -1766,7 +1727,7 @@ fun SettingsScreen(
                     ) {
                         Icon(imageVector = Icons.Filled.ExitToApp, contentDescription = "Log Out")
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Sign Out", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text(tr("Sign Out"), fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     }
                 }
 
@@ -1821,14 +1782,12 @@ fun WatchTogetherHubDialog(
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
-                                Text(
-                                    text = "Watch Together",
+                                Text(text = tr("Watch Together"),
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextPrimary
                                 )
-                                Text(
-                                    text = "Live anime parties",
+                                Text(text = tr("Live anime parties"),
                                     fontSize = 12.sp,
                                     color = TextSecondary
                                 )
@@ -1875,15 +1834,13 @@ fun WatchTogetherHubDialog(
                                 modifier = Modifier.size(64.dp)
                             )
                             Spacer(modifier = Modifier.height(16.dp))
-                            Text(
-                                text = "No Public Rooms Streaming",
+                            Text(text = tr("No Public Rooms Streaming"),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "Tap the + button above to join with a code, or create your own room from the watch page!",
+                            Text(text = tr("Tap the + button above to join with a code, or create your own room from the watch page!"),
                                 fontSize = 13.sp,
                                 color = TextSecondary,
                                 textAlign = TextAlign.Center
@@ -1896,8 +1853,7 @@ fun WatchTogetherHubDialog(
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             item {
-                                Text(
-                                    text = "PUBLIC LIVE ROOMS (${viewModel.w2gPublicRooms.size})",
+                                Text(text = "PUBLIC LIVE ROOMS (${viewModel.w2gPublicRooms.size})",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextSecondary.copy(alpha = 0.8f),
@@ -1953,8 +1909,7 @@ fun WatchTogetherHubDialog(
 
                                             Spacer(modifier = Modifier.height(4.dp))
 
-                                            Text(
-                                                text = "Episode ${room.episode?.episodeNumber ?: 1} • Host: ${room.host?.name ?: "Host"}",
+                                            Text(text = "Episode ${room.episode?.episodeNumber ?: 1} • Host: ${room.host?.name ?: "Host"}",
                                                 fontSize = 12.sp,
                                                 color = TextSecondary,
                                                 maxLines = 1,
@@ -1971,8 +1926,7 @@ fun WatchTogetherHubDialog(
                                                     color = CinematicRed.copy(alpha = 0.2f),
                                                     shape = RoundedCornerShape(4.dp)
                                                 ) {
-                                                    Text(
-                                                        text = "🔴 LIVE",
+                                                    Text(text = tr("🔴 LIVE"),
                                                         fontSize = 10.sp,
                                                         fontWeight = FontWeight.Bold,
                                                         color = CinematicRed,
@@ -1993,8 +1947,7 @@ fun WatchTogetherHubDialog(
                                                     )
                                                 }
 
-                                                Text(
-                                                    text = "👥 ${room.members ?: 1}",
+                                                Text(text = "👥 ${room.members ?: 1}",
                                                     fontSize = 11.sp,
                                                     color = TextSecondary
                                                 )
@@ -2018,8 +1971,7 @@ fun WatchTogetherHubDialog(
                             onDismissRequest = { showJoinCodeDialog = false },
                             containerColor = ObsidianCard,
                             title = {
-                                Text(
-                                    text = "Join Watch Party",
+                                Text(text = tr("Join Watch Party"),
                                     color = TextPrimary,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 18.sp
@@ -2027,8 +1979,7 @@ fun WatchTogetherHubDialog(
                             },
                             text = {
                                 Column {
-                                    Text(
-                                        text = "Enter your friend's 12-character room code:",
+                                    Text(text = tr("Enter your friend's 12-character room code:"),
                                         color = TextSecondary,
                                         fontSize = 13.sp
                                     )
@@ -2036,7 +1987,7 @@ fun WatchTogetherHubDialog(
                                     OutlinedTextField(
                                         value = inputCode,
                                         onValueChange = { inputCode = it },
-                                        placeholder = { Text("e.g. xnqlrpw9x1aa", color = TextSecondary.copy(alpha = 0.5f)) },
+                                        placeholder = { Text(tr("e.g. xnqlrpw9x1aa"), color = TextSecondary.copy(alpha = 0.5f)) },
                                         singleLine = true,
                                         colors = OutlinedTextFieldDefaults.colors(
                                             focusedBorderColor = CinematicRed,
@@ -2080,7 +2031,7 @@ fun WatchTogetherHubDialog(
                                     if (isJoining) {
                                         CircularProgressIndicator(color = Color.White, modifier = Modifier.size(16.dp))
                                     } else {
-                                        Text("Join", fontWeight = FontWeight.Bold)
+                                        Text(tr("Join"), fontWeight = FontWeight.Bold)
                                     }
                                 }
                             },

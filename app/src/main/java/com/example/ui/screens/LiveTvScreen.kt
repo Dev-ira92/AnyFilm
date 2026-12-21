@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import android.content.Context
 import androidx.annotation.OptIn
@@ -842,15 +843,13 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                             .background(CinematicRed, RoundedCornerShape(2.dp))
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Live TV",
+                    Text(text = tr("Live TV"),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "${channels.size} channels",
+                    Text(text = "${channels.size} channels",
                         fontSize = 13.sp,
                         color = TextSecondary
                     )
@@ -873,8 +872,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                             contentScale = ContentScale.Crop
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "AF",
+                        Text(text = tr("AF"),
                             color = TextPrimary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
@@ -906,7 +904,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp),
-                placeholder = { Text("Search channel...", color = TextSecondary, fontSize = 13.sp) },
+                placeholder = { Text(tr("Search channel..."), color = TextSecondary, fontSize = 13.sp) },
                 leadingIcon = {
                     Icon(Icons.Filled.Search, contentDescription = "Search", tint = TextSecondary, modifier = Modifier.size(20.dp))
                 },
@@ -970,7 +968,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
                         Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = CinematicRed, modifier = Modifier.size(46.dp))
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("Could Not Load Channels", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text(tr("Could Not Load Channels"), color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         Text(errorMessage ?: "", color = TextSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
                         Spacer(modifier = Modifier.height(16.dp))
                         Button(
@@ -980,7 +978,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                             colors = ButtonDefaults.buttonColors(containerColor = CinematicRed),
                             shape = RoundedCornerShape(8.dp)
                         ) {
-                            Text("Retry")
+                            Text(tr("Retry"))
                         }
                     }
                 }
@@ -989,7 +987,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Filled.TvOff, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(46.dp))
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("No channels found", color = TextSecondary, fontSize = 15.sp)
+                        Text(tr("No channels found"), color = TextSecondary, fontSize = 15.sp)
                     }
                 }
             } else {
@@ -1411,8 +1409,7 @@ fun SelectCountryDialog(
                     .fillMaxSize()
                     .padding(20.dp)
             ) {
-                Text(
-                    text = "Select Country",
+                Text(text = tr("Select Country"),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
@@ -1423,7 +1420,7 @@ fun SelectCountryDialog(
                 OutlinedTextField(
                     value = countrySearch,
                     onValueChange = { countrySearch = it },
-                    placeholder = { Text("Search country...", color = TextSecondary, fontSize = 13.sp) },
+                    placeholder = { Text(tr("Search country..."), color = TextSecondary, fontSize = 13.sp) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp),
@@ -1507,8 +1504,7 @@ fun SelectCountryDialog(
                     horizontalArrangement = Arrangement.End
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text(
-                            text = "Close",
+                        Text(text = tr("Close"),
                             color = CinematicRed,
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp
@@ -2213,7 +2209,7 @@ fun UnifiedLiveTvPlayerDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.Lock, contentDescription = "Locked", tint = CinematicRed, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Screen Locked (Tap to Unlock)", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(tr("Screen Locked (Tap to Unlock)"), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -2280,8 +2276,7 @@ fun UnifiedLiveTvPlayerDialog(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            text = "LIVE • ${channel.category}",
+                                        Text(text = "LIVE • ${channel.category}",
                                             color = CinematicRed,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.SemiBold
@@ -2520,8 +2515,7 @@ fun UnifiedLiveTvPlayerDialog(
                                         .background(Color.Black.copy(alpha = 0.88f))
                                         .padding(horizontal = 12.dp, vertical = 8.dp)
                                 ) {
-                                    Text(
-                                        text = "Quick Channels (${channels.size})",
+                                    Text(text = "Quick Channels (${channels.size})",
                                         color = TextPrimary,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
@@ -2595,8 +2589,7 @@ fun UnifiedLiveTvPlayerDialog(
                                             .background(CinematicRed, CircleShape)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "LIVE BROADCAST",
+                                    Text(text = tr("LIVE BROADCAST"),
                                         color = Color.White,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
@@ -2617,8 +2610,7 @@ fun UnifiedLiveTvPlayerDialog(
                                                 .clickable { showChannelDrawer = !showChannelDrawer }
                                                 .padding(horizontal = 10.dp, vertical = 5.dp)
                                         ) {
-                                            Text(
-                                                text = "CHANNELS (${channels.size})",
+                                            Text(text = "CHANNELS (${channels.size})",
                                                 color = Color.White,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold
@@ -2655,7 +2647,7 @@ fun UnifiedLiveTvPlayerDialog(
                 AlertDialog(
                     onDismissRequest = { showAudioDialog = false },
                     title = {
-                        Text("Audio Language Tracks", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(tr("Audio Language Tracks"), color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     },
                     text = {
                         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2702,7 +2694,7 @@ fun UnifiedLiveTvPlayerDialog(
                     },
                     confirmButton = {
                         TextButton(onClick = { showAudioDialog = false }) {
-                            Text("Close", color = CinematicRed)
+                            Text(tr("Close"), color = CinematicRed)
                         }
                     },
                     containerColor = ObsidianCard
@@ -2752,24 +2744,24 @@ fun UnifiedLiveTvPlayerDialog(
                         ) {
                             Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = CinematicRed, modifier = Modifier.size(40.dp))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text("Stream Unavailable", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Text(tr("Stream Unavailable"), color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(resolveError ?: "", color = TextSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
                             Spacer(modifier = Modifier.height(16.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(onClick = onDismiss) {
-                                    Text("Back", color = TextSecondary)
+                                    Text(tr("Back"), color = TextSecondary)
                                 }
                                 if (nextChannel != null) {
                                     OutlinedButton(onClick = { onSelectChannel(nextChannel) }) {
-                                        Text("Next Channel", color = TextPrimary)
+                                        Text(tr("Next Channel"), color = TextPrimary)
                                     }
                                 }
                                 Button(
                                     onClick = { reloadCurrentStream() },
                                     colors = ButtonDefaults.buttonColors(containerColor = CinematicRed)
                                 ) {
-                                    Text("Retry")
+                                    Text(tr("Retry"))
                                 }
                             }
                         }

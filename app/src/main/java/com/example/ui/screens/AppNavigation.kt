@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -182,8 +183,7 @@ fun SplashScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            Text(
-                text = "Stream Endless Cinema",
+            Text(text = tr("Stream Endless Cinema"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Normal,
                 letterSpacing = 1.5.sp,
@@ -271,8 +271,7 @@ fun LockoutScreen(viewModel: MovieViewModel) {
                     .padding(bottom = 16.dp)
             )
 
-            Text(
-                text = "Service Restriction",
+            Text(text = tr("Service Restriction"),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary,
@@ -280,8 +279,7 @@ fun LockoutScreen(viewModel: MovieViewModel) {
             )
 
             // Clickable text to unlock developer mode
-            Text(
-                text = "This application is not available in your current region.",
+            Text(text = tr("This application is not available in your current region."),
                 fontSize = 15.sp,
                 color = TextSecondary,
                 textAlign = TextAlign.Center,
@@ -308,16 +306,14 @@ fun LockoutScreen(viewModel: MovieViewModel) {
                     modifier = Modifier.padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
-                        text = "STUDIO EMULATOR MODE ACTIVE",
+                    Text(text = tr("STUDIO EMULATOR MODE ACTIVE"),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = AccentAmber,
                         letterSpacing = 1.sp
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "To bypass geographic carrier restrictions, tap the message above 10 times and enter security access key or use the Auto-Bypass below.",
+                    Text(text = tr("To bypass geographic carrier restrictions, tap the message above 10 times and enter security access key or use the Auto-Bypass below."),
                         fontSize = 12.sp,
                         color = TextSecondary,
                         textAlign = TextAlign.Center
@@ -336,7 +332,7 @@ fun LockoutScreen(viewModel: MovieViewModel) {
                     ) {
                         Icon(Icons.Filled.Terminal, contentDescription = "Bypass", modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Auto-Bypass Lockout", fontWeight = FontWeight.Bold)
+                        Text(tr("Auto-Bypass Lockout"), fontWeight = FontWeight.Bold)
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -348,14 +344,14 @@ fun LockoutScreen(viewModel: MovieViewModel) {
         if (viewModel.showPasswordDialog) {
             AlertDialog(
                 onDismissRequest = { viewModel.showPasswordDialog = false },
-                title = { Text("Laboratory Security Gateway", color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+                title = { Text(tr("Laboratory Security Gateway"), color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold) },
                 text = {
                     Column {
-                        Text("Enter decryption or bypass developer credentials:", color = TextSecondary, fontSize = 13.sp, modifier = Modifier.padding(bottom = 12.dp))
+                        Text(tr("Enter decryption or bypass developer credentials:"), color = TextSecondary, fontSize = 13.sp, modifier = Modifier.padding(bottom = 12.dp))
                         OutlinedTextField(
                             value = passwordInput,
                             onValueChange = { passwordInput = it },
-                            label = { Text("Gateway Key") },
+                            label = { Text(tr("Gateway Key")) },
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = TextPrimary,
                                 unfocusedTextColor = TextPrimary,
@@ -366,7 +362,7 @@ fun LockoutScreen(viewModel: MovieViewModel) {
                             modifier = Modifier.fillMaxWidth().testTag("password_input")
                         )
                         if (loginError) {
-                            Text("Invalid security key. Hint: 'or666'", color = CinematicRed, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                            Text(tr("Invalid security key. Hint: 'or666'"), color = CinematicRed, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                         }
                     }
                 },
@@ -382,12 +378,12 @@ fun LockoutScreen(viewModel: MovieViewModel) {
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = CinematicRed)
                     ) {
-                        Text("Verify Key")
+                        Text(tr("Verify Key"))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { viewModel.showPasswordDialog = false }) {
-                        Text("Cancel", color = TextSecondary)
+                        Text(tr("Cancel"), color = TextSecondary)
                     }
                 },
                 containerColor = ObsidianCard
@@ -454,8 +450,7 @@ fun TelegramJoinDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // Subtitle / Description
-                Text(
-                    text = "Be a special member of our Telegram family \u2014 get early access, request titles, and hear about new features first.",
+                Text(text = tr("Be a special member of our Telegram family \u2014 get early access, request titles, and hear about new features first."),
                     color = Color(0xFFA6A6B0),
                     fontSize = 13.5.sp,
                     lineHeight = 19.sp,
@@ -501,8 +496,7 @@ fun TelegramJoinDialog(
                                 .rotate(-25f)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Join Telegram",
+                        Text(text = tr("Join Telegram"),
                             color = Color.White,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
@@ -516,8 +510,7 @@ fun TelegramJoinDialog(
                 TextButton(
                     onClick = onDismiss
                 ) {
-                    Text(
-                        text = "Maybe later",
+                    Text(text = tr("Maybe later"),
                         color = Color(0xFF92929D),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
@@ -558,8 +551,7 @@ fun ForceUpdateFullScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text(
-                text = "Update Required to Continue",
+            Text(text = tr("Update Required to Continue"),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -568,8 +560,7 @@ fun ForceUpdateFullScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            Text(
-                text = "Version ${updateInfo.latestVersionName} is now available",
+            Text(text = "Version ${updateInfo.latestVersionName} is now available",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = CinematicRed
@@ -583,8 +574,7 @@ fun ForceUpdateFullScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "What's New in this update:",
+                    Text(text = tr("What's New in this update:"),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
@@ -638,8 +628,7 @@ fun ForceUpdateFullScreen(
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Update Now",
+                    Text(text = tr("Update Now"),
                         color = Color.White,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
@@ -672,8 +661,7 @@ fun ForceUpdateFullScreen(
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Download from Website",
+                    Text(text = tr("Download from Website"),
                         color = TextPrimary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
@@ -697,8 +685,7 @@ fun ForceUpdateFullScreen(
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Watch Offline Downloads",
+                    Text(text = tr("Watch Offline Downloads"),
                         color = TextPrimary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
@@ -759,8 +746,7 @@ fun AppUpdateDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Text(
-                    text = "New Version Available",
+                Text(text = tr("New Version Available"),
                     color = Color.White,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
@@ -769,8 +755,7 @@ fun AppUpdateDialog(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                Text(
-                    text = "Version ${updateInfo.latestVersionName}",
+                Text(text = "Version ${updateInfo.latestVersionName}",
                     color = CinematicRed,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
@@ -793,8 +778,7 @@ fun AppUpdateDialog(
                     }
                 } else {
                     Spacer(modifier = Modifier.height(10.dp))
-                    Text(
-                        text = "A new update is available with improvements and fixes.",
+                    Text(text = tr("A new update is available with improvements and fixes."),
                         color = Color(0xFFB0B3B8),
                         fontSize = 13.sp,
                         textAlign = TextAlign.Center,
@@ -841,8 +825,7 @@ fun AppUpdateDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Download & Install",
+                        Text(text = tr("Download & Install"),
                             color = Color.White,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
@@ -875,8 +858,7 @@ fun AppUpdateDialog(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Download from Website",
+                        Text(text = tr("Download from Website"),
                             color = Color.White,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium
@@ -885,8 +867,7 @@ fun AppUpdateDialog(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     TextButton(onClick = onDismiss) {
-                        Text(
-                            text = "Later",
+                        Text(text = tr("Later"),
                             color = Color(0xFF8E8E93),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium
@@ -969,7 +950,7 @@ fun MainContent(viewModel: MovieViewModel) {
                                 selected = activeTab == "home",
                                 onClick = { activeTab = "home" },
                                 icon = { Icon(if (activeTab == "home") Icons.Filled.Home else Icons.Outlined.Home, contentDescription = "Home") },
-                                label = { Text("Home", fontSize = 11.sp) },
+                                label = { Text(tr("Home"), fontSize = 11.sp) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = CinematicRed,
                                     selectedTextColor = CinematicRed,
@@ -983,7 +964,7 @@ fun MainContent(viewModel: MovieViewModel) {
                                 selected = activeTab == "search",
                                 onClick = { activeTab = "search" },
                                 icon = { Icon(if (activeTab == "search") Icons.Filled.Search else Icons.Outlined.Search, contentDescription = "Search") },
-                                label = { Text("Search", fontSize = 11.sp) },
+                                label = { Text(tr("Search"), fontSize = 11.sp) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = CinematicRed,
                                     selectedTextColor = CinematicRed,
@@ -997,7 +978,7 @@ fun MainContent(viewModel: MovieViewModel) {
                                 selected = activeTab == "livetv",
                                 onClick = { activeTab = "livetv" },
                                 icon = { Icon(if (activeTab == "livetv") Icons.Filled.LiveTv else Icons.Outlined.LiveTv, contentDescription = "Live TV") },
-                                label = { Text("Live TV", fontSize = 11.sp) },
+                                label = { Text(tr("Live TV"), fontSize = 11.sp) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = CinematicRed,
                                     selectedTextColor = CinematicRed,
@@ -1013,7 +994,7 @@ fun MainContent(viewModel: MovieViewModel) {
                             selected = activeTab == "download",
                             onClick = { activeTab = "download" },
                             icon = { Icon(if (activeTab == "download") Icons.Filled.Download else Icons.Outlined.Download, contentDescription = "Download") },
-                            label = { Text("Download", fontSize = 11.sp) },
+                            label = { Text(tr("Download"), fontSize = 11.sp) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = CinematicRed,
                                 selectedTextColor = CinematicRed,
@@ -1029,7 +1010,7 @@ fun MainContent(viewModel: MovieViewModel) {
                                 selected = activeTab == "settings",
                                 onClick = { activeTab = "settings" },
                                 icon = { Icon(if (activeTab == "settings") Icons.Filled.Settings else Icons.Outlined.Settings, contentDescription = "Settings") },
-                                label = { Text("Settings", fontSize = 11.sp) },
+                                label = { Text(tr("Settings"), fontSize = 11.sp) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = CinematicRed,
                                     selectedTextColor = CinematicRed,

@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -119,7 +120,7 @@ fun WatchlistScreen(viewModel: MovieViewModel, onBack: () -> Unit = {}) {
                 Icon(Icons.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text("My Watchlist", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text(tr("My Watchlist"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
         }
 
         if (favorites.isEmpty()) {
@@ -127,7 +128,7 @@ fun WatchlistScreen(viewModel: MovieViewModel, onBack: () -> Unit = {}) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Filled.BookmarkAdd, contentDescription = "Watchlist empty", tint = TextSecondary, modifier = Modifier.size(64.dp))
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Your watchlist is empty", color = TextSecondary, fontSize = 15.sp)
+                    Text(tr("Your watchlist is empty"), color = TextSecondary, fontSize = 15.sp)
                 }
             }
         } else {
@@ -228,7 +229,7 @@ fun HistoryScreen(viewModel: MovieViewModel, onBack: () -> Unit = {}) {
                 Icon(Icons.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Continue Watching", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text(tr("Continue Watching"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
         }
 
         if (groupedHistory.isEmpty()) {
@@ -236,7 +237,7 @@ fun HistoryScreen(viewModel: MovieViewModel, onBack: () -> Unit = {}) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Filled.PlayCircleOutline, contentDescription = "History empty", tint = TextSecondary, modifier = Modifier.size(64.dp))
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("No playback history available", color = TextSecondary, fontSize = 15.sp)
+                    Text(tr("No playback history available"), color = TextSecondary, fontSize = 15.sp)
                 }
             }
         } else {
@@ -286,8 +287,7 @@ fun HistoryScreen(viewModel: MovieViewModel, onBack: () -> Unit = {}) {
                                 Text(item.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Spacer(modifier = Modifier.height(4.dp))
                                 if (item.isTvShow) {
-                                    Text(
-                                        text = "${episodesList.size} episodes watched • Tap to view",
+                                    Text(text = "${episodesList.size} episodes watched • Tap to view",
                                         fontSize = 13.sp,
                                         color = AccentAmber,
                                         fontWeight = FontWeight.Medium
@@ -395,8 +395,8 @@ fun LabScreen(viewModel: MovieViewModel) {
     ) {
         Icon(Icons.Filled.Science, contentDescription = "Laboratory", tint = AccentAmber, modifier = Modifier.size(56.dp))
         Spacer(modifier = Modifier.height(8.dp))
-        Text("BFF Laboratory Settings", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
-        Text("Sandbox & geofencing simulator config", fontSize = 13.sp, color = TextSecondary)
+        Text(tr("BFF Laboratory Settings"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+        Text(tr("Sandbox & geofencing simulator config"), fontSize = 13.sp, color = TextSecondary)
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -406,9 +406,9 @@ fun LabScreen(viewModel: MovieViewModel) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Simulate Region Carrier Settings", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                Text(tr("Simulate Region Carrier Settings"), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("Overrides SIM parameters in API handshake headers", fontSize = 12.sp, color = TextSecondary)
+                Text(tr("Overrides SIM parameters in API handshake headers"), fontSize = 12.sp, color = TextSecondary)
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -452,16 +452,16 @@ fun LabScreen(viewModel: MovieViewModel) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("BFF Proxy Host Configuration", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                Text(tr("BFF Proxy Host Configuration"), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("Route API traffic through your custom cloud instance", fontSize = 12.sp, color = TextSecondary)
+                Text(tr("Route API traffic through your custom cloud instance"), fontSize = 12.sp, color = TextSecondary)
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 OutlinedTextField(
                     value = hostText,
                     onValueChange = { hostText = it },
-                    label = { Text("Server Host URL") },
+                    label = { Text(tr("Server Host URL")) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = TextPrimary,
@@ -489,7 +489,7 @@ fun LabScreen(viewModel: MovieViewModel) {
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Gray.copy(alpha = 0.2f)),
                         modifier = Modifier.weight(1.2f)
                     ) {
-                        Text("Local Server", color = AccentAmber, fontSize = 12.sp)
+                        Text(tr("Local Server"), color = AccentAmber, fontSize = 12.sp)
                     }
 
                     Button(
@@ -500,7 +500,7 @@ fun LabScreen(viewModel: MovieViewModel) {
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Gray.copy(alpha = 0.2f)),
                         modifier = Modifier.weight(0.8f)
                     ) {
-                        Text("Default Local", color = Color.White, fontSize = 12.sp)
+                        Text(tr("Default Local"), color = Color.White, fontSize = 12.sp)
                     }
                 }
 
@@ -513,7 +513,7 @@ fun LabScreen(viewModel: MovieViewModel) {
                     colors = ButtonDefaults.buttonColors(containerColor = CinematicRed),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Save & Apply Host", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(tr("Save & Apply Host"), color = Color.White, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -525,7 +525,7 @@ fun LabScreen(viewModel: MovieViewModel) {
             colors = ButtonDefaults.buttonColors(containerColor = Color.Gray.copy(alpha = 0.2f)),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Re-Lock Sandbox & Exit Lab", color = CinematicRed, fontWeight = FontWeight.Bold)
+            Text(tr("Re-Lock Sandbox & Exit Lab"), color = CinematicRed, fontWeight = FontWeight.Bold)
         }
     }
 }

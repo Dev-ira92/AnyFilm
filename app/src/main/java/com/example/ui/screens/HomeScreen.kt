@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import com.example.R
 import androidx.compose.ui.res.stringResource
@@ -225,12 +226,11 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                             }
 
                                             if (!heroMovie.year.isNullOrBlank() && !heroMovie.rating.isNullOrBlank()) {
-                                                Text(text = "•", fontSize = 12.sp, color = TextSecondary)
+                                                Text(text = tr("•"), fontSize = 12.sp, color = TextSecondary)
                                             }
 
                                             if (!heroMovie.rating.isNullOrBlank()) {
-                                                Text(
-                                                    text = "★ ${heroMovie.rating}",
+                                                Text(text = "★ ${heroMovie.rating}",
                                                     fontSize = 12.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = Color(0xFFFFC107)
@@ -484,15 +484,13 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                 modifier = Modifier.size(54.dp)
                             )
                             Spacer(modifier = Modifier.height(14.dp))
-                            Text(
-                                text = "Unable to load feed",
+                            Text(text = tr("Unable to load feed"),
                                 color = TextPrimary,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = "Check network or switch provider in Settings",
+                            Text(text = tr("Check network or switch provider in Settings"),
                                 color = TextSecondary,
                                 fontSize = 13.sp
                             )
@@ -1000,8 +998,7 @@ fun AllCatalogScreen(
                                                     modifier = Modifier.size(16.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text(
-                                                    text = "Play",
+                                                Text(text = tr("Play"),
                                                     color = Color.White,
                                                     fontSize = 13.sp,
                                                     fontWeight = FontWeight.Bold
@@ -1157,8 +1154,7 @@ fun AllCatalogScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = "Play",
+                                Text(text = tr("Play"),
                                     color = Color.White,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold

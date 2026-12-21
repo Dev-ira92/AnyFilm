@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -340,8 +341,7 @@ fun OttHubScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text(
-                            text = "Could not load content",
+                        Text(text = tr("Could not load content"),
                             color = Color(0xFFCCCCCC),
                             fontSize = 15.sp
                         )
@@ -352,7 +352,7 @@ fun OttHubScreen(
                         ) {
                             Icon(Icons.Default.Refresh, contentDescription = "Retry", tint = Color.White)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Retry", color = Color.White)
+                            Text(tr("Retry"), color = Color.White)
                         }
                     }
                 }
@@ -463,8 +463,7 @@ fun OttHubScreen(
                                     fontSize = 13.sp,
                                     color = Color(0xFFCCCCCC)
                                 )
-                                Text(
-                                    text = "·",
+                                Text(text = tr("·"),
                                     fontSize = 13.sp,
                                     color = Color(0xFF888888)
                                 )
@@ -474,8 +473,7 @@ fun OttHubScreen(
                                     color = Color(0xFFCCCCCC)
                                 )
                                 if (!heroItem.rating.isNullOrBlank()) {
-                                    Text(
-                                        text = "·",
+                                    Text(text = tr("·"),
                                         fontSize = 13.sp,
                                         color = Color(0xFF888888)
                                     )
@@ -526,8 +524,7 @@ fun OttHubScreen(
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = "Play",
+                                Text(text = tr("Play"),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 15.sp,
                                     color = playTextColor
@@ -667,8 +664,7 @@ fun TopTenRankShelf(
                     .clickable { onMovieClick(movie) }
             ) {
                 // Hollow outline rank number (Visible crisp white stroke outline)
-                Text(
-                    text = "${index + 1}",
+                Text(text = "${index + 1}",
                     fontSize = 82.sp,
                     fontWeight = FontWeight.Black,
                     style = TextStyle(
@@ -815,8 +811,7 @@ fun OttSearchContent(
                 Spacer(modifier = Modifier.width(10.dp))
                 Box(modifier = Modifier.weight(1f)) {
                     if (searchQuery.isEmpty()) {
-                        Text(
-                            text = "Search ${platform.name}",
+                        Text(text = "Search ${platform.name}",
                             color = Color(0xFF707080),
                             fontSize = 15.sp
                         )

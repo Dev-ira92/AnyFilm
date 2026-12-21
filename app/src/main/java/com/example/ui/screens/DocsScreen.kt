@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloatAsState
@@ -80,14 +81,12 @@ fun DocsScreen(viewModel: MovieViewModel, onClose: () -> Unit) {
             TopAppBar(
                 title = {
                     Column {
-                        Text(
-                            text = "MovieBox API Docs",
+                        Text(text = tr("MovieBox API Docs"),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
-                        Text(
-                            text = "Decompiled BFF Protocol & Handshake v16.2.1",
+                        Text(text = tr("Decompiled BFF Protocol & Handshake v16.2.1"),
                             fontSize = 11.sp,
                             color = AccentAmber
                         )
@@ -117,7 +116,7 @@ fun DocsScreen(viewModel: MovieViewModel, onClose: () -> Unit) {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("Search parameters, endpoints, secrets...", color = TextSecondary, fontSize = 14.sp) },
+                placeholder = { Text(tr("Search parameters, endpoints, secrets..."), color = TextSecondary, fontSize = 14.sp) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search", tint = TextSecondary) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
@@ -152,8 +151,8 @@ fun DocsScreen(viewModel: MovieViewModel, onClose: () -> Unit) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Filled.SearchOff, contentDescription = "No results", tint = TextSecondary, modifier = Modifier.size(64.dp))
                         Spacer(modifier = Modifier.height(12.dp))
-                        Text("No matching documentation found", color = TextSecondary, fontSize = 15.sp)
-                        Text("Try searching for 'signature', 'or666', or 'BFF'", color = Color.Gray, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                        Text(tr("No matching documentation found"), color = TextSecondary, fontSize = 15.sp)
+                        Text(tr("Try searching for 'signature', 'or666', or 'BFF'"), color = Color.Gray, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
             } else {

@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -503,7 +504,7 @@ fun DownloadItemOptionsMenu(
             shadowElevation = 8.dp
         ) {
             DropdownMenuItem(
-                text = { Text("Save", color = Color.White, fontSize = 14.sp) },
+                text = { Text(tr("Save"), color = Color.White, fontSize = 14.sp) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Filled.Save,
@@ -519,7 +520,7 @@ fun DownloadItemOptionsMenu(
             )
 
             DropdownMenuItem(
-                text = { Text("Share", color = Color.White, fontSize = 14.sp) },
+                text = { Text(tr("Share"), color = Color.White, fontSize = 14.sp) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Filled.Share,
@@ -535,7 +536,7 @@ fun DownloadItemOptionsMenu(
             )
 
             DropdownMenuItem(
-                text = { Text("Delete", color = Color(0xFFEF4444), fontSize = 14.sp) },
+                text = { Text(tr("Delete"), color = Color(0xFFEF4444), fontSize = 14.sp) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Filled.Delete,
@@ -814,16 +815,14 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Text(
-                    text = "Downloaded media will appear here.",
+                Text(text = tr("Downloaded media will appear here."),
                     color = TextSecondary,
                     fontSize = 14.sp
                 )
             }
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
-                Text(
-                    text = "My Downloads",
+                Text(text = tr("My Downloads"),
                     color = TextPrimary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
@@ -835,7 +834,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                 ) {
                     if (activeDownloads.isNotEmpty()) {
                         item {
-                            Text("Downloading...", color = CinematicRed, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
+                            Text(tr("Downloading..."), color = CinematicRed, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
                         }
                         items(activeDownloads) { active ->
                             val anyFilmDir = remember {
@@ -997,7 +996,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                     }
                     if (downloadedFiles.isNotEmpty()) {
                         item {
-                            Text("Completed", color = TextSecondary, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp))
+                            Text(tr("Completed"), color = TextSecondary, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp))
                         }
                         val groupedFiles = downloadedFiles.groupBy { file ->
                             val name = file.nameWithoutExtension
@@ -1386,8 +1385,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         .padding(horizontal = 20.dp)
                         .padding(bottom = 32.dp)
                 ) {
-                    Text(
-                        text = "Play With",
+                    Text(text = tr("Play With"),
                         color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -1443,15 +1441,13 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = "AnyFilm Player",
+                                Text(text = tr("AnyFilm Player"),
                                     color = TextPrimary,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "IN-APP",
+                                Text(text = tr("IN-APP"),
                                     color = CinematicRed,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -1460,8 +1456,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 )
                             }
-                            Text(
-                                text = "Built-in cinema player with controls",
+                            Text(text = tr("Built-in cinema player with controls"),
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -1471,8 +1466,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
 
                     if (externalPlayers.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(14.dp))
-                        Text(
-                            text = "Other Installed Players",
+                        Text(text = tr("Other Installed Players"),
                             color = TextSecondary,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -1520,8 +1514,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
-                                    Text(
-                                        text = "External player",
+                                    Text(text = tr("External player"),
                                         color = TextSecondary,
                                         fontSize = 11.sp
                                     )
@@ -1555,14 +1548,12 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "System Dialog / More Apps...",
+                            Text(text = tr("System Dialog / More Apps..."),
                                 color = TextPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
-                            Text(
-                                text = "Choose from standard Android popup",
+                            Text(text = tr("Choose from standard Android popup"),
                                 color = TextSecondary,
                                 fontSize = 11.sp
                             )

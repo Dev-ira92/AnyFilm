@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -271,8 +272,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                     ) {
                         Icon(Icons.Filled.VolumeUp, contentDescription = "Audio Language", tint = TextSecondary, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "Audio: $audioDisplay",
+                        Text(text = "Audio: $audioDisplay",
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
@@ -361,8 +361,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                     // More Like This Section
                     if (viewModel.detailRecommendations.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = "More Like This",
+                        Text(text = tr("More Like This"),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary,
@@ -401,7 +400,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                         ) {
                             Icon(Icons.Filled.PlayArrow, contentDescription = "Play")
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Stream Movie in High Definition", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Text(tr("Stream Movie in High Definition"), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         }
 
                         Spacer(modifier = Modifier.height(10.dp))
@@ -432,16 +431,15 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Loading options...", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                Text(tr("Loading options..."), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                             } else {
                                 Icon(Icons.Filled.Download, contentDescription = "Download Movie", tint = Color.White)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Download Movie", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                Text(tr("Download Movie"), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                             }
                         }
                     } else if (!viewModel.isAniFam) {
-                        Text(
-                            text = "Seasons",
+                        Text(text = tr("Seasons"),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary,
@@ -489,8 +487,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = "Loading episodes...",
+                                Text(text = tr("Loading episodes..."),
                                     color = TextSecondary,
                                     fontSize = 13.sp
                                 )
@@ -505,8 +502,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                 .padding(vertical = 36.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "No episodes available for this season",
+                            Text(text = tr("No episodes available for this season"),
                                 color = TextSecondary,
                                 fontSize = 14.sp
                             )
@@ -539,8 +535,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                             )
                             Spacer(modifier = Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Episode ${ep.episodeNumber}",
+                                Text(text = "Episode ${ep.episodeNumber}",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = AccentAmber

@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,8 +83,7 @@ fun MovieBoxSectionRow(
                             .clickable(onClick = onSeeAll)
                             .padding(horizontal = 6.dp, vertical = 4.dp)
                     ) {
-                        Text(
-                            text = "All",
+                        Text(text = tr("All"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextSecondary
@@ -311,8 +311,7 @@ fun MovieBoxSectionRow(
                     itemsIndexed(uniqueItems, key = { _, it -> it.id }) { rankIdx, movie ->
                         Box(modifier = Modifier.width(115.dp)) {
                             MovieGridItem(movie) { onItemClick(movie) }
-                            Text(
-                                text = "${rankIdx + 1}",
+                            Text(text = "${rankIdx + 1}",
                                 color = Color.White.copy(alpha = 0.92f),
                                 fontSize = 36.sp,
                                 fontWeight = FontWeight.Black,
@@ -464,8 +463,7 @@ fun MovieBoxFilterSheet(
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
                 }
-                Text(
-                    text = "Filter",
+                Text(text = tr("Filter"),
                     color = Color.White,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
@@ -536,7 +534,7 @@ fun MovieBoxFilterSheet(
                 }
             } else if (results.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No results found", color = TextSecondary, fontSize = 14.sp)
+                    Text(tr("No results found"), color = TextSecondary, fontSize = 14.sp)
                 }
             } else {
                 val chunked = results.chunked(3)
@@ -615,7 +613,7 @@ fun MovieBoxFilterSheet(
                 },
                 confirmButton = {
                     TextButton(onClick = { activeDropdown = null }) {
-                        Text("Close", color = TextSecondary)
+                        Text(tr("Close"), color = TextSecondary)
                     }
                 }
             )
@@ -713,7 +711,7 @@ fun MovieBoxCollectionSheet(
                 val itemsList = detail?.items ?: emptyList()
                 if (itemsList.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text("No items in this collection", color = TextSecondary, fontSize = 14.sp)
+                        Text(tr("No items in this collection"), color = TextSecondary, fontSize = 14.sp)
                     }
                 } else {
                     LazyColumn(
@@ -795,7 +793,7 @@ fun MovieBoxCollectionSheet(
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("Play", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                            Text(tr("Play"), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 }
@@ -891,7 +889,7 @@ fun MovieBoxStaffSheet(
                 if (p != null && p.bio.isNotBlank()) {
                     item {
                         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
-                            Text("Info", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(tr("Info"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(p.bio, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
                         }
@@ -899,8 +897,7 @@ fun MovieBoxStaffSheet(
                 }
                 val filmography = p?.filmography ?: emptyList()
                 item {
-                    Text(
-                        text = "Filmography (${filmography.size})",
+                    Text(text = "Filmography (${filmography.size})",
                         color = Color.White,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,

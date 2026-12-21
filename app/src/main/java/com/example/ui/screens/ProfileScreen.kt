@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.util.tr
 
 import android.widget.Toast
 import androidx.compose.foundation.*
@@ -140,7 +141,7 @@ fun AuthSheet(
                 OutlinedTextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text("Email Address") },
+                    label = { Text(tr("Email Address")) },
                     leadingIcon = { Icon(Icons.Filled.Email, contentDescription = "Email") },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -162,7 +163,7 @@ fun AuthSheet(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Password") },
+                        label = { Text(tr("Password")) },
                         leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = "Password") },
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier
@@ -191,7 +192,7 @@ fun AuthSheet(
                         OutlinedTextField(
                             value = otp,
                             onValueChange = { otp = it },
-                            label = { Text("OTP Code") },
+                            label = { Text(tr("OTP Code")) },
                             leadingIcon = { Icon(Icons.Filled.Check, contentDescription = "OTP Code") },
                             modifier = Modifier
                                 .weight(1f)
@@ -234,7 +235,7 @@ fun AuthSheet(
                             shape = RoundedCornerShape(12.dp),
                             enabled = !viewModel.isAuthLoading
                         ) {
-                            Text("Get OTP", color = CinematicRed, fontWeight = FontWeight.Bold)
+                            Text(tr("Get OTP"), color = CinematicRed, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
