@@ -1,6 +1,7 @@
 package com.example.ui.viewmodel
 
 import android.app.Application
+import com.example.util.trNow
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -330,7 +331,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 if (!response.isSuccessful) {
                     withContext(Dispatchers.Main) {
                         isDownloadingUpdate = false
-                        Toast.makeText(context, "Download failed: HTTP ${response.code}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, trNow(context, "Download failed") + ": HTTP ${response.code}", Toast.LENGTH_SHORT).show()
                     }
                     return@launch
                 }
@@ -370,7 +371,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             } catch (_: Exception) {
                 withContext(Dispatchers.Main) {
                     isDownloadingUpdate = false
-                    Toast.makeText(context, "Update download failed. Check your internet connection.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, trNow(context, "Update download failed. Check your internet connection."), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -387,7 +388,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK
                     }
                     context.startActivity(settingsIntent)
-                    Toast.makeText(context, "Please allow 'Install unknown apps' and tap Update again", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, trNow(context, "Please allow 'Install unknown apps' and tap Update again"), Toast.LENGTH_LONG).show()
                     return
                 }
             }
@@ -426,7 +427,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
             context.startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(context, "Failed to launch installer: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, trNow(context, "Failed to launch installer") + ": ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 }

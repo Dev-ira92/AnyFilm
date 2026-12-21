@@ -1,6 +1,7 @@
 package com.example.ui.viewmodel
 
 import android.app.Application
+import com.example.util.trNow
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -147,7 +148,7 @@ class DownloadsViewModel(application: Application) : AndroidViewModel(applicatio
     private fun safeToast(context: Context, msg: String, duration: Int = Toast.LENGTH_SHORT) {
         android.os.Handler(android.os.Looper.getMainLooper()).post {
             try {
-                Toast.makeText(context, msg, duration).show()
+                Toast.makeText(context, trNow(context, msg), duration).show()
             } catch (_: Throwable) {}
         }
     }
