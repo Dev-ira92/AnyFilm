@@ -3574,7 +3574,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                         IconButton(
                                                             onClick = {
                                                                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                                                                val clip = android.content.ClipData.newPlainText(tr("Room Code"), createdRoomCode)
+                                                                val clip = android.content.ClipData.newPlainText("Room Code", createdRoomCode)
                                                                 clipboard?.setPrimaryClip(clip)
                                                                 Toast.makeText(context, "Room Code copied!", Toast.LENGTH_SHORT).show()
                                                             }
@@ -6264,7 +6264,7 @@ fun W2GPartyPlayerBottomView(
                     .background(Color(0xFF1E1F24))
                     .clickable {
                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                        val clip = android.content.ClipData.newPlainText(tr("Room Code"), room.public_id)
+                        val clip = android.content.ClipData.newPlainText("Room Code", room.public_id)
                         clipboard?.setPrimaryClip(clip)
                         Toast.makeText(context, "Code copied: ${room.public_id}", Toast.LENGTH_SHORT).show()
                     }
