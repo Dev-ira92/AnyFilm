@@ -273,7 +273,7 @@ fun UniversalDownloadSheet(
                             ) {
                                 Text(tr("Select / deselect season"), color = TextSecondary, fontSize = 12.sp)
                             }
-                            Text(text = "${selectedEpisodes.size} selected",
+                            Text(text = ("${selectedEpisodes.size} " + tr("selected")),
                                 color = CinematicRed,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
@@ -303,7 +303,7 @@ fun UniversalDownloadSheet(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(text = "Episode ${ep.number.toString().padStart(2, '0')}",
+                                    Text(text = (tr("Episode") + " ${ep.number.toString().padStart(2, '0')}"),
                                         color = TextPrimary,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold
