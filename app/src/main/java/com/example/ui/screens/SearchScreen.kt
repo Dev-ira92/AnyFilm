@@ -169,7 +169,7 @@ fun SearchScreen(viewModel: MovieViewModel) {
     val results by viewModel.searchResults.collectAsState()
     var searchInput by remember { mutableStateOf(viewModel.searchQuery) }
     var isSearchSubmitted by remember { mutableStateOf(false) }
-    val searchGridState = rememberLazyListState()
+    val searchGridState = rememberLazyGridState()
 
     LaunchedEffect(viewModel.customCountryIso) {
         viewModel.loadSearchSuggestions()
