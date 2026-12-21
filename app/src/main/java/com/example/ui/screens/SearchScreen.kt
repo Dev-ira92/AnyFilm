@@ -263,50 +263,12 @@ fun SearchScreen(viewModel: MovieViewModel) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        val suggestions by viewModel.searchSuggestions.collectAsState()
-
         if (viewModel.isSearching) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = CinematicRed)
             }
         } else if (!isSearchSubmitted || searchInput.isEmpty()) {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                
-                itemsIndexed(suggestions) { index, suggestion ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                searchInput = suggestion
-                                isSearchSubmitted = true
-                                viewModel.searchMovies(suggestion, immediate = true)
-                                focusManager.clearFocus()
-                            }
-                            .background(ObsidianCard, RoundedCornerShape(8.dp))
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Search,
-                            contentDescription = "Suggestion",
-                            tint = TextSecondary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        Text(
-                            text = suggestion,
-                            color = TextPrimary,
-                            fontSize = 14.sp,
-                            modifier = Modifier.weight(1f)
-                        )
-
-                    }
-                }
-            }
+            // Suggestions are hidden: only the search box is active
         } else if (results.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
