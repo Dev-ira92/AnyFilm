@@ -500,7 +500,7 @@ fun MusicRootShell(
                                         Text(prov.second, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                         if (!isMovieBox && movieViewModel.remoteAdsEnabled) {
                                             Text(
-                                                text = if (isUnlocked) "Unlocked (${movieViewModel.getRemainingUnlockTimeFormatted()})" else "12h Pass (Free)",
+                                                text = if (isUnlocked) (tr("Unlocked") + " (${movieViewModel.getRemainingUnlockTimeFormatted()})") else "12h Pass (Free)",
                                                 fontSize = 11.sp,
                                                 color = if (isUnlocked) SpotifyGreen else Color.White.copy(alpha = 0.6f)
                                             )
@@ -1158,7 +1158,7 @@ private fun MusicLibraryTab(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column {
                     Text(tr("Liked Songs"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Playlist • $likedCount songs", color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp)
+                    Text((tr("Playlist") + " • $likedCount " + tr("songs")), color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp)
                 }
             }
         }
@@ -1199,7 +1199,7 @@ private fun MusicLibraryTab(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(pl.name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("Playlist • ${tracks.size} songs", color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp)
+                    Text((tr("Playlist") + " • ${tracks.size} " + tr("songs")), color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp)
                 }
                 Box {
                     IconButton(onClick = { menuExpanded = true }) {
@@ -1328,7 +1328,7 @@ private fun MusicPlaylistDetailView(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = if (playlist.tracks.isNotEmpty()) "${playlist.tracks.size} songs" else playlist.subtitle,
+                        text = if (playlist.tracks.isNotEmpty()) ("${playlist.tracks.size} " + tr("songs")) else playlist.subtitle,
                         color = Color.White.copy(alpha = 0.7f),
                         fontSize = 13.sp
                     )

@@ -326,7 +326,7 @@ fun AddToPlaylistSheet(
                     val alreadyIn = tracksInPl.any { it.trackId == dbTrackId }
                     ListItem(
                         headlineContent = { Text(pl.name, color = Color.White) },
-                        supportingContent = { Text("${tracksInPl.size} songs", color = Color.White.copy(alpha = 0.6f)) },
+                        supportingContent = { Text(("${tracksInPl.size} " + tr("songs")), color = Color.White.copy(alpha = 0.6f)) },
                         leadingContent = {
                             MusicArtwork(
                                 url = tracksInPl.firstOrNull()?.artworkUrl ?: "",
