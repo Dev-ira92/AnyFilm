@@ -849,7 +849,7 @@ fun LiveTvScreen(viewModel: com.example.ui.viewmodel.MovieViewModel? = null) {
                         color = TextPrimary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "${channels.size} channels",
+                    Text(text = ("${channels.size} " + tr("channels")),
                         fontSize = 13.sp,
                         color = TextSecondary
                     )
@@ -2276,7 +2276,7 @@ fun UnifiedLiveTvPlayerDialog(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(text = "LIVE • ${channel.category}",
+                                        Text(text = (tr("LIVE") + " • ${channel.category}"),
                                             color = CinematicRed,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.SemiBold
@@ -2515,7 +2515,7 @@ fun UnifiedLiveTvPlayerDialog(
                                         .background(Color.Black.copy(alpha = 0.88f))
                                         .padding(horizontal = 12.dp, vertical = 8.dp)
                                 ) {
-                                    Text(text = "Quick Channels (${channels.size})",
+                                    Text(text = (tr("Quick Channels") + " (${channels.size})"),
                                         color = TextPrimary,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
@@ -2610,7 +2610,7 @@ fun UnifiedLiveTvPlayerDialog(
                                                 .clickable { showChannelDrawer = !showChannelDrawer }
                                                 .padding(horizontal = 10.dp, vertical = 5.dp)
                                         ) {
-                                            Text(text = "CHANNELS (${channels.size})",
+                                            Text(text = (tr("CHANNELS") + " (${channels.size})"),
                                                 color = Color.White,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold

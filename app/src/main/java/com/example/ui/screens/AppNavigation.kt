@@ -1,5 +1,6 @@
 package com.example.ui.screens
 import com.example.util.tr
+import com.example.util.trNow
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -466,7 +467,7 @@ fun TelegramJoinDialog(
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(telegramUrl))
                             context.startActivity(intent)
                         } catch (e: Exception) {
-                            Toast.makeText(context, "Could not open Telegram: ${e.message}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, trNow(context, "Could not open Telegram") + ": ${e.message}", Toast.LENGTH_SHORT).show()
                         }
                         onDismiss()
                     },
@@ -923,7 +924,7 @@ fun MainContent(viewModel: MovieViewModel) {
             (context as? android.app.Activity)?.finish()
         } else {
             lastBackPressTime = currentTime
-            android.widget.Toast.makeText(context, "Press back again to exit", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, trNow(context, "Press back again to exit"), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 

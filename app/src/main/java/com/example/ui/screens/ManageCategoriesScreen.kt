@@ -1,5 +1,6 @@
 package com.example.ui.screens
 import com.example.util.tr
+import com.example.util.trGenre
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -141,7 +142,7 @@ fun ManageCategoriesScreen(
                                         Spacer(modifier = Modifier.width(12.dp))
                                     }
                                     Text(
-                                        text = genre.name,
+                                        text = trGenre(genre.name),
                                         color = Color.White,
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Medium

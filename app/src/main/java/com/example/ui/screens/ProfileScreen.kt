@@ -1,5 +1,6 @@
 package com.example.ui.screens
 import com.example.util.tr
+import com.example.util.trNow
 
 import android.widget.Toast
 import androidx.compose.foundation.*
@@ -260,14 +261,14 @@ fun AuthSheet(
                             }
                             if (isRegisterMode) {
                                 viewModel.registerAccount(email, "", otp, onSuccess = {
-                                    Toast.makeText(context, "Account created successfully!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, trNow(context, "Account created successfully!"), Toast.LENGTH_SHORT).show()
                                     onDismiss()
                                 }, onError = { err ->
                                     errorMessage = err
                                 }, displayName = displayName)
                             } else {
                                 viewModel.loginWithPassword(email, otp, onSuccess = {
-                                    Toast.makeText(context, "Signed in successfully!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, trNow(context, "Signed in successfully!"), Toast.LENGTH_SHORT).show()
                                     onDismiss()
                                 }, onError = { err ->
                                     errorMessage = err
@@ -290,7 +291,7 @@ fun AuthSheet(
                                     return@Button
                                 }
                                 viewModel.registerAccount(email, password, "", onSuccess = {
-                                    Toast.makeText(context, "Account created successfully!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, trNow(context, "Account created successfully!"), Toast.LENGTH_SHORT).show()
                                     onDismiss()
                                 }, onError = { err ->
                                     errorMessage = err
@@ -301,7 +302,7 @@ fun AuthSheet(
                                     return@Button
                                 }
                                 viewModel.registerAccount(email, password, otp, onSuccess = {
-                                    Toast.makeText(context, "Account created successfully!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, trNow(context, "Account created successfully!"), Toast.LENGTH_SHORT).show()
                                     onDismiss()
                                 }, onError = { err ->
                                     errorMessage = err
@@ -309,7 +310,7 @@ fun AuthSheet(
                             }
                         } else {
                             viewModel.loginWithPassword(email, password, onSuccess = {
-                                Toast.makeText(context, "Signed in successfully!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, trNow(context, "Signed in successfully!"), Toast.LENGTH_SHORT).show()
                                 onDismiss()
                             }, onError = { err ->
                                 errorMessage = err

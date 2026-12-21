@@ -1,5 +1,6 @@
 package com.example.ui.screens
 import com.example.util.tr
+import com.example.util.trGenre
 
 import com.example.R
 import androidx.compose.ui.res.stringResource
@@ -254,7 +255,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                     if (heroMovie.genres.isNotEmpty()) {
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = heroMovie.genres.joinToString(" • "),
+                                            text = heroMovie.genres.map { trGenre(it) }.joinToString(" • "),
                                             fontSize = 13.sp,
                                             color = TextSecondary,
                                             maxLines = 1,

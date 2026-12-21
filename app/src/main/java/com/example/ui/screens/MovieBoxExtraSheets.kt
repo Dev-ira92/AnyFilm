@@ -1,5 +1,7 @@
 package com.example.ui.screens
 import com.example.util.tr
+import com.example.util.trGenre
+import com.example.util.trData
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -511,18 +513,18 @@ fun MovieBoxFilterSheet(
             ) {
                 if (selectedChannel != 1006) {
                     FilterDropdownChip(
-                        label = if (selectedGenre == "All") "Genre" else selectedGenre,
+                        label = if (selectedGenre == "All") tr("Genre") else trGenre(selectedGenre),
                         active = selectedGenre != "All",
                         onClick = { activeDropdown = "genre" }
                     )
                 }
                 FilterDropdownChip(
-                    label = if (selectedCountry == "All") "Country" else selectedCountry,
+                    label = if (selectedCountry == "All") tr("Country") else tr(selectedCountry),
                     active = selectedCountry != "All",
                     onClick = { activeDropdown = "country" }
                 )
                 FilterDropdownChip(
-                    label = if (selectedYear == "All") "Year" else selectedYear,
+                    label = if (selectedYear == "All") tr("Year") else selectedYear,
                     active = selectedYear != "All",
                     onClick = { activeDropdown = "year" }
                 )
@@ -586,13 +588,13 @@ fun MovieBoxFilterSheet(
             AlertDialog(
                 onDismissRequest = { activeDropdown = null },
                 containerColor = ObsidianCard,
-                title = { Text(title, color = Color.White, fontWeight = FontWeight.Bold) },
+                title = { Text(tr(title), color = Color.White, fontWeight = FontWeight.Bold) },
                 text = {
                     LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
                         items(opts) { opt ->
                             val isSel = opt == current
                             Text(
-                                text = opt,
+                                text = when (activeDropdown) { "genre" -> trGenre(opt); "country" -> tr(opt); else -> opt },
                                 color = if (isSel) Color(0xFF10B981) else Color.White,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
                                 fontSize = 15.sp,
@@ -776,7 +778,7 @@ fun MovieBoxCollectionSheet(
                                     if (movie.description.isNotBlank()) {
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = movie.description,
+                                            text = trData(movie.description),
                                             color = TextSecondary,
                                             fontSize = 12.sp,
                                             maxLines = 2,
@@ -897,7 +899,7 @@ fun MovieBoxStaffSheet(
                 }
                 val filmography = p?.filmography ?: emptyList()
                 item {
-                    Text(text = "Filmography (${filmography.size})",
+                    Text(text = (tr("Filmography") + " (${filmography.size})"),
                         color = Color.White,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,

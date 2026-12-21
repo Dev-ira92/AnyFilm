@@ -1,5 +1,6 @@
 package com.example.ui.screens
 import com.example.util.tr
+import com.example.util.trData
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -489,7 +490,7 @@ fun OttHubScreen(
                             if (heroItem.description.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = heroItem.description,
+                                    text = trData(heroItem.description),
                                     fontSize = 12.sp,
                                     color = Color(0xFFB0B0B0),
                                     maxLines = 2,
@@ -811,7 +812,7 @@ fun OttSearchContent(
                 Spacer(modifier = Modifier.width(10.dp))
                 Box(modifier = Modifier.weight(1f)) {
                     if (searchQuery.isEmpty()) {
-                        Text(text = "Search ${platform.name}",
+                        Text(text = (tr("Search") + " ${platform.name}"),
                             color = Color(0xFF707080),
                             fontSize = 15.sp
                         )

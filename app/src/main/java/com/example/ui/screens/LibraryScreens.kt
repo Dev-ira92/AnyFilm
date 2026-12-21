@@ -287,7 +287,7 @@ fun HistoryScreen(viewModel: MovieViewModel, onBack: () -> Unit = {}) {
                                 Text(item.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Spacer(modifier = Modifier.height(4.dp))
                                 if (item.isTvShow) {
-                                    Text(text = "${episodesList.size} episodes watched • Tap to view",
+                                    Text(text = ("${episodesList.size} " + tr("episodes watched • Tap to view")),
                                         fontSize = 13.sp,
                                         color = AccentAmber,
                                         fontWeight = FontWeight.Medium
