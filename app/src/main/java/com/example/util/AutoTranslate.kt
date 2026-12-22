@@ -11,8 +11,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -56,16 +54,11 @@ object AutoTranslate {
                 val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("map", null)
                 if (raw != null) {
                     val obj = JSONObject(raw)
-                    obj.keys().forEach { k ->
-                        val v = obj.getString(k)
-                        // Older versions cached the English text when a translation failed; drop those so they retry.
-                        if (v != k.substringAfter('|')) memCache[k] = v
-                    }
+                    obj.keys().forEach { k -> memCache[k] = obj.getString(k) }
                 }
             }
             loaded = true
         }
-        prefetchModel()
     }
 
     private fun persist(context: Context) {
@@ -78,169 +71,29 @@ object AutoTranslate {
         }
     }
 
-    private var persistJob: Job? = null
-
-    /** Writes the cache to disk once things go quiet, instead of after every single string. */
-    private fun schedulePersist(context: Context) {
-        val app = context.applicationContext
-        persistJob?.cancel()
-        persistJob = scope.launch {
-            delay(1000)
-            persist(app)
-        }
-    }
-
     /** Cached lookup only; returns null if not yet translated (caller keeps showing [text] meanwhile). */
     fun cached(lang: String, text: String): String? = synchronized(memCache) { memCache[key(lang, text)] }
-
-    /** Strings that came back unchanged this session (brand names, "OK"...), so we don't retry them forever. */
-    private val unchanged = HashSet<String>()
-
-    /** Translates one UI string: ML Kit on-device first, then the online endpoint. Failures are never cached. */
-    private suspend fun translateOne(lang: String, text: String): String? {
-        // Online Google Translate gives the best quality; ML Kit (on-device) is the offline backup.
-        runCatching { TranslateApi.translate(text, lang) }.getOrNull()?.takeIf { it.isNotBlank() }?.let { return it }
-        return MlKitTranslate.translate(text, "en", lang)?.takeIf { it.isNotBlank() }
-    }
 
     suspend fun translateAndCache(context: Context, lang: String, text: String): String {
         ensureLoaded(context)
         cached(lang, text)?.let { return it }
-        val k = key(lang, text)
-        if (synchronized(unchanged) { unchanged.contains(k) }) return text
-        val result = translateOne(lang, text) ?: return text
-        if (result == text) {
-            synchronized(unchanged) { unchanged.add(k) }
-            return text
-        }
-        synchronized(memCache) { memCache[k] = result }
-        schedulePersist(context)
+        val result = runCatching { TranslateApi.translate(text, lang) }.getOrDefault(text)
+        synchronized(memCache) { memCache[key(lang, text)] = result }
+        persist(context)
         return result
     }
 
-    /** Fire-and-forget warm-up for a batch of strings (e.g. all labels on a screen). */
+    /** Fire-and-forget warm-up for a batch of strings (e.g. all labels on a screen), one HTTP call. */
     fun warm(context: Context, lang: String, texts: List<String>) {
         if (lang == "en") return
         scope.launch {
             ensureLoaded(context)
-            texts.distinct().filter { cached(lang, it) == null }.forEach { translateAndCache(context, lang, it) }
+            val missing = texts.distinct().filter { cached(lang, it) == null }
+            if (missing.isEmpty()) return@launch
+            val translated = runCatching { TranslateApi.translateBatch(missing, lang) }.getOrNull() ?: return@launch
+            synchronized(memCache) { missing.forEachIndexed { i, t -> memCache[key(lang, t)] = translated.getOrElse(i) { t } } }
+            persist(context)
         }
-    }
-
-    // ---------------------------------------------------------------------------------
-    // Long / dynamic content (movie descriptions, genres...). Kept in memory only so the
-    // persisted UI-string cache above stays small; on-device translation is fast anyway.
-    // ---------------------------------------------------------------------------------
-
-    private val dataCache = object : LinkedHashMap<String, String>(64, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?): Boolean = size > 300
-    }
-
-    fun cachedData(lang: String, text: String): String? = synchronized(dataCache) { dataCache[key(lang, text)] }
-
-    /** True when most letters are Latin, i.e. the text is (probably) English and worth translating. */
-    private fun looksLatin(text: String): Boolean {
-        var letters = 0
-        var latin = 0
-        for (c in text) {
-            if (c.isLetter()) {
-                letters++
-                if (c.code < 0x250) latin++
-            }
-        }
-        return letters > 0 && latin * 100 / letters >= 70
-    }
-
-    /** Splits long text into pieces of at most [max] chars, cutting at sentence ends where possible. */
-    private fun chunk(text: String, max: Int = 450): List<String> {
-        if (text.length <= max) return listOf(text)
-        val out = ArrayList<String>()
-        val cur = StringBuilder()
-        for (sentence in text.split(Regex("(?<=[.!?\\n])\\s+"))) {
-            if (cur.isNotEmpty() && cur.length + sentence.length + 1 > max) {
-                out.add(cur.toString())
-                cur.setLength(0)
-            }
-            if (sentence.length > max) {
-                sentence.chunked(max).forEach { out.add(it) }
-            } else {
-                if (cur.isNotEmpty()) cur.append(' ')
-                cur.append(sentence)
-            }
-        }
-        if (cur.isNotEmpty()) out.add(cur.toString())
-        return out
-    }
-
-    /** Translates description-like text from English into [lang]. Returns [text] untouched when it can't. */
-    suspend fun translateData(lang: String, text: String): String {
-        if (lang == "en" || text.isBlank() || !looksLatin(text)) return text
-        cachedData(lang, text)?.let { return it }
-        val pieces = chunk(text)
-        val translated = ArrayList<String>(pieces.size)
-        for (piece in pieces) {
-            val t = runCatching { TranslateApi.translate(piece, lang) }.getOrNull()?.takeIf { it.isNotBlank() }
-                ?: MlKitTranslate.translate(piece, "en", lang)
-                ?: return text
-            translated.add(t)
-        }
-        val result = translated.joinToString(" ")
-        synchronized(dataCache) { dataCache[key(lang, text)] = result }
-        return result
-    }
-
-    // ---------------------------------------------------------------------------------
-    // Search: turn a non-English query into English so both give the same results.
-    // ---------------------------------------------------------------------------------
-
-    private fun scriptLang(text: String, appLang: String): String? {
-        for (c in text) {
-            if (!c.isLetter()) continue
-            val code = c.code
-            return when {
-                code in 0x0600..0x06FF || code in 0x0750..0x077F || code in 0xFB50..0xFDFF || code in 0xFE70..0xFEFF ->
-                    if (appLang == "ar" || appLang == "ur" || appLang == "fa") appLang else "fa"
-                code in 0x0400..0x04FF -> if (appLang == "uk" || appLang == "bg") appLang else "ru"
-                code in 0x0590..0x05FF -> "he"
-                code in 0x0900..0x097F -> if (appLang == "mr") appLang else "hi"
-                code in 0x0980..0x09FF -> "bn"
-                code in 0x0E00..0x0E7F -> "th"
-                code in 0x0370..0x03FF -> "el"
-                code in 0x3040..0x30FF -> "ja"
-                code in 0xAC00..0xD7AF -> "ko"
-                code in 0x4E00..0x9FFF -> if (appLang == "ja") "ja" else "zh"
-                code < 0x250 -> null // Latin letters: assume it's already English
-                else -> null
-            }
-        }
-        return null
-    }
-
-    /** English version of a search [query], or null when it is already English (or can't be translated). */
-    suspend fun queryToEnglish(query: String): String? {
-        val q = query.trim()
-        if (q.isBlank()) return null
-        val src = scriptLang(q, currentLang()) ?: return null
-        val result = runCatching { TranslateApi.translate(q, "en", src) }.getOrNull()?.takeIf { it.isNotBlank() }
-            ?: MlKitTranslate.translate(q, src, "en")
-        return result?.trim()?.takeIf { it.isNotBlank() && !it.equals(q, ignoreCase = true) }
-    }
-
-    /** Begin downloading the on-device model for the app's language (safe to call repeatedly). */
-    fun prefetchModel() {
-        val lang = currentLang()
-        if (lang != "en") MlKitTranslate.prefetch("en", lang)
-    }
-
-    /** Non-composable lookup for Toasts etc.: cached text now, otherwise English now and a translation for next time. */
-    fun now(context: Context, text: String?): String {
-        if (text.isNullOrBlank() || text.none { it.isLetter() }) return text ?: ""
-        val lang = currentLang()
-        if (lang == "en") return text
-        cached(lang, text)?.let { return it }
-        val app = context.applicationContext
-        scope.launch { translateAndCache(app, lang, text) }
-        return text
     }
 }
 
@@ -268,41 +121,3 @@ fun tr(text: String): String {
     }
     return shown
 }
-
-/**
- * Same idea as [tr], but for content that comes from the API and is not a fixed UI label:
- * movie / series descriptions and other free text written in English. Translation runs on
- * the device (ML Kit) and is kept in memory only. Text that is already not English is left as is.
- *
- * Never use it for titles or people names.
- */
-@Composable
-fun trData(text: String): String {
-    if (text.isBlank() || text.none { it.isLetter() }) return text
-    val lang = AutoTranslate.currentLang()
-    if (lang == "en") return text
-    var shown by remember(text, lang) { mutableStateOf(AutoTranslate.cachedData(lang, text) ?: text) }
-    LaunchedEffect(text, lang) {
-        if (AutoTranslate.cachedData(lang, text) == null) {
-            shown = AutoTranslate.translateData(lang, text)
-        }
-    }
-    return shown
-}
-
-/** Genre / category name in the app's language: hand-written table first, ML Kit for the rest. */
-@Composable
-fun trGenre(name: String): String {
-    val lang = AutoTranslate.currentLang()
-    if (lang == "en") return name
-    val mapped = GenreTranslations.lookup(lang, name)
-    if (mapped != null) return mapped
-    return trData(name)
-}
-
-/**
- * Non-composable version of [tr] for places where `tr()` can't be called: Toasts, onClick
- * lambdas, callbacks. Returns the cached translation, or the original text (and translates it in
- * the background for next time) when it isn't cached yet.
- */
-fun trNow(context: Context, text: String?): String = AutoTranslate.now(context, text)
