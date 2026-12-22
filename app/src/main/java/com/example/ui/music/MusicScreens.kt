@@ -458,9 +458,9 @@ fun MusicRootShell(
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val providers = listOf(
-                            Triple(PreferencesManager.PROVIDER_MOVIEBOX, "MovieBox", R.drawable.ic_provider_moviebox),
-                            Triple(PreferencesManager.PROVIDER_ANIFAM, "AniFam", R.drawable.ic_provider_anifam),
-                            Triple(PreferencesManager.PROVIDER_CASTLE, "Castle", R.drawable.ic_provider_castle),
+                            Triple(PreferencesManager.PROVIDER_MOVIEBOX, "کاتالوگ ۱", R.drawable.ic_provider_moviebox),
+                            Triple(PreferencesManager.PROVIDER_ANIFAM, "کاتالوگ ۲", R.drawable.ic_provider_anifam),
+                            Triple(PreferencesManager.PROVIDER_CASTLE, "کاتالوگ ۳", R.drawable.ic_provider_castle),
                             Triple(PreferencesManager.PROVIDER_MUSIC, "Music", R.drawable.ic_provider_music)
                         )
                         providers.forEach { prov ->
@@ -488,14 +488,6 @@ fun MusicRootShell(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Image(
-                                        painter = painterResource(id = prov.third),
-                                        contentDescription = prov.second,
-                                        modifier = Modifier
-                                            .size(34.dp)
-                                            .clip(RoundedCornerShape(8.dp))
-                                    )
-                                    Spacer(modifier = Modifier.width(12.dp))
                                     Column {
                                         Text(prov.second, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                         if (!isMovieBox && movieViewModel.remoteAdsEnabled) {
