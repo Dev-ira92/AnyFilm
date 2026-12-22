@@ -35,6 +35,13 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // The app is English-only: clear any language chosen earlier (e.g. Persian).
+        if (androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags() != "en") {
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                androidx.core.os.LocaleListCompat.forLanguageTags("en")
+            )
+        }
+
         // Anti-tamper & Anti-Frida environment check
         if (com.example.util.SecurityGuard.isFridaOrHookDetected()) {
             finishAffinity()
