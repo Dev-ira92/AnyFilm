@@ -98,8 +98,9 @@ object AutoTranslate {
 
     /** Translates one UI string: ML Kit on-device first, then the online endpoint. Failures are never cached. */
     private suspend fun translateOne(lang: String, text: String): String? {
-        MlKitTranslate.translate(text, "en", lang)?.takeIf { it.isNotBlank() }?.let { return it }
-        return runCatching { TranslateApi.translate(text, lang) }.getOrNull()?.takeIf { it.isNotBlank() }
+        // Online Google Translate gives the best quality; ML Kit (on-device) is the offline backup.
+        runCatching { TranslateApi.translate(text, lang) }.getOrNull()?.takeIf { it.isNotBlank() }?.let { return it }
+        return MlKitTranslate.translate(text, "en", lang)?.takeIf { it.isNotBlank() }
     }
 
     suspend fun translateAndCache(context: Context, lang: String, text: String): String {
@@ -178,8 +179,8 @@ object AutoTranslate {
         val pieces = chunk(text)
         val translated = ArrayList<String>(pieces.size)
         for (piece in pieces) {
-            val t = MlKitTranslate.translate(piece, "en", lang)
-                ?: runCatching { TranslateApi.translate(piece, lang) }.getOrNull()
+            val t = runCatching { TranslateApi.translate(piece, lang) }.getOrNull()?.takeIf { it.isNotBlank() }
+                ?: MlKitTranslate.translate(piece, "en", lang)
                 ?: return text
             translated.add(t)
         }
@@ -220,8 +221,8 @@ object AutoTranslate {
         val q = query.trim()
         if (q.isBlank()) return null
         val src = scriptLang(q, currentLang()) ?: return null
-        val result = MlKitTranslate.translate(q, src, "en")
-            ?: runCatching { TranslateApi.translate(q, "en", src) }.getOrNull()
+        val result = runCatching { TranslateApi.translate(q, "en", src) }.getOrNull()?.takeIf { it.isNotBlank() }
+            ?: MlKitTranslate.translate(q, src, "en")
         return result?.trim()?.takeIf { it.isNotBlank() && !it.equals(q, ignoreCase = true) }
     }
 
