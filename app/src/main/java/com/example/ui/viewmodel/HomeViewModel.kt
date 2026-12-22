@@ -492,31 +492,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
-    /** English version of the current search query (null when it was already English). */
-    private var searchQueryEn: String? = null
-
-    /**
-     * Searches with the typed query and, when it was written in another language (e.g. Persian),
-     * also with its English translation, so both give the same results. English results come first.
-     */
-    private suspend fun searchMerged(query: String, translated: String?, page: Int): List<MovieSubject> = coroutineScope {
-        val original = async { repository.search(query, page) }
-        val english = translated?.let { t ->
-            async {
-                try {
-                    repository.search(t, page)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    emptyList<MovieSubject>()
-                }
-            }
-        }
-        val englishResults = english?.await() ?: emptyList()
-        val originalResults = original.await()
-        (englishResults + originalResults).distinctBy { it.id }
-    }
-
     fun searchMovies(query: String, immediate: Boolean = false) {
         searchQuery = query
         searchPage = 1
@@ -535,9 +510,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             isSearching = true
             try {
                 loadSearchSuggestions(query)
-                val translated = com.example.util.AutoTranslate.queryToEnglish(query)
-                searchQueryEn = translated
-                val results = searchMerged(query, translated, 1)
+                val results = repository.search(query, 1)
                 _searchResults.value = results
                 canSearchLoadMore = results.size >= 10
             } catch (_: CancellationException) {
@@ -556,7 +529,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 val nextPage = searchPage + 1
-                val more = searchMerged(query, searchQueryEn, nextPage)
+                val more = repository.search(query, nextPage)
                 if (more.isNotEmpty()) {
                     searchPage = nextPage
                     val current = _searchResults.value.toMutableList()
