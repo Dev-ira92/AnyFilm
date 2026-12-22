@@ -1,25 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">AnyFilm</string>
-    <string name="search">جستجو</string>
-    <string name="no_results_for">نتیجه‌ای برای «%1$s» پیدا نشد</string>
-    <string name="search_clear">پاک کردن</string>
-    <string name="play">پخش</string>
-    <string name="retry">تلاش مجدد</string>
-    <string name="no_items_found">موردی پیدا نشد</string>
-    <string name="no_anime_found">انیمه‌ای پیدا نشد</string>
-    <string name="done">انجام شد</string>
-    <string name="save">ذخیره</string>
-    <string name="cancel">لغو</string>
-    <string name="close">بستن</string>
-    <string name="got_it">متوجه شدم</string>
-    <string name="select_provider">انتخاب ارائه‌دهنده</string>
-    <string name="select_region">انتخاب منطقه</string>
-    <string name="manage_providers">مدیریت ارائه‌دهندگان</string>
-    <string name="test_speed">سنجش سرعت</string>
-    <string name="testing">در حال سنجش...</string>
-    <string name="language">زبان</string>
-    <string name="language_english">English</string>
-    <string name="language_persian">فارسی</string>
-    <string name="select_language">انتخاب زبان</string>
-</resources>
+<resources></resources>
