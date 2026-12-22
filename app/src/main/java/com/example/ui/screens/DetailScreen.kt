@@ -1,8 +1,5 @@
 package com.example.ui.screens
 import com.example.util.tr
-import com.example.util.trNow
-import com.example.util.trGenre
-import com.example.util.trData
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -98,7 +95,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
             if (options == null) {
                 android.widget.Toast.makeText(
                     context,
-                    trNow(context, "Download options are unavailable for this title"),
+                    "Download options are unavailable for this title",
                     android.widget.Toast.LENGTH_SHORT
                 ).show()
             } else {
@@ -254,7 +251,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = trGenre(gen),
+                                    text = gen,
                                     fontSize = 11.sp,
                                     color = TextSecondary,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -275,7 +272,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                     ) {
                         Icon(Icons.Filled.VolumeUp, contentDescription = "Audio Language", tint = TextSecondary, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = tr("Audio") + ": " + tr(audioDisplay),
+                        Text(text = "Audio: $audioDisplay",
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
@@ -285,7 +282,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
 
                     // Description text
                     Text(
-                        text = if (subject.description.isEmpty()) tr("No description available for this item.") else trData(subject.description),
+                        text = subject.description.ifEmpty { "No description available for this item." },
                         fontSize = 14.sp,
                         color = TextSecondary,
                         lineHeight = 20.sp
@@ -348,7 +345,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                         modifier = Modifier.fillMaxWidth()
                                     )
                                     Text(
-                                        text = trGenre(actor.role.ifEmpty { if (viewModel.isAniFam) "Character" else "Cast" }),
+                                        text = actor.role.ifEmpty { if (viewModel.isAniFam) "Character" else "Cast" },
                                         fontSize = 9.sp,
                                         color = TextSecondary,
                                         maxLines = 1,
@@ -458,7 +455,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                                 FilterChip(
                                     selected = viewModel.selectedSeason == s,
                                     onClick = { viewModel.loadEpisodesForSeason(s) },
-                                    label = { Text((tr("Season") + " $s")) },
+                                    label = { Text("Season $s") },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = CinematicRed,
                                         selectedLabelColor = Color.White,
@@ -538,7 +535,7 @@ fun DetailScreen(viewModel: MovieViewModel) {
                             )
                             Spacer(modifier = Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(text = (tr("Episode") + " ${ep.episodeNumber}"),
+                                Text(text = "Episode ${ep.episodeNumber}",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = AccentAmber

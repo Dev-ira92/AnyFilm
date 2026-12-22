@@ -1,8 +1,5 @@
 package com.example.ui.screens
 import com.example.util.tr
-import com.example.util.trNow
-import com.example.util.trGenre
-import com.example.util.trData
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -1808,7 +1805,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                         if (castButtonRef != null) {
                                             castButtonRef?.performClick()
                                         } else {
-                                            Toast.makeText(context, trNow(context, "Searching for Cast devices..."), Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "Searching for Cast devices...", Toast.LENGTH_SHORT).show()
                                         }
                                     }) {
                                         Icon(
@@ -1850,7 +1847,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             .clickable {
                                                 isHardwareDecoder = !isHardwareDecoder
                                                 val modeName = if (isHardwareDecoder) "Hardware Decoder (HW)" else "Software Decoder (SW)"
-                                                Toast.makeText(context, trNow(context, modeName), Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, modeName, Toast.LENGTH_SHORT).show()
                                             }
                                     ) {
                                         Text(
@@ -2251,7 +2248,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             if (castButtonRef != null) {
                                                 castButtonRef?.performClick()
                                             } else {
-                                                Toast.makeText(context, trNow(context, "Searching for Cast devices..."), Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, "Searching for Cast devices...", Toast.LENGTH_SHORT).show()
                                             }
                                         }) {
                                             Icon(
@@ -2804,7 +2801,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                                 val streamItem = item as com.example.data.model.StreamItem
                                                                 viewModel.selectedStream = streamItem
                                                                 viewModel.setDefaultStreamQualityPref(streamItem.quality)
-                                                                android.widget.Toast.makeText(context, trNow(context, "Quality") + ": ${streamItem.quality}", android.widget.Toast.LENGTH_SHORT).show()
+                                                                android.widget.Toast.makeText(context, "Quality: ${streamItem.quality}", android.widget.Toast.LENGTH_SHORT).show()
                                                             }
                                                             "speed" -> {
                                                                 val speedVal = when (item as String) {
@@ -2950,10 +2947,10 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     Spacer(modifier = Modifier.height(6.dp))
                                     val detailMeta = buildList {
                                         if (!subject.year.isNullOrBlank() && subject.year != "Not available") add(subject.year)
-                                        subject.genres.take(2).forEach { if (it.isNotBlank()) add(trGenre(it)) }
+                                        subject.genres.take(2).forEach { if (it.isNotBlank()) add(it) }
                                         if (subject.isTvShow && viewModel.seasonsList.isNotEmpty()) {
                                             val sc = viewModel.seasonsList.size
-                                            add("$sc ${if (sc == 1) tr("season") else tr("seasons")}")
+                                            add("$sc ${if (sc == 1) "season" else "seasons"}")
                                         } else if (!subject.duration.isNullOrBlank() && subject.duration != "Not available") {
                                             add(subject.duration)
                                         }
@@ -2989,7 +2986,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     modifier = Modifier.padding(bottom = 8.dp)
                                 )
                                 Text(
-                                    text = trData(subject.description),
+                                    text = subject.description,
                                     color = TextSecondary,
                                     fontSize = 13.sp,
                                     lineHeight = 19.sp,
@@ -2998,7 +2995,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                             }
 
                             if (subject.cast.isNotEmpty()) {
-                                Text(text = (tr("Starring") + " (${subject.cast.size})"),
+                                Text(text = "Starring (${subject.cast.size})",
                                     color = TextPrimary,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
@@ -3042,7 +3039,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                     )
                                                     if (member.role.isNotBlank()) {
                                                         Text(
-                                                            text = trGenre(member.role),
+                                                            text = member.role,
                                                             color = TextSecondary,
                                                             fontSize = 11.sp,
                                                             maxLines = 2,
@@ -3096,7 +3093,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                                     modifier = Modifier.height(36.dp)
                                 ) {
-                                    Text(text = (tr("Season") + " ${viewModel.selectedSeason.toString().padStart(2, '0')}"),
+                                    Text(text = "Season ${viewModel.selectedSeason.toString().padStart(2, '0')}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium
                                     )
@@ -3424,7 +3421,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                                 ) {
-                                    Text(text = (tr("Season") + " ${viewModel.selectedSeason.toString().padStart(2, '0')} ▾"),
+                                    Text(text = "Season ${viewModel.selectedSeason.toString().padStart(2, '0')} ▾",
                                         color = Color.White,
                                         fontSize = 13.sp
                                     )
@@ -3469,7 +3466,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             return@Button
                                         }
                                         if (viewModel.activeW2GRoom != null) {
-                                            Toast.makeText(context, trNow(context, "Already in Watch Party") + " (${viewModel.activeW2GRoom?.public_id})", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "Already in Watch Party (${viewModel.activeW2GRoom?.public_id})", Toast.LENGTH_SHORT).show()
                                         } else {
                                             isCreatingW2G = true
                                             viewModel.createW2GRoomForCurrentEpisode(
@@ -3483,7 +3480,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                     if (err == "AUTH_REQUIRED") {
                                                         showAuthSheet = true
                                                     } else if (err != "ACTIVE_ROOM_EXISTS") {
-                                                        Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show()
+                                                        Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
                                                     }
                                                 }
                                             )
@@ -3579,7 +3576,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
                                                                 val clip = android.content.ClipData.newPlainText("Room Code", createdRoomCode)
                                                                 clipboard?.setPrimaryClip(clip)
-                                                                Toast.makeText(context, trNow(context, "Room Code copied!"), Toast.LENGTH_SHORT).show()
+                                                                Toast.makeText(context, "Room Code copied!", Toast.LENGTH_SHORT).show()
                                                             }
                                                         ) {
                                                             Icon(Icons.Filled.ContentCopy, contentDescription = "Copy", tint = TextPrimary)
@@ -3650,7 +3647,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                         },
                                                         onError = { err ->
                                                             isCreatingW2G = false
-                                                            Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show()
+                                                            Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
                                                         }
                                                     )
                                                 },
@@ -3672,10 +3669,10 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                         viewModel.rejoinExistingW2GRoom(
                                                             roomId = existing.public_id,
                                                             onSuccess = {
-                                                                Toast.makeText(context, trNow(context, "Rejoined party as host!"), Toast.LENGTH_SHORT).show()
+                                                                Toast.makeText(context, "Rejoined party as host!", Toast.LENGTH_SHORT).show()
                                                             },
                                                             onError = { err ->
-                                                                Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show()
+                                                                Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
                                                             }
                                                         )
                                                     },
@@ -3747,7 +3744,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(text = (tr("Select Episodes") + " (${selectedDownloadEpisodes.size})"),
+                                    Text(text = "Select Episodes (${selectedDownloadEpisodes.size})",
                                         color = TextPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold
@@ -3814,7 +3811,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 // Left Side: Episode Name only (Clean, no length, no size)
-                                                Text(text = (tr("Episode") + " ${ep.episodeNumber.toString().padStart(2, '0')}"),
+                                                Text(text = "Episode ${ep.episodeNumber.toString().padStart(2, '0')}",
                                                     color = Color.White,
                                                     fontSize = 15.sp,
                                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
@@ -4105,7 +4102,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                     isDownloadSelectionMode = false
                                     selectedDownloadEpisodes.clear()
                                 } else {
-                                    Toast.makeText(context, trNow(context, "Please select at least 1 episode"), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "Please select at least 1 episode", Toast.LENGTH_SHORT).show()
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(
@@ -4122,7 +4119,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (selectedDownloadEpisodes.isNotEmpty()) (tr("Download") + " (${selectedDownloadEpisodes.size})") else "Download",
+                                text = if (selectedDownloadEpisodes.isNotEmpty()) "Download (${selectedDownloadEpisodes.size})" else "Download",
                                 color = Color.White,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
@@ -4215,7 +4212,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                 .clip(RoundedCornerShape(16.dp))
                                                 .clickable { viewModel.loadEpisodesForSeason(seasonNum) }
                                         ) {
-                                            Text(text = (tr("Season") + " $seasonNum"),
+                                            Text(text = "Season $seasonNum",
                                                 color = Color.White,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Medium,
@@ -4297,7 +4294,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                             }
                                             Spacer(modifier = Modifier.width(12.dp))
                                             Column(modifier = Modifier.weight(1f)) {
-                                                Text(text = (tr("Episode") + " ${ep.episodeNumber}"),
+                                                Text(text = "Episode ${ep.episodeNumber}",
                                                     color = if (isCurrent) CinematicRed else AccentAmber,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold
@@ -4569,7 +4566,7 @@ fun PlayerScreen(viewModel: MovieViewModel) {
                                                         val streamItem = item as com.example.data.model.StreamItem
                                                         viewModel.selectedStream = streamItem
                                                         viewModel.setDefaultStreamQualityPref(streamItem.quality)
-                                                        android.widget.Toast.makeText(context, trNow(context, "Quality") + ": ${streamItem.quality}", android.widget.Toast.LENGTH_SHORT).show()
+                                                        android.widget.Toast.makeText(context, "Quality: ${streamItem.quality}", android.widget.Toast.LENGTH_SHORT).show()
                                                     }
                                                     "speed" -> {
                                                         val speedVal = when (item as String) {
@@ -6269,11 +6266,11 @@ fun W2GPartyPlayerBottomView(
                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
                         val clip = android.content.ClipData.newPlainText("Room Code", room.public_id)
                         clipboard?.setPrimaryClip(clip)
-                        Toast.makeText(context, trNow(context, "Code copied") + ": ${room.public_id}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Code copied: ${room.public_id}", Toast.LENGTH_SHORT).show()
                     }
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
-                Text(text = (tr("Code") + ": ${room.public_id}"),
+                Text(text = "Code: ${room.public_id}",
                     color = Color(0xFFF87171),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -6435,7 +6432,7 @@ fun W2GPartyPlayerBottomView(
                         if (toSend.isNotEmpty()) {
                             viewModel.sendW2GMessage(
                                 text = toSend,
-                                onError = { err -> Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show() }
+                                onError = { err -> Toast.makeText(context, err, Toast.LENGTH_SHORT).show() }
                             )
                             chatMessageInput = ""
                         }

@@ -1,6 +1,5 @@
 package com.example.ui.screens
 import com.example.util.tr
-import com.example.util.trNow
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -121,7 +120,7 @@ fun downloadVideo(
     val postToast: (String) -> Unit = { msg ->
         android.os.Handler(android.os.Looper.getMainLooper()).post {
             try {
-                android.widget.Toast.makeText(context, trNow(context, msg), android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
             } catch (_: Throwable) {}
         }
     }
@@ -396,7 +395,7 @@ fun openInExternalPlayer(context: android.content.Context, file: java.io.File, o
             context.startActivity(chooser)
         }
     } catch (e: Exception) {
-        android.widget.Toast.makeText(context, trNow(context, "Unable to play") + ": ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, "Unable to play: ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -416,13 +415,13 @@ fun shareVideoFile(context: android.content.Context, file: java.io.File) {
         chooser.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(chooser)
     } catch (e: Exception) {
-        android.widget.Toast.makeText(context, trNow(context, "Could not share video") + ": ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, "Could not share video: ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
 fun saveVideoToCameraRoll(context: android.content.Context, file: java.io.File) {
     if (!file.exists()) {
-        android.widget.Toast.makeText(context, trNow(context, "File does not exist"), android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, "File does not exist", android.widget.Toast.LENGTH_SHORT).show()
         return
     }
 
@@ -464,11 +463,11 @@ fun saveVideoToCameraRoll(context: android.content.Context, file: java.io.File) 
             }
 
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                android.widget.Toast.makeText(context, trNow(context, "Saved!"), android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, "Saved!", android.widget.Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                android.widget.Toast.makeText(context, trNow(context, "Failed to save") + ": ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, "Failed to save: ${e.message}", android.widget.Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -564,10 +563,10 @@ fun toggleDownloadPauseResume(
     if (viewModel.isInAppDownload(active.id)) {
         if (isPaused) {
             viewModel.resumeInAppDownload(active.id)
-            android.widget.Toast.makeText(context, trNow(context, "Resuming download..."), android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, "Resuming download...", android.widget.Toast.LENGTH_SHORT).show()
         } else {
             viewModel.pauseInAppDownload(active.id)
-            android.widget.Toast.makeText(context, trNow(context, "Download paused"), android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, "Download paused", android.widget.Toast.LENGTH_SHORT).show()
         }
         return
     }
@@ -637,9 +636,9 @@ fun toggleDownloadPauseResume(
         }
 
         if (succeeded) {
-            android.widget.Toast.makeText(context, trNow(context, "Resuming download..."), android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, "Resuming download...", android.widget.Toast.LENGTH_SHORT).show()
         } else {
-            android.widget.Toast.makeText(context, trNow(context, "Could not resume download on this device"), android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, "Could not resume download on this device", android.widget.Toast.LENGTH_SHORT).show()
         }
     } else {
         // --- PAUSE ---
@@ -676,9 +675,9 @@ fun toggleDownloadPauseResume(
         }
 
         if (succeeded) {
-            android.widget.Toast.makeText(context, trNow(context, "Download paused"), android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, "Download paused", android.widget.Toast.LENGTH_SHORT).show()
         } else {
-            android.widget.Toast.makeText(context, trNow(context, "Pause is not supported on this device"), android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, "Pause is not supported on this device", android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -1239,7 +1238,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                                 shadowElevation = 8.dp
                                             ) {
                                                 DropdownMenuItem(
-                                                    text = { Text((tr("Save All") + " (${filesForShow.size})"), color = Color.White, fontSize = 14.sp) },
+                                                    text = { Text("Save All (${filesForShow.size})", color = Color.White, fontSize = 14.sp) },
                                                     leadingIcon = {
                                                         Icon(
                                                             imageVector = Icons.Filled.Save,
@@ -1257,7 +1256,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                                                 )
 
                                                 DropdownMenuItem(
-                                                    text = { Text((tr("Delete All") + " (${filesForShow.size})"), color = Color(0xFFEF4444), fontSize = 14.sp) },
+                                                    text = { Text("Delete All (${filesForShow.size})", color = Color(0xFFEF4444), fontSize = 14.sp) },
                                                     leadingIcon = {
                                                         Icon(
                                                             imageVector = Icons.Filled.Delete,

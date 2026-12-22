@@ -1,6 +1,5 @@
 package com.example.ui.screens
 import com.example.util.tr
-import com.example.util.trNow
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloatAsState
@@ -170,7 +169,7 @@ fun DocsScreen(viewModel: MovieViewModel, onClose: () -> Unit) {
                             chapter = chapter,
                             onCopy = { text, label ->
                                 clipboardManager.setText(AnnotatedString(text))
-                                Toast.makeText(context, trNow(context, "Copied to clipboard") + ": $label", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Copied $label to clipboard", Toast.LENGTH_SHORT).show()
                             }
                         )
                     }

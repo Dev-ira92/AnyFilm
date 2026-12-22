@@ -1,6 +1,5 @@
 package com.example.ui.screens
 import com.example.util.tr
-import com.example.util.trNow
 
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -94,15 +93,15 @@ fun SettingsScreen(
                                 nickname = user?.nickname ?: "",
                                 imageBytes = bytes,
                                 onSuccess = {
-                                    Toast.makeText(context, trNow(context, "Avatar updated"), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "Avatar updated", Toast.LENGTH_SHORT).show()
                                 },
                                 onError = { err ->
-                                    Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
                                 }
                             )
                         }
                     } catch (e: Exception) {
-                        Toast.makeText(context, trNow(context, "Failed to load image") + ": ${e.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Failed to load image: ${e.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -165,11 +164,11 @@ fun SettingsScreen(
                                     nickname = editNickname,
                                     avatar = user?.avatar ?: "",
                                     onSuccess = {
-                                        Toast.makeText(context, trNow(context, "Nickname updated"), Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "Nickname updated", Toast.LENGTH_SHORT).show()
                                         showEditNicknameDialog = false
                                     },
                                     onError = { err ->
-                                        Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
                                     }
                                 )
                             },
@@ -253,7 +252,7 @@ fun SettingsScreen(
                                             }
                                         }
                                         Text(
-                                            text = if (groupedHistory.isNotEmpty()) ("${groupedHistory.size} " + tr("recently watched")) else "View your watch history and progress",
+                                            text = if (groupedHistory.isNotEmpty()) "${groupedHistory.size} recently watched" else "View your watch history and progress",
                                             fontSize = 12.sp,
                                             color = TextSecondary
                                         )
@@ -362,7 +361,7 @@ fun SettingsScreen(
                                         }
                                     }
                                     Text(
-                                        text = if (favorites.isNotEmpty()) ("${favorites.size} " + tr("saved")) else "View your saved movies & series",
+                                        text = if (favorites.isNotEmpty()) "${favorites.size} saved" else "View your saved movies & series",
                                         fontSize = 12.sp,
                                         color = TextSecondary
                                     )
@@ -401,7 +400,6 @@ fun SettingsScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         // Language Row
                         var showLanguageDialog by remember { mutableStateOf(false) }
-                        val isPersianActive = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags().startsWith("fa")
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -412,7 +410,7 @@ fun SettingsScreen(
                         ) {
                             Text(stringResource(R.string.language), fontSize = 15.sp, color = TextPrimary)
                             Text(
-                                text = if (isPersianActive) stringResource(R.string.language_persian) else stringResource(R.string.language_english),
+                                text = stringResource(R.string.language_english),
                                 fontSize = 13.sp,
                                 color = TextSecondary
                             )
@@ -430,12 +428,6 @@ fun SettingsScreen(
                                             )
                                             showLanguageDialog = false
                                         }) { Text(stringResource(R.string.language_english), color = TextPrimary) }
-                                        TextButton(onClick = {
-                                            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
-                                                androidx.core.os.LocaleListCompat.forLanguageTags("fa")
-                                            )
-                                            showLanguageDialog = false
-                                        }) { Text(stringResource(R.string.language_persian), color = TextPrimary) }
                                     }
                                 },
                                 confirmButton = {},
@@ -1371,7 +1363,7 @@ fun SettingsScreen(
                                 onClick = {
                                     val trimmedUrl = tempCustomUrl.trim()
                                     if (tempSelectedId == com.example.data.preferences.PreferencesManager.DOH_CUSTOM && !trimmedUrl.startsWith("https://", ignoreCase = true)) {
-                                        android.widget.Toast.makeText(context, trNow(context, "Enter a valid https:// DoH URL"), android.widget.Toast.LENGTH_SHORT).show()
+                                        android.widget.Toast.makeText(context, "Enter a valid https:// DoH URL", android.widget.Toast.LENGTH_SHORT).show()
                                         return@TextButton
                                     }
                                     prefs.dohProvider = tempSelectedId
@@ -1608,7 +1600,7 @@ fun SettingsScreen(
                                                 )
                                                 if (false) {
                                                     if (isUnlocked) {
-                                                        Text(text = (tr("Unlocked") + " (${viewModel.getRemainingUnlockTimeFormatted()})"),
+                                                        Text(text = "Unlocked (${viewModel.getRemainingUnlockTimeFormatted()})",
                                                             fontSize = 11.sp,
                                                             color = Color(0xFF4CAF50),
                                                             fontWeight = FontWeight.Medium
@@ -1715,7 +1707,7 @@ fun SettingsScreen(
                     Button(
                         onClick = {
                             viewModel.logoutUser {
-                                Toast.makeText(context, trNow(context, "Logged out successfully"), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Logged out successfully", Toast.LENGTH_SHORT).show()
                             }
                         },
                         modifier = Modifier
@@ -1854,7 +1846,7 @@ fun WatchTogetherHubDialog(
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             item {
-                                Text(text = (tr("PUBLIC LIVE ROOMS") + " (${viewModel.w2gPublicRooms.size})"),
+                                Text(text = "PUBLIC LIVE ROOMS (${viewModel.w2gPublicRooms.size})",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextSecondary.copy(alpha = 0.8f),
@@ -1874,7 +1866,7 @@ fun WatchTogetherHubDialog(
                                             viewModel.joinW2GRoomByCode(
                                                 code = room.public_id,
                                                 onSuccess = { onDismiss() },
-                                                onError = { err -> Toast.makeText(context, trNow(context, err), Toast.LENGTH_SHORT).show() }
+                                                onError = { err -> Toast.makeText(context, err, Toast.LENGTH_SHORT).show() }
                                             )
                                         },
                                     colors = CardDefaults.cardColors(containerColor = ObsidianCard),

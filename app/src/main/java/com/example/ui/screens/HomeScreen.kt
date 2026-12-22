@@ -1,6 +1,5 @@
 package com.example.ui.screens
 import com.example.util.tr
-import com.example.util.trGenre
 
 import com.example.R
 import androidx.compose.ui.res.stringResource
@@ -9,6 +8,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -114,6 +114,13 @@ fun HomeScreen(viewModel: MovieViewModel) {
         }
     }
 
+    // Rows shown on Home: the genre chips first, then a handful of curated rows
+    // (Most Popular, Now Playing, Coming Soon, Top Rated...). The rest hides behind "Show more".
+    var showMoreRows by remember(viewModel.selectedCategoryTab) { mutableStateOf(false) }
+    val homeRows = remember(validSections) { buildHomeRows(validSections) }
+    val homeMoreSections = homeRows.second
+    val homeVisibleSections = if (showMoreRows) homeRows.first + homeRows.second else homeRows.first
+
     if (selectedCatalogSection != null) {
         AllCatalogScreen(
             section = selectedCatalogSection,
@@ -134,6 +141,127 @@ fun HomeScreen(viewModel: MovieViewModel) {
                 .fillMaxSize()
                 .background(ObsidianDark)
         ) {
+            // Source (provider) selector: search, play and download all use the chosen source
+            item {
+                var showSourceDialog by remember { mutableStateOf(false) }
+                val sources = remember {
+                    listOf(
+                        Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "MovieBox", com.example.R.drawable.ic_provider_moviebox),
+                        Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "AniFam", com.example.R.drawable.ic_provider_anifam),
+                        Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Castle", com.example.R.drawable.ic_provider_castle)
+                    )
+                }
+                val currentSource = sources.firstOrNull { it.first == viewModel.activeProvider } ?: sources.first()
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(start = 16.dp, end = 16.dp, top = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Source", color = TextSecondary, fontSize = 12.sp)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(ObsidianCard)
+                            .clickable { showSourceDialog = true }
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(id = currentSource.third),
+                            contentDescription = currentSource.second,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clip(RoundedCornerShape(5.dp))
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(currentSource.second, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("▾", color = TextSecondary, fontSize = 12.sp)
+                    }
+                }
+
+                if (showSourceDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showSourceDialog = false },
+                        containerColor = ObsidianCard,
+                        title = { Text("Choose source", color = TextPrimary, fontWeight = FontWeight.Bold) },
+                        text = {
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(
+                                    "Search, play and download use the source you pick.",
+                                    color = TextSecondary,
+                                    fontSize = 12.sp
+                                )
+                                sources.forEach { src ->
+                                    val isSelected = viewModel.activeProvider == src.first
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(if (isSelected) CinematicRed.copy(alpha = 0.15f) else Color.White.copy(alpha = 0.04f))
+                                            .clickable {
+                                                viewModel.switchProvider(src.first)
+                                                showSourceDialog = false
+                                            }
+                                            .padding(12.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        androidx.compose.foundation.Image(
+                                            painter = androidx.compose.ui.res.painterResource(id = src.third),
+                                            contentDescription = src.second,
+                                            modifier = Modifier
+                                                .size(32.dp)
+                                                .clip(RoundedCornerShape(8.dp))
+                                        )
+                                        Spacer(modifier = Modifier.width(12.dp))
+                                        Text(
+                                            text = src.second,
+                                            color = TextPrimary,
+                                            fontSize = 16.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        if (isSelected) {
+                                            Text("✓", color = CinematicRed, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        confirmButton = {},
+                        dismissButton = {
+                            TextButton(onClick = { showSourceDialog = false }) {
+                                Text("Close", color = TextSecondary)
+                            }
+                        }
+                    )
+                }
+            }
+
+            // Movies / Series / Anime selector
+            item {
+                val categories by viewModel.activeCategories.collectAsState()
+                val tabs = remember(categories) { buildHomeTabs(categories).ifEmpty { categories.take(1) } }
+
+                LaunchedEffect(tabs) {
+                    if (tabs.isNotEmpty() && tabs.none { it.first == viewModel.selectedCategoryTab }) {
+                        viewModel.loadCategoryList(tabs.first().first)
+                    }
+                }
+
+                if (tabs.size > 1) {
+                    HomeTabSelector(
+                        tabs = tabs,
+                        selectedId = viewModel.selectedCategoryTab,
+                        onSelect = { viewModel.loadCategoryList(it) }
+                    )
+                }
+            }
+
             // Hero Slider/Banner Section (Auto-cycling Carousel)
             if (bannerMovies.isNotEmpty()) {
                 item {
@@ -255,7 +383,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                     if (heroMovie.genres.isNotEmpty()) {
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = heroMovie.genres.map { trGenre(it) }.joinToString(" • "),
+                                            text = heroMovie.genres.joinToString(" • "),
                                             fontSize = 13.sp,
                                             color = TextSecondary,
                                             maxLines = 1,
@@ -321,46 +449,9 @@ fun HomeScreen(viewModel: MovieViewModel) {
                 }
             }
 
-            // Horizontal Category filter chips (Immediately beneath OTT Row)
-            item {
-                Column(modifier = Modifier.padding(top = 16.dp)) {
-                    val categories by viewModel.activeCategories.collectAsState()
-
-                    LaunchedEffect(categories) {
-                        if (categories.isNotEmpty() && categories.none { it.first == viewModel.selectedCategoryTab }) {
-                            viewModel.loadCategoryList(categories.first().first)
-                        }
-                    }
-
-                    // Hide category tab row when only 1 category exists
-                    if (categories.size > 1) {
-                        LazyRow(
-                            contentPadding = PaddingValues(horizontal = 16.dp),
-                            horizontalArrangement = if (categories.size <= 4) Arrangement.SpaceBetween else Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-                        ) {
-                            items(categories) { cat ->
-                                FilterChip(
-                                    selected = viewModel.selectedCategoryTab == cat.first,
-                                    onClick = { viewModel.loadCategoryList(cat.first) },
-                                    label = { Text(trGenre(cat.second)) },
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = CinematicRed,
-                                        selectedLabelColor = Color.White,
-                                        containerColor = ObsidianCard,
-                                        labelColor = TextSecondary
-                                    ),
-                                    border = null
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
             // Category Content & Thematic Sections
             if (validSections.size > 1) {
-                validSections.forEachIndexed { index, section ->
+                homeVisibleSections.forEachIndexed { index, section ->
                     item {
                         MovieBoxSectionRow(
                             section = section,
@@ -427,6 +518,30 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                 }
                             }
                         )
+                    }
+                }
+
+                if (homeMoreSections.isNotEmpty()) {
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 22.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            OutlinedButton(
+                                onClick = { showMoreRows = !showMoreRows },
+                                shape = RoundedCornerShape(24.dp),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, TextSecondary.copy(alpha = 0.5f))
+                            ) {
+                                Text(
+                                    text = if (showMoreRows) "Show less" else "Show more",
+                                    color = TextPrimary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 14.sp
+                                )
+                            }
+                        }
                     }
                 }
             } else {
@@ -797,7 +912,7 @@ fun AllCatalogScreen(
             }
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = trGenre(screenTitle),
+                text = screenTitle,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary,
@@ -860,7 +975,7 @@ fun AllCatalogScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = trGenre(cat.name),
+                                text = cat.name,
                                 color = if (isSelected) Color(0xFF10B981) else TextSecondary,
                                 fontSize = 13.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
@@ -879,7 +994,7 @@ fun AllCatalogScreen(
                         .padding(horizontal = 12.dp)
                 ) {
                     Text(
-                        text = trGenre(activeCatName),
+                        text = activeCatName,
                         color = TextPrimary,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
@@ -1040,7 +1155,7 @@ fun AllCatalogScreen(
                                 )
                         )
                         Text(
-                            text = trGenre(screenTitle),
+                            text = screenTitle,
                             color = Color.White,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
@@ -1222,3 +1337,91 @@ fun AllCatalogScreen(
 
 
 
+
+
+// ---------------------------------------------------------------------------------------------
+// Home layout helpers
+// ---------------------------------------------------------------------------------------------
+
+/** The three home tabs: Movies, Series, Anime (mapped to whatever ids the active provider uses). */
+private fun buildHomeTabs(categories: List<Pair<Int, String>>): List<Pair<Int, String>> {
+    val tabs = mutableListOf<Pair<Int, String>>()
+    for (label in listOf("Movies", "Series", "Anime")) {
+        val match = categories.firstOrNull { it.second.equals(label, ignoreCase = true) }
+            ?: if (label == "Movies") categories.firstOrNull { it.second.equals("Home", ignoreCase = true) } else null
+        if (match != null) tabs.add(match.first to label)
+    }
+    return tabs
+}
+
+@Composable
+private fun HomeTabSelector(tabs: List<Pair<Int, String>>, selectedId: Int, onSelect: (Int) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(ObsidianCard)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        tabs.forEach { (id, label) ->
+            val selected = id == selectedId
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(if (selected) CinematicRed else Color.Transparent)
+                    .clickable { onSelect(id) }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = label,
+                    color = if (selected) Color.White else TextSecondary,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = 14.sp
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Orders the sections of a tab: genre chips first, then Most Popular, Now Playing, Coming Soon,
+ * Top Rated, the other rows, and the people rows last. Returns (rows shown at first, rows hidden
+ * behind "Show more"). Sections that match one of the four well-known kinds get a clean title.
+ */
+private fun buildHomeRows(
+    sections: List<CategorySection>,
+    maxCurated: Int = 6
+): Pair<List<CategorySection>, List<CategorySection>> {
+    val chips = sections.filter { it.cardShape.equals("CHIP", ignoreCase = true) }
+    val people = sections.filter { it.cardShape.equals("STAR", ignoreCase = true) }
+    val rest = sections.filter { s -> chips.none { it === s } && people.none { it === s } }
+
+    fun kindOf(title: String): Int {
+        val t = title.lowercase()
+        return when {
+            listOf("coming soon", "upcoming", "soon").any { t.contains(it) } -> 2
+            listOf("now playing", "in theat", "theatr", "cinema", "new release", "latest", "recently", "just added").any { t.contains(it) } -> 1
+            listOf("top rated", "highest rated", "best", "imdb").any { t.contains(it) } -> 3
+            listOf("popular", "trending", "hot", "top", "ranking", "most").any { t.contains(it) } -> 0
+            else -> 9
+        }
+    }
+    val names = mapOf(0 to "Most Popular", 1 to "Now Playing", 2 to "Coming Soon", 3 to "Top Rated")
+
+    val used = HashSet<Int>()
+    val curated = rest
+        .map { it to kindOf(it.title) }
+        .sortedBy { it.second }
+        .map { (section, kind) ->
+            val name = names[kind]
+            if (name != null && used.add(kind)) section.copy(title = name) else section
+        }
+
+    val visible = chips.take(1) + curated.take(maxCurated)
+    val hidden = chips.drop(1) + curated.drop(maxCurated) + people
+    return visible to hidden
+}
