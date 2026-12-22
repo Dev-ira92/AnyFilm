@@ -450,22 +450,6 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Image(
-                                    painter = painterResource(
-                                        id = when {
-                                            viewModel.isMusic -> R.drawable.ic_provider_music
-                                            viewModel.isMxPlayer -> R.drawable.ic_ott_mxplayer
-                                            viewModel.isCastle -> R.drawable.ic_provider_castle
-                                            viewModel.isAniFam -> R.drawable.ic_provider_anifam
-                                            else -> R.drawable.ic_provider_moviebox
-                                        }
-                                    ),
-                                    contentDescription = "Active Provider",
-                                    modifier = Modifier
-                                        .size(24.dp)
-                                        .clip(RoundedCornerShape(6.dp))
-                                )
-                                Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
                                         text = stringResource(R.string.manage_providers),
@@ -476,10 +460,10 @@ fun SettingsScreen(
                                     Text(
                                         text = when {
                                             viewModel.isMusic -> "Music"
-                                            viewModel.isMxPlayer -> "MX Player"
-                                            viewModel.isCastle -> "Castle"
-                                            viewModel.isAniFam -> "AniFam"
-                                            else -> "MovieBox"
+                                            viewModel.isMxPlayer -> "کاتالوگ ۴"
+                                            viewModel.isCastle -> "کاتالوگ ۳"
+                                            viewModel.isAniFam -> "کاتالوگ ۲"
+                                            else -> "کاتالوگ ۱"
                                         },
                                         fontSize = 12.sp,
                                         color = TextSecondary
@@ -1552,9 +1536,9 @@ fun SettingsScreen(
                         text = {
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 val providers = listOf(
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "MovieBox", R.drawable.ic_provider_moviebox),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "AniFam", R.drawable.ic_provider_anifam),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Castle", R.drawable.ic_provider_castle)
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "کاتالوگ ۱", R.drawable.ic_provider_moviebox),
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "کاتالوگ ۲", R.drawable.ic_provider_anifam),
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "کاتالوگ ۳", R.drawable.ic_provider_castle)
                                 )
                                 providers.forEach { prov ->
                                     val isSelected = viewModel.activeProvider == prov.first
@@ -1583,14 +1567,6 @@ fun SettingsScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Image(
-                                                painter = painterResource(id = prov.third),
-                                                contentDescription = prov.second,
-                                                modifier = Modifier
-                                                    .size(36.dp)
-                                                    .clip(RoundedCornerShape(8.dp))
-                                            )
-                                            Spacer(modifier = Modifier.width(14.dp))
                                             Column {
                                                 Text(
                                                     text = prov.second,

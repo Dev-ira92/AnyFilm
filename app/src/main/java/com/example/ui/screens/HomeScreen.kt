@@ -141,104 +141,51 @@ fun HomeScreen(viewModel: MovieViewModel) {
                 .fillMaxSize()
                 .background(ObsidianDark)
         ) {
-            // Source (provider) selector: search, play and download all use the chosen source
+            // Catalog selector: search, play and download all use the chosen catalog
             item {
-                var showSourceDialog by remember { mutableStateOf(false) }
-                val sources = remember {
-                    listOf(
-                        Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "MovieBox", com.example.R.drawable.ic_provider_moviebox),
-                        Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "AniFam", com.example.R.drawable.ic_provider_anifam),
-                        Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Castle", com.example.R.drawable.ic_provider_castle)
-                    )
-                }
-                val currentSource = sources.firstOrNull { it.first == viewModel.activeProvider } ?: sources.first()
-
-                Row(
+                val prefsClass = com.example.data.preferences.PreferencesManager
+                val catalogs = listOf(
+                    prefsClass.PROVIDER_MOVIEBOX to "کاتالوگ ۱",
+                    prefsClass.PROVIDER_ANIFAM to "کاتالوگ ۲",
+                    prefsClass.PROVIDER_CASTLE to "کاتالوگ ۳"
+                )
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(start = 16.dp, end = 16.dp, top = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text("Source", color = TextSecondary, fontSize = 12.sp)
-                    Spacer(modifier = Modifier.width(8.dp))
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(20.dp))
+                            .widthIn(max = 520.dp)
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
                             .background(ObsidianCard)
-                            .clickable { showSourceDialog = true }
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        androidx.compose.foundation.Image(
-                            painter = androidx.compose.ui.res.painterResource(id = currentSource.third),
-                            contentDescription = currentSource.second,
-                            modifier = Modifier
-                                .size(20.dp)
-                                .clip(RoundedCornerShape(5.dp))
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(currentSource.second, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("▾", color = TextSecondary, fontSize = 12.sp)
-                    }
-                }
-
-                if (showSourceDialog) {
-                    AlertDialog(
-                        onDismissRequest = { showSourceDialog = false },
-                        containerColor = ObsidianCard,
-                        title = { Text("Choose source", color = TextPrimary, fontWeight = FontWeight.Bold) },
-                        text = {
-                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        catalogs.forEach { (key, label) ->
+                            val selected = viewModel.activeProvider == key
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(42.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(if (selected) CinematicRed else Color.Transparent)
+                                    .clickable { if (!selected) viewModel.switchProvider(key) },
+                                contentAlignment = Alignment.Center
+                            ) {
                                 Text(
-                                    "Search, play and download use the source you pick.",
-                                    color = TextSecondary,
-                                    fontSize = 12.sp
+                                    text = label,
+                                    color = if (selected) Color.White else TextSecondary,
+                                    fontSize = 13.sp,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1
                                 )
-                                sources.forEach { src ->
-                                    val isSelected = viewModel.activeProvider == src.first
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clip(RoundedCornerShape(12.dp))
-                                            .background(if (isSelected) CinematicRed.copy(alpha = 0.15f) else Color.White.copy(alpha = 0.04f))
-                                            .clickable {
-                                                viewModel.switchProvider(src.first)
-                                                showSourceDialog = false
-                                            }
-                                            .padding(12.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        androidx.compose.foundation.Image(
-                                            painter = androidx.compose.ui.res.painterResource(id = src.third),
-                                            contentDescription = src.second,
-                                            modifier = Modifier
-                                                .size(32.dp)
-                                                .clip(RoundedCornerShape(8.dp))
-                                        )
-                                        Spacer(modifier = Modifier.width(12.dp))
-                                        Text(
-                                            text = src.second,
-                                            color = TextPrimary,
-                                            fontSize = 16.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                        if (isSelected) {
-                                            Text("✓", color = CinematicRed, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                        }
-                                    }
-                                }
-                            }
-                        },
-                        confirmButton = {},
-                        dismissButton = {
-                            TextButton(onClick = { showSourceDialog = false }) {
-                                Text("Close", color = TextSecondary)
                             }
                         }
-                    )
+                    }
                 }
             }
 
