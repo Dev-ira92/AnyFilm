@@ -460,10 +460,10 @@ fun SettingsScreen(
                                     Text(
                                         text = when {
                                             viewModel.isMusic -> "Music"
-                                            viewModel.isMxPlayer -> "کاتالوگ ۴"
-                                            viewModel.isCastle -> "کاتالوگ ۳"
-                                            viewModel.isAniFam -> "کاتالوگ ۲"
-                                            else -> "کاتالوگ ۱"
+                                            viewModel.isMxPlayer -> "Catalog 4"
+                                            viewModel.isCastle -> "Catalog 3"
+                                            viewModel.isAniFam -> "Catalog 2"
+                                            else -> "Catalog 1"
                                         },
                                         fontSize = 12.sp,
                                         color = TextSecondary
@@ -1536,9 +1536,9 @@ fun SettingsScreen(
                         text = {
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 val providers = listOf(
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "کاتالوگ ۱", R.drawable.ic_provider_moviebox),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "کاتالوگ ۲", R.drawable.ic_provider_anifam),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "کاتالوگ ۳", R.drawable.ic_provider_castle)
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "Catalog 1", R.drawable.ic_provider_moviebox),
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "Catalog 2", R.drawable.ic_provider_anifam),
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Catalog 3", R.drawable.ic_provider_castle)
                                 )
                                 providers.forEach { prov ->
                                     val isSelected = viewModel.activeProvider == prov.first

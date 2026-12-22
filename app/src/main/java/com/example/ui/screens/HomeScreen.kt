@@ -141,48 +141,73 @@ fun HomeScreen(viewModel: MovieViewModel) {
                 .fillMaxSize()
                 .background(ObsidianDark)
         ) {
-            // Catalog selector: search, play and download all use the chosen catalog
+            // Catalog selector: a button that opens a popup list
             item {
+                var showCatalogs by remember { mutableStateOf(false) }
                 val prefsClass = com.example.data.preferences.PreferencesManager
+                // Add new catalogs here; the popup scrolls when the list grows
                 val catalogs = listOf(
-                    prefsClass.PROVIDER_MOVIEBOX to "کاتالوگ ۱",
-                    prefsClass.PROVIDER_ANIFAM to "کاتالوگ ۲",
-                    prefsClass.PROVIDER_CASTLE to "کاتالوگ ۳"
+                    prefsClass.PROVIDER_MOVIEBOX to "Catalog 1",
+                    prefsClass.PROVIDER_ANIFAM to "Catalog 2",
+                    prefsClass.PROVIDER_CASTLE to "Catalog 3"
                 )
-                Box(
+                val current = catalogs.firstOrNull { it.first == viewModel.activeProvider } ?: catalogs.first()
+
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
                     Row(
                         modifier = Modifier
-                            .widthIn(max = 520.dp)
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(22.dp))
                             .background(ObsidianCard)
-                            .padding(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            .clickable { showCatalogs = true }
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        catalogs.forEach { (key, label) ->
-                            val selected = viewModel.activeProvider == key
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(42.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (selected) CinematicRed else Color.Transparent)
-                                    .clickable { if (!selected) viewModel.switchProvider(key) },
-                                contentAlignment = Alignment.Center
+                        Text(current.second, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("▾", color = CinematicRed, fontSize = 14.sp)
+                    }
+                }
+
+                if (showCatalogs) {
+                    androidx.compose.ui.window.Dialog(onDismissRequest = { showCatalogs = false }) {
+                        Column(
+                            modifier = Modifier
+                                .widthIn(max = 360.dp)
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(ObsidianCard)
+                                .padding(16.dp)
+                        ) {
+                            Text("Catalogs", color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.height(12.dp))
+                            androidx.compose.foundation.lazy.LazyColumn(
+                                modifier = Modifier.heightIn(max = 320.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text(
-                                    text = label,
-                                    color = if (selected) Color.White else TextSecondary,
-                                    fontSize = 13.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    maxLines = 1
-                                )
+                                items(catalogs.size) { index ->
+                                    val (key, label) = catalogs[index]
+                                    val selected = key == current.first
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(if (selected) CinematicRed else Color.White.copy(alpha = 0.06f))
+                                            .clickable {
+                                                showCatalogs = false
+                                                if (!selected) viewModel.switchProvider(key)
+                                            }
+                                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(label, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                                        if (selected) Text("✓", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
                             }
                         }
                     }
