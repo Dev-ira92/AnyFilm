@@ -458,9 +458,9 @@ fun MusicRootShell(
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val providers = listOf(
-                            Triple(PreferencesManager.PROVIDER_MOVIEBOX, "کاتالوگ ۱", R.drawable.ic_provider_moviebox),
-                            Triple(PreferencesManager.PROVIDER_ANIFAM, "کاتالوگ ۲", R.drawable.ic_provider_anifam),
-                            Triple(PreferencesManager.PROVIDER_CASTLE, "کاتالوگ ۳", R.drawable.ic_provider_castle),
+                            Triple(PreferencesManager.PROVIDER_MOVIEBOX, "Catalog 1", R.drawable.ic_provider_moviebox),
+                            Triple(PreferencesManager.PROVIDER_ANIFAM, "Catalog 2", R.drawable.ic_provider_anifam),
+                            Triple(PreferencesManager.PROVIDER_CASTLE, "Catalog 3", R.drawable.ic_provider_castle),
                             Triple(PreferencesManager.PROVIDER_MUSIC, "Music", R.drawable.ic_provider_music)
                         )
                         providers.forEach { prov ->
