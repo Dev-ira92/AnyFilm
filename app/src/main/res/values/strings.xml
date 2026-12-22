@@ -20,6 +20,5 @@
     <string name="testing">Testing...</string>
     <string name="language">Language</string>
     <string name="language_english">English</string>
-    <string name="language_persian">فارسی</string>
     <string name="select_language">Select Language</string>
 </resources>
