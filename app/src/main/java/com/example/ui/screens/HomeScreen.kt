@@ -71,6 +71,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
     var selectedCollectionItem by remember { mutableStateOf<Pair<CategorySection, MovieSubject>?>(null) }
     var selectedStaffItem by remember { mutableStateOf<MovieSubject?>(null) }
     var selectedOttPlatform by remember { mutableStateOf<OttPlatform?>(null) }
+    var showInternalCatalog by remember { mutableStateOf(false) }
 
     val validSections = remember(categorySections) {
         categorySections.filter { sec ->
@@ -121,7 +122,9 @@ fun HomeScreen(viewModel: MovieViewModel) {
     val homeMoreSections = homeRows.second
     val homeVisibleSections = if (showMoreRows) homeRows.first + homeRows.second else homeRows.first
 
-    if (selectedCatalogSection != null) {
+    if (showInternalCatalog) {
+        InternalCatalogScreen(onBack = { showInternalCatalog = false })
+    } else if (selectedCatalogSection != null) {
         AllCatalogScreen(
             section = selectedCatalogSection,
             viewModel = viewModel,
@@ -145,13 +148,21 @@ fun HomeScreen(viewModel: MovieViewModel) {
             item {
                 var showCatalogs by remember { mutableStateOf(false) }
                 val prefsClass = com.example.data.preferences.PreferencesManager
+                // Local-only key for Catalog 4: it never touches viewModel.activeProvider /
+                // switchProvider, so it can't disturb the MovieBox/AniFam/Castle pipeline.
+                val internalCatalogKey = "internal_catalog4"
                 // Add new catalogs here; the popup scrolls when the list grows
                 val catalogs = listOf(
                     prefsClass.PROVIDER_MOVIEBOX to "Catalog 1",
                     prefsClass.PROVIDER_ANIFAM to "Catalog 2",
-                    prefsClass.PROVIDER_CASTLE to "Catalog 3"
+                    prefsClass.PROVIDER_CASTLE to "Catalog 3",
+                    internalCatalogKey to "Catalog 4"
                 )
-                val current = catalogs.firstOrNull { it.first == viewModel.activeProvider } ?: catalogs.first()
+                val current = if (showInternalCatalog) {
+                    internalCatalogKey to "Catalog 4"
+                } else {
+                    catalogs.firstOrNull { it.first == viewModel.activeProvider } ?: catalogs.first()
+                }
 
                 Row(
                     modifier = Modifier
@@ -199,7 +210,12 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                             .background(if (selected) CinematicRed else Color.White.copy(alpha = 0.06f))
                                             .clickable {
                                                 showCatalogs = false
-                                                if (!selected) viewModel.switchProvider(key)
+                                                if (key == internalCatalogKey) {
+                                                    showInternalCatalog = true
+                                                } else {
+                                                    showInternalCatalog = false
+                                                    if (!selected) viewModel.switchProvider(key)
+                                                }
                                             }
                                             .padding(horizontal = 16.dp, vertical = 14.dp),
                                         verticalAlignment = Alignment.CenterVertically
