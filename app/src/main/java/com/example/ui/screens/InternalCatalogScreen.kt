@@ -19,6 +19,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.PlayArrow
@@ -36,15 +38,12 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.media3.common.MediaItem
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
 import com.example.data.internal.InternalCatalogApi
 import com.example.data.internal.InternalCatalogStore
+import com.example.data.internal.InternalFilterType
 import com.example.data.internal.InternalLibrary
 import com.example.data.internal.InternalMedia
 import com.example.data.internal.InternalSeason
@@ -63,13 +62,13 @@ import kotlinx.coroutines.withContext
 private sealed interface InternalRoute {
     data object Catalog : InternalRoute
     data class Detail(val id: Int, val isSeries: Boolean, val title: String) : InternalRoute
-    data class Player(val url: String, val title: String) : InternalRoute
+    data class Player(val sources: List<InternalSource>, val initialIndex: Int, val title: String) : InternalRoute
 }
 
 /**
  * Catalog 4 entry point. Fully self-contained: its own list, its own detail screen, its own
- * player (a plain ExoPlayer, not the MovieBox/AniFam/Castle pipeline in MovieViewModel/PlayerScreen).
- * Call this from HomeScreen's catalog switcher instead of viewModel.switchProvider(...).
+ * player (InternalCatalogPlayer.kt — not the MovieBox/AniFam/Castle pipeline in MovieViewModel/
+ * PlayerScreen). Call this from HomeScreen's catalog switcher instead of viewModel.switchProvider(...).
  */
 @Composable
 fun InternalCatalogScreen(onBack: () -> Unit) {
@@ -89,10 +88,11 @@ fun InternalCatalogScreen(onBack: () -> Unit) {
             isSeries = current.isSeries,
             fallbackTitle = current.title,
             onBack = { backStack.removeAt(backStack.lastIndex) },
-            onPlay = { url, title -> backStack.add(InternalRoute.Player(url, title)) }
+            onPlay = { sources, index, title -> backStack.add(InternalRoute.Player(sources, index, title)) }
         )
         is InternalRoute.Player -> InternalCatalogPlayerScreen(
-            url = current.url,
+            sources = current.sources,
+            initialIndex = current.initialIndex,
             title = current.title,
             onBack = { backStack.removeAt(backStack.lastIndex) }
         )
@@ -157,6 +157,64 @@ private fun InternalCatalogListScreen(
                         .padding(horizontal = 18.dp, vertical = 8.dp)
                 ) {
                     Text(tr(label), color = if (selected) Color.White else TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+
+        // Sort + genre filters — same idea as CCloud's GenreFilterSection, hidden while searching.
+        if (searchInput.trim().length < 2) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                var showSortMenu by remember { mutableStateOf(false) }
+                Box {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(ObsidianCard)
+                            .clickable { showSortMenu = true }
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            when (state.selectedFilterType) {
+                                InternalFilterType.DEFAULT -> tr("Sort: Newest")
+                                InternalFilterType.BY_YEAR -> tr("Sort: Year")
+                                InternalFilterType.BY_IMDB -> tr("Sort: IMDb")
+                            },
+                            color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold
+                        )
+                        Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                    }
+                    DropdownMenu(expanded = showSortMenu, onDismissRequest = { showSortMenu = false }) {
+                        DropdownMenuItem(text = { Text(tr("Newest")) }, onClick = { vm.selectFilterType(InternalFilterType.DEFAULT); showSortMenu = false })
+                        DropdownMenuItem(text = { Text(tr("By Year")) }, onClick = { vm.selectFilterType(InternalFilterType.BY_YEAR); showSortMenu = false })
+                        DropdownMenuItem(text = { Text(tr("By IMDb")) }, onClick = { vm.selectFilterType(InternalFilterType.BY_IMDB); showSortMenu = false })
+                    }
+                }
+
+                var showGenreMenu by remember { mutableStateOf(false) }
+                Box {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(ObsidianCard)
+                            .clickable { showGenreMenu = true }
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                    ) {
+                        val genreTitle = if (state.selectedGenreId == 0) tr("All genres")
+                            else state.genres.firstOrNull { it.id == state.selectedGenreId }?.title ?: tr("All genres")
+                        Text(genreTitle, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                    }
+                    DropdownMenu(expanded = showGenreMenu, onDismissRequest = { showGenreMenu = false }) {
+                        DropdownMenuItem(text = { Text(tr("All genres")) }, onClick = { vm.selectGenre(0); showGenreMenu = false })
+                        state.genres.forEach { genre ->
+                            DropdownMenuItem(text = { Text(genre.title) }, onClick = { vm.selectGenre(genre.id); showGenreMenu = false })
+                        }
+                    }
                 }
             }
         }
@@ -267,7 +325,7 @@ private fun InternalCatalogDetailScreen(
     isSeries: Boolean,
     fallbackTitle: String,
     onBack: () -> Unit,
-    onPlay: (url: String, title: String) -> Unit
+    onPlay: (sources: List<InternalSource>, index: Int, title: String) -> Unit
 ) {
     val context = LocalContext.current
     var media by remember(id, isSeries) { mutableStateOf(InternalCatalogStore.get(id, isSeries)) }
@@ -371,10 +429,15 @@ private fun InternalCatalogDetailScreen(
                             Text(tr("No playable source for this title."), color = TextSecondary, fontSize = 13.sp)
                         }
                         item.sources.forEach { source ->
-                            SourceButton(source) {
-                                InternalLibrary.recordPlay(context, item)
-                                onPlay(source.url, item.title)
-                            }
+                            SourceButton(
+                                allSources = item.sources,
+                                source = source,
+                                displayTitle = item.title,
+                                onPlay = { sources, index, playTitle ->
+                                    InternalLibrary.recordPlay(context, item)
+                                    onPlay(sources, index, playTitle)
+                                }
+                            )
                         }
                     } else {
                         Text(tr("Seasons & Episodes"), color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
@@ -416,10 +479,15 @@ private fun InternalCatalogDetailScreen(
                                     Text(tr("No source available."), color = TextSecondary, fontSize = 12.sp)
                                 }
                                 episode.sources.forEach { source ->
-                                    SourceButton(source) {
-                                        InternalLibrary.recordPlay(context, item)
-                                        onPlay(source.url, "${item.title} · ${season.title} · ${episode.title}")
-                                    }
+                                    SourceButton(
+                                        allSources = episode.sources,
+                                        source = source,
+                                        displayTitle = "${item.title} · ${season.title} · ${episode.title}",
+                                        onPlay = { sources, index, playTitle ->
+                                            InternalLibrary.recordPlay(context, item)
+                                            onPlay(sources, index, playTitle)
+                                        }
+                                    )
                                 }
                             }
                         }
@@ -431,66 +499,57 @@ private fun InternalCatalogDetailScreen(
     }
 }
 
+/**
+ * One quality row. Tapping it offers Play (Catalog 4's own player) or Download & Play Options
+ * (external apps / browser / copy link) — same two-step flow as CCloud's SingleMovieScreen.
+ */
 @Composable
-private fun SourceButton(source: InternalSource, onClick: () -> Unit) {
+private fun SourceButton(
+    allSources: List<InternalSource>,
+    source: InternalSource,
+    displayTitle: String,
+    onPlay: (sources: List<InternalSource>, index: Int, title: String) -> Unit
+) {
+    val context = LocalContext.current
+    var showActionDialog by remember { mutableStateOf(false) }
+    var showDownloadDialog by remember { mutableStateOf(false) }
+
     Button(
-        onClick = onClick,
+        onClick = { showActionDialog = true },
         modifier = Modifier.fillMaxWidth(),
         colors = ButtonDefaults.buttonColors(containerColor = ObsidianCard, contentColor = TextPrimary),
         shape = RoundedCornerShape(10.dp)
     ) {
         Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = CinematicRed, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(listOf(source.quality, source.type).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { tr("Play") })
-    }
-}
-
-/** A plain Media3 player — intentionally independent from MovieViewModel/PlayerScreen's pipeline. */
-@Composable
-private fun InternalCatalogPlayerScreen(url: String, title: String, onBack: () -> Unit) {
-    val context = LocalContext.current
-    val activity = context as? android.app.Activity
-
-    BackHandler(onBack = onBack)
-
-    DisposableEffect(Unit) {
-        activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        onDispose {
-            activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-        }
-    }
-
-    val exoPlayer = remember(url) {
-        ExoPlayer.Builder(context).build().apply {
-            setMediaItem(MediaItem.fromUri(url))
-            playWhenReady = true
-            prepare()
-        }
-    }
-
-    DisposableEffect(exoPlayer) {
-        onDispose { exoPlayer.release() }
-    }
-
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
-        AndroidView(
-            factory = {
-                PlayerView(it).apply {
-                    player = exoPlayer
-                    useController = true
-                }
-            },
-            modifier = Modifier.fillMaxSize()
-        )
         Text(
-            text = title,
-            color = Color.White,
-            fontSize = 13.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(12.dp)
+            listOf(source.quality, source.type).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { tr("Play") },
+            modifier = Modifier.weight(1f)
+        )
+        Icon(Icons.Filled.Download, contentDescription = tr("Download"), tint = TextSecondary, modifier = Modifier.size(18.dp))
+    }
+
+    if (showActionDialog) {
+        InternalSourceActionDialog(
+            source = source,
+            onDismiss = { showActionDialog = false },
+            onPlay = {
+                val index = allSources.indexOf(source).let { if (it < 0) 0 else it }
+                onPlay(allSources, index, displayTitle)
+            },
+            onDownloadOptions = { showDownloadDialog = true }
+        )
+    }
+    if (showDownloadDialog) {
+        InternalDownloadOptionsDialog(
+            onDismiss = { showDownloadDialog = false },
+            onCopyLink = { InternalDownloadUtils.copyToClipboard(context, source.url) },
+            onDownloadWithBrowser = { InternalDownloadUtils.openUrl(context, source.url) },
+            onDownloadWithADM = { InternalDownloadUtils.openWithADM(context, source.url) },
+            onOpenInVLC = { InternalDownloadUtils.openWithVLC(context, source.url) },
+            onOpenInMXPlayer = { InternalDownloadUtils.openWithMXPlayer(context, source.url) },
+            onOpenInKMPlayer = { InternalDownloadUtils.openWithKMPlayer(context, source.url) }
         )
     }
 }
+
