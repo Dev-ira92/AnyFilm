@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.internal.InternalCatalogApi
 import com.example.data.internal.InternalCatalogStore
+import com.example.data.internal.InternalFilterType
+import com.example.data.internal.InternalGenre
 import com.example.data.internal.InternalMedia
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +21,10 @@ data class InternalCatalogState(
     val error: String? = null,
     val endReached: Boolean = false,
     val query: String = "",
-    val isSeries: Boolean = false
+    val isSeries: Boolean = false,
+    val genres: List<InternalGenre> = emptyList(),
+    val selectedGenreId: Int = 0,
+    val selectedFilterType: InternalFilterType = InternalFilterType.DEFAULT
 )
 
 class InternalCatalogViewModel : ViewModel() {
@@ -30,7 +35,17 @@ class InternalCatalogViewModel : ViewModel() {
     private var searchMode = false
     private var requestVersion = 0
 
-    fun start() { if (_state.value.items.isEmpty() && !_state.value.loading) load(reset = true) }
+    fun start() {
+        if (_state.value.items.isEmpty() && !_state.value.loading) load(reset = true)
+        if (_state.value.genres.isEmpty()) loadGenres()
+    }
+
+    private fun loadGenres() {
+        viewModelScope.launch {
+            runCatching { InternalCatalogApi.genres() }
+                .onSuccess { list -> _state.update { it.copy(genres = list) } }
+        }
+    }
 
     fun setTab(series: Boolean) {
         if (_state.value.isSeries == series) return
@@ -42,6 +57,25 @@ class InternalCatalogViewModel : ViewModel() {
     }
 
     fun setQuery(value: String) { _state.update { it.copy(query = value) } }
+
+    /** Matches CCloud's GenreFilterSection: picking a genre or sort re-browses the current tab (search is cleared). */
+    fun selectGenre(genreId: Int) {
+        if (_state.value.selectedGenreId == genreId) return
+        requestVersion++
+        busy = false
+        searchMode = false
+        _state.update { it.copy(selectedGenreId = genreId, query = "", items = emptyList(), error = null, endReached = false) }
+        load(reset = true)
+    }
+
+    fun selectFilterType(filterType: InternalFilterType) {
+        if (_state.value.selectedFilterType == filterType) return
+        requestVersion++
+        busy = false
+        searchMode = false
+        _state.update { it.copy(selectedFilterType = filterType, query = "", items = emptyList(), error = null, endReached = false) }
+        load(reset = true)
+    }
 
     fun searchNow(query: String) {
         if (query.trim().length < 2) {
@@ -76,10 +110,12 @@ class InternalCatalogViewModel : ViewModel() {
         busy = true
         val token = ++requestVersion
         val tabIsSeries = _state.value.isSeries
+        val genreId = _state.value.selectedGenreId
+        val filterType = _state.value.selectedFilterType
         if (!reset) _state.update { it.copy(loadingMore = true, error = null) }
         viewModelScope.launch {
             try {
-                val batch = if (tabIsSeries) InternalCatalogApi.series(page) else InternalCatalogApi.movies(page)
+                val batch = if (tabIsSeries) InternalCatalogApi.series(page, genreId, filterType) else InternalCatalogApi.movies(page, genreId, filterType)
                 if (token != requestVersion) return@launch
                 batch.forEach(InternalCatalogStore::put)
                 _state.update { current ->
