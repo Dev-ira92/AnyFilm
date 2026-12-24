@@ -15,6 +15,9 @@ import java.util.concurrent.TimeUnit
  * It supplies data only — this screen owns its own UI and its own playback, independent of the
  * MovieBox / AniFam / Castle provider pipeline in MovieViewModel.
  */
+/** Matches CCloud's FilterType: which "sort" segment of the catalog API to query. */
+enum class InternalFilterType { DEFAULT, BY_YEAR, BY_IMDB }
+
 data class InternalSource(val id: Int, val quality: String, val type: String, val url: String)
 data class InternalGenre(val id: Int, val title: String)
 data class InternalEpisode(
@@ -44,13 +47,33 @@ object InternalCatalogApi {
     private const val SERIES = "https://server-hi-speed-iran.info/api/serie/by/filtres"
     private const val SEARCH = "https://server-hi-speed-iran.info/api/search"
     private const val SEASONS = "https://server-hi-speed-iran.info/api/season/by/serie"
+    private const val GENRES = "https://server-hi-speed-iran.info/api/genre/all"
     private val helpers = listOf("https://hostinnegar.com", "https://windowsdiba.info")
     private val client = OkHttpClient.Builder()
         .connectTimeout(25, TimeUnit.SECONDS).readTimeout(35, TimeUnit.SECONDS)
         .callTimeout(45, TimeUnit.SECONDS).build()
 
-    suspend fun movies(page: Int): List<InternalMedia> = fetchList("$MOVIES/0/created/$page/$API_KEY", false)
-    suspend fun series(page: Int): List<InternalMedia> = fetchList("$SERIES/0/created/$page/$API_KEY", true)
+    suspend fun movies(page: Int, genreId: Int = 0, filterType: InternalFilterType = InternalFilterType.DEFAULT): List<InternalMedia> =
+        fetchList("$MOVIES/$genreId/${filterType.sortSegment}/$page/$API_KEY", false)
+
+    suspend fun series(page: Int, genreId: Int = 0, filterType: InternalFilterType = InternalFilterType.DEFAULT): List<InternalMedia> =
+        fetchList("$SERIES/$genreId/${filterType.sortSegment}/$page/$API_KEY", true)
+
+    suspend fun genres(): List<InternalGenre> {
+        val array = JSONArray(request("$GENRES/$API_KEY"))
+        return buildList {
+            for (i in 0 until array.length()) {
+                val g = array.optJSONObject(i) ?: continue
+                add(InternalGenre(g.optInt("id"), g.optString("title", "Unknown")))
+            }
+        }.sortedBy { it.title }
+    }
+
+    private val InternalFilterType.sortSegment: String get() = when (this) {
+        InternalFilterType.DEFAULT -> "created"
+        InternalFilterType.BY_YEAR -> "year"
+        InternalFilterType.BY_IMDB -> "imdb"
+    }
 
     suspend fun search(query: String): List<InternalMedia> {
         val encoded = URLEncoder.encode(query, StandardCharsets.UTF_8.name()).replace("+", "%20")
