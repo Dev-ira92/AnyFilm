@@ -215,9 +215,9 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                             .clickable {
                                                 showCatalogs = false
                                                 if (key == internalCatalogKey) {
-                                                    showInternalCatalog = true
+                                                    com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, true)
                                                 } else {
-                                                    showInternalCatalog = false
+                                                    com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, false)
                                                     if (!selected) viewModel.switchProvider(key)
                                                 }
                                             }
