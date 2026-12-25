@@ -42,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.data.internal.InternalCatalogApi
+import com.example.data.internal.InternalCatalogSelection
 import com.example.data.internal.InternalCatalogStore
 import com.example.data.internal.InternalFilterType
 import com.example.data.internal.InternalLibrary
@@ -72,10 +73,22 @@ private sealed interface InternalRoute {
  */
 @Composable
 fun InternalCatalogScreen(onBack: () -> Unit) {
-    val backStack = remember { mutableStateListOf<InternalRoute>(InternalRoute.Catalog) }
+    val backStack = remember {
+        val initial = mutableStateListOf<InternalRoute>(InternalRoute.Catalog)
+        // A search result tapped from the main Search tab asked to open straight into this title.
+        val pendingId = InternalCatalogSelection.pendingOpenId
+        if (pendingId != null) {
+            initial.add(InternalRoute.Detail(pendingId, InternalCatalogSelection.pendingOpenIsSeries, InternalCatalogSelection.pendingOpenTitle))
+            InternalCatalogSelection.pendingOpenId = null
+        }
+        initial
+    }
 
-    BackHandler {
-        if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) else onBack()
+    // Catalog 4 is a whole catalog, not a sub-screen — the hardware back button only pops its own
+    // Detail/Player stack. At the root list it's left unhandled so the outer "press back to exit"
+    // behavior fires, same as it would from the MovieBox/AniFam/Castle dashboard.
+    BackHandler(enabled = backStack.size > 1) {
+        backStack.removeAt(backStack.lastIndex)
     }
 
     when (val current = backStack.last()) {
@@ -167,54 +180,67 @@ private fun InternalCatalogListScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                var showSortMenu by remember { mutableStateOf(false) }
-                Box {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(ObsidianCard)
-                            .clickable { showSortMenu = true }
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            when (state.selectedFilterType) {
-                                InternalFilterType.DEFAULT -> tr("Sort: Newest")
-                                InternalFilterType.BY_YEAR -> tr("Sort: Year")
-                                InternalFilterType.BY_IMDB -> tr("Sort: IMDb")
-                            },
-                            color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold
-                        )
-                        Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
-                    }
-                    DropdownMenu(expanded = showSortMenu, onDismissRequest = { showSortMenu = false }) {
-                        DropdownMenuItem(text = { Text(tr("Newest")) }, onClick = { vm.selectFilterType(InternalFilterType.DEFAULT); showSortMenu = false })
-                        DropdownMenuItem(text = { Text(tr("By Year")) }, onClick = { vm.selectFilterType(InternalFilterType.BY_YEAR); showSortMenu = false })
-                        DropdownMenuItem(text = { Text(tr("By IMDb")) }, onClick = { vm.selectFilterType(InternalFilterType.BY_IMDB); showSortMenu = false })
-                    }
+                var showSortDialog by remember { mutableStateOf(false) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(ObsidianCard)
+                        .clickable { showSortDialog = true }
+                        .padding(horizontal = 14.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        when (state.selectedFilterType) {
+                            InternalFilterType.DEFAULT -> tr("Sort: Newest")
+                            InternalFilterType.BY_YEAR -> tr("Sort: Year")
+                            InternalFilterType.BY_IMDB -> tr("Sort: IMDb")
+                        },
+                        color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold
+                    )
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                 }
 
-                var showGenreMenu by remember { mutableStateOf(false) }
-                Box {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(ObsidianCard)
-                            .clickable { showGenreMenu = true }
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        val genreTitle = if (state.selectedGenreId == 0) tr("All genres")
-                            else state.genres.firstOrNull { it.id == state.selectedGenreId }?.title ?: tr("All genres")
-                        Text(genreTitle, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
-                    }
-                    DropdownMenu(expanded = showGenreMenu, onDismissRequest = { showGenreMenu = false }) {
-                        DropdownMenuItem(text = { Text(tr("All genres")) }, onClick = { vm.selectGenre(0); showGenreMenu = false })
-                        state.genres.forEach { genre ->
-                            DropdownMenuItem(text = { Text(genre.title) }, onClick = { vm.selectGenre(genre.id); showGenreMenu = false })
-                        }
-                    }
+                var showGenreDialog by remember { mutableStateOf(false) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(ObsidianCard)
+                        .clickable { showGenreDialog = true }
+                        .padding(horizontal = 14.dp, vertical = 8.dp)
+                ) {
+                    val genreTitle = if (state.selectedGenreId == 0) tr("All genres")
+                        else state.genres.firstOrNull { it.id == state.selectedGenreId }?.title ?: tr("All genres")
+                    Text(genreTitle, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                }
+
+                if (showSortDialog) {
+                    InternalOptionPickerDialog(
+                        title = tr("Sort by"),
+                        options = listOf(
+                            tr("Newest") to (state.selectedFilterType == InternalFilterType.DEFAULT),
+                            tr("By Year") to (state.selectedFilterType == InternalFilterType.BY_YEAR),
+                            tr("By IMDb") to (state.selectedFilterType == InternalFilterType.BY_IMDB)
+                        ),
+                        onSelect = { index ->
+                            vm.selectFilterType(listOf(InternalFilterType.DEFAULT, InternalFilterType.BY_YEAR, InternalFilterType.BY_IMDB)[index])
+                            showSortDialog = false
+                        },
+                        onDismiss = { showSortDialog = false }
+                    )
+                }
+                if (showGenreDialog) {
+                    val genreOptions = listOf(0 to tr("All genres")) + state.genres.map { it.id to it.title }
+                    InternalOptionPickerDialog(
+                        title = tr("Genre"),
+                        options = genreOptions.map { (id, label) -> label to (id == state.selectedGenreId) },
+                        onSelect = { index ->
+                            vm.selectGenre(genreOptions[index].first)
+                            showGenreDialog = false
+                        },
+                        onDismiss = { showGenreDialog = false }
+                    )
                 }
             }
         }
@@ -280,8 +306,43 @@ private fun InternalCatalogListScreen(
     }
 }
 
+/**
+ * Reliable, theme-correct replacement for a plain Material3 DropdownMenu (whose default surface
+ * color here came out white-on-white). Reuses AlertDialog's containerColor, which is explicit
+ * and already proven correct elsewhere in this file.
+ */
 @Composable
-private fun InternalPosterCard(media: InternalMedia, onClick: () -> Unit) {
+internal fun InternalOptionPickerDialog(
+    title: String,
+    options: List<Pair<String, Boolean>>,
+    onSelect: (index: Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title, color = TextPrimary, fontWeight = FontWeight.Bold) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                options.forEachIndexed { index, (label, selected) ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().clickable { onSelect(index) }.padding(vertical = 8.dp)
+                    ) {
+                        RadioButton(selected = selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = CinematicRed))
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, color = TextPrimary, fontSize = 14.sp)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Close"), color = CinematicRed) } },
+        containerColor = ObsidianDark,
+        shape = RoundedCornerShape(20.dp)
+    )
+}
+
+@Composable
+internal fun InternalPosterCard(media: InternalMedia, onClick: () -> Unit) {
     Column(modifier = Modifier.fillMaxWidth().clickable { onClick() }) {
         Box(
             modifier = Modifier

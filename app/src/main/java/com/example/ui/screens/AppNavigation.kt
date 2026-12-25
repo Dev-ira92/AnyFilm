@@ -940,7 +940,7 @@ fun MainContent(viewModel: MovieViewModel) {
         }
         Scaffold(
             bottomBar = {
-                if (!showMusicShell && viewModel.playInfo == null && viewModel.playingDownloadedFile == null && !viewModel.isLiveTvPlaying) {
+                if (!showMusicShell && viewModel.playInfo == null && viewModel.playingDownloadedFile == null && !viewModel.isLiveTvPlaying && !com.example.data.internal.InternalCatalogSelection.isPlaying) {
                     NavigationBar(
                         containerColor = ObsidianDark,
                         tonalElevation = 8.dp
@@ -1038,7 +1038,7 @@ fun MainContent(viewModel: MovieViewModel) {
                 } else {
                 when (activeTab) {
                     "home" -> HomeScreen(viewModel)
-                    "search" -> SearchScreen(viewModel)
+                    "search" -> SearchScreen(viewModel, onOpenCatalog4 = { activeTab = "home" })
                     "livetv" -> LiveTvScreen(viewModel)
                     "watchlist" -> WatchlistScreen(
                         viewModel,

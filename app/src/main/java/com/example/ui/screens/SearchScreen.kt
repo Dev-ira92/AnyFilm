@@ -165,12 +165,49 @@ fun MovieGridItem(
 }
 
 @Composable
-fun SearchScreen(viewModel: MovieViewModel) {
+fun SearchScreen(viewModel: MovieViewModel, onOpenCatalog4: () -> Unit = {}) {
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val context = LocalContext.current
     val results by viewModel.searchResults.collectAsState()
     var searchInput by remember { mutableStateOf(viewModel.searchQuery) }
     var isSearchSubmitted by remember { mutableStateOf(false) }
     val searchGridState = rememberLazyGridState()
+
+    // Which catalog this screen searches in — shared with Home's catalog picker and Settings'
+    // Manage Providers, so changing it here changes it everywhere, and vice versa.
+    LaunchedEffect(Unit) { com.example.data.internal.InternalCatalogSelection.ensureLoaded(context) }
+    val isCatalog4 = com.example.data.internal.InternalCatalogSelection.isActive
+    val catalogOptions = listOf(
+        com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX to "Catalog 1",
+        com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM to "Catalog 2",
+        com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE to "Catalog 3",
+        "internal_catalog4" to "Catalog 4"
+    )
+    val currentCatalogKey = if (isCatalog4) "internal_catalog4" else viewModel.activeProvider
+
+    var internalResults by remember { mutableStateOf<List<com.example.data.internal.InternalMedia>>(emptyList()) }
+    var isInternalSearching by remember { mutableStateOf(false) }
+    var internalError by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(searchInput, isCatalog4) {
+        if (!isCatalog4) return@LaunchedEffect
+        val query = searchInput.trim()
+        if (query.length < 2) {
+            internalResults = emptyList()
+            isInternalSearching = false
+            return@LaunchedEffect
+        }
+        delay(450)
+        isInternalSearching = true
+        internalError = null
+        try {
+            internalResults = com.example.data.internal.InternalCatalogApi.search(query)
+        } catch (e: Exception) {
+            internalError = e.message ?: "Search failed"
+        } finally {
+            isInternalSearching = false
+        }
+    }
 
     LaunchedEffect(viewModel.customCountryIso) {
         viewModel.loadSearchSuggestions()
@@ -262,9 +299,71 @@ fun SearchScreen(viewModel: MovieViewModel) {
                 .testTag("search_text_input")
         )
 
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Which catalog to search in — was missing entirely before; now shared with Home/Settings.
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            catalogOptions.forEach { (key, label) ->
+                val selected = key == currentCatalogKey
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(if (selected) CinematicRed else ObsidianCard)
+                        .clickable {
+                            if (key == "internal_catalog4") {
+                                com.example.data.internal.InternalCatalogSelection.setActive(context, true)
+                            } else {
+                                com.example.data.internal.InternalCatalogSelection.setActive(context, false)
+                                if (viewModel.activeProvider != key) viewModel.switchProvider(key)
+                            }
+                        }
+                        .padding(horizontal = 14.dp, vertical = 7.dp)
+                ) {
+                    Text(label, color = if (selected) Color.White else TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+
         Spacer(modifier = Modifier.height(12.dp))
 
-        if (viewModel.isSearching) {
+        if (isCatalog4) {
+            when {
+                isInternalSearching -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = CinematicRed)
+                }
+                internalError != null -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(internalError ?: "", color = TextSecondary, fontSize = 14.sp)
+                }
+                searchInput.trim().length < 2 -> {
+                    // Nothing typed yet — just the catalog picker and empty search box.
+                }
+                internalResults.isEmpty() -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Icons.Filled.SearchOff, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(64.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(stringResource(R.string.no_results_for, searchInput), color = TextSecondary, fontSize = 15.sp)
+                    }
+                }
+                else -> LazyVerticalGrid(
+                    columns = GridCells.Fixed(3),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    contentPadding = PaddingValues(bottom = 80.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(internalResults, key = { it.cacheKey }) { media ->
+                        InternalPosterCard(media = media) {
+                            focusManager.clearFocus()
+                            com.example.data.internal.InternalCatalogSelection.openFromSearch(context, media.id, media.isSeries, media.title)
+                            onOpenCatalog4()
+                        }
+                    }
+                }
+            }
+        } else if (viewModel.isSearching) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = CinematicRed)
             }

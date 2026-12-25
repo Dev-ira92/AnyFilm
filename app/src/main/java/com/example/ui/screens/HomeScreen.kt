@@ -71,7 +71,11 @@ fun HomeScreen(viewModel: MovieViewModel) {
     var selectedCollectionItem by remember { mutableStateOf<Pair<CategorySection, MovieSubject>?>(null) }
     var selectedStaffItem by remember { mutableStateOf<MovieSubject?>(null) }
     var selectedOttPlatform by remember { mutableStateOf<OttPlatform?>(null) }
-    var showInternalCatalog by remember { mutableStateOf(false) }
+    val internalCatalogContext = LocalContext.current
+    // Shared with Settings' "Manage Providers" and the Search tab's catalog picker, and
+    // persisted, so Catalog 4 stays selected across tab switches and app restarts.
+    LaunchedEffect(Unit) { com.example.data.internal.InternalCatalogSelection.ensureLoaded(internalCatalogContext) }
+    val showInternalCatalog = com.example.data.internal.InternalCatalogSelection.isActive
 
     val validSections = remember(categorySections) {
         categorySections.filter { sec ->
@@ -123,7 +127,7 @@ fun HomeScreen(viewModel: MovieViewModel) {
     val homeVisibleSections = if (showMoreRows) homeRows.first + homeRows.second else homeRows.first
 
     if (showInternalCatalog) {
-        InternalCatalogScreen(onBack = { showInternalCatalog = false })
+        InternalCatalogScreen(onBack = { com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, false) })
     } else if (selectedCatalogSection != null) {
         AllCatalogScreen(
             section = selectedCatalogSection,

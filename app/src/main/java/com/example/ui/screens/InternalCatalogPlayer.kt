@@ -45,8 +45,11 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import com.example.data.internal.InternalCatalogSelection
 import com.example.data.internal.InternalSource
 import com.example.ui.theme.CinematicRed
+import com.example.ui.theme.ObsidianDark
+import com.example.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 
 private val SPEED_OPTIONS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
@@ -68,6 +71,13 @@ fun InternalCatalogPlayerScreen(
     val activity = context as? android.app.Activity
 
     BackHandler(onBack = onBack)
+
+    // Lets the outer Scaffold (AppNavigation.kt) know to hide its bottom nav bar, the same way
+    // it already does for the MovieBox/AniFam/Castle player via viewModel.playInfo.
+    DisposableEffect(Unit) {
+        InternalCatalogSelection.isPlaying = true
+        onDispose { InternalCatalogSelection.isPlaying = false }
+    }
 
     DisposableEffect(Unit) {
         activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
@@ -284,27 +294,25 @@ fun InternalCatalogPlayerScreen(
                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(formatPlayerTime(currentPosition), color = Color.White, fontSize = 12.sp)
                         Spacer(Modifier.weight(1f))
-                        Box {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(Color.White.copy(alpha = 0.15f))
-                                    .clickable { showSpeedMenu = true }
-                                    .padding(horizontal = 10.dp, vertical = 5.dp)
-                            ) {
-                                Icon(Icons.Filled.Speed, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text("%.2fx".format(playbackSpeed), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                            }
-                            DropdownMenu(expanded = showSpeedMenu, onDismissRequest = { showSpeedMenu = false }) {
-                                SPEED_OPTIONS.forEach { speed ->
-                                    DropdownMenuItem(
-                                        text = { Text("%.2fx".format(speed), color = if (speed == playbackSpeed) CinematicRed else Color.Unspecified) },
-                                        onClick = { playbackSpeed = speed; showSpeedMenu = false }
-                                    )
-                                }
-                            }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Color.White.copy(alpha = 0.15f))
+                                .clickable { showSpeedMenu = true }
+                                .padding(horizontal = 10.dp, vertical = 5.dp)
+                        ) {
+                            Icon(Icons.Filled.Speed, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("%.2fx".format(playbackSpeed), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                        if (showSpeedMenu) {
+                            InternalOptionPickerDialog(
+                                title = tr("Playback speed"),
+                                options = SPEED_OPTIONS.map { "%.2fx".format(it) to (it == playbackSpeed) },
+                                onSelect = { index -> playbackSpeed = SPEED_OPTIONS[index]; showSpeedMenu = false },
+                                onDismiss = { showSpeedMenu = false }
+                            )
                         }
                         Spacer(Modifier.width(10.dp))
                         Text(formatPlayerTime(duration), color = Color.White, fontSize = 12.sp)
@@ -452,6 +460,10 @@ private fun InternalPlayerSettingsDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Close"), color = CinematicRed) } }
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Close"), color = CinematicRed) } },
+        containerColor = ObsidianDark,
+        titleContentColor = TextPrimary,
+        textContentColor = TextPrimary,
+        shape = RoundedCornerShape(20.dp)
     )
 }

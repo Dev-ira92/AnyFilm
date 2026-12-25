@@ -1535,18 +1535,28 @@ fun SettingsScreen(
                         title = { Text(stringResource(R.string.select_provider), color = TextPrimary, fontWeight = FontWeight.Bold) },
                         text = {
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                // Local-only key for Catalog 4 — same string HomeScreen's catalog
+                                // picker uses. It never touches viewModel.activeProvider.
+                                val internalCatalogKey = "internal_catalog4"
                                 val providers = listOf(
                                     Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "Catalog 1", R.drawable.ic_provider_moviebox),
                                     Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "Catalog 2", R.drawable.ic_provider_anifam),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Catalog 3", R.drawable.ic_provider_castle)
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Catalog 3", R.drawable.ic_provider_castle),
+                                    Triple(internalCatalogKey, "Catalog 4", R.drawable.ic_provider_moviebox)
                                 )
+                                val isCatalog4Active = com.example.data.internal.InternalCatalogSelection.isActive
                                 providers.forEach { prov ->
-                                    val isSelected = viewModel.activeProvider == prov.first
+                                    val isSelected = if (prov.first == internalCatalogKey) isCatalog4Active
+                                        else viewModel.activeProvider == prov.first && !isCatalog4Active
                                     val isMovieBox = prov.first == com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX
                                     val isUnlocked = true
 
                                     val onSelect = {
-                                        if (isUnlocked) {
+                                        if (prov.first == internalCatalogKey) {
+                                            com.example.data.internal.InternalCatalogSelection.setActive(context, true)
+                                            showProviderDialog = false
+                                        } else if (isUnlocked) {
+                                            com.example.data.internal.InternalCatalogSelection.setActive(context, false)
                                             viewModel.switchProvider(prov.first)
                                             showProviderDialog = false
                                         } else {
