@@ -55,3 +55,10 @@
 
 # Protect SecurityGuard from being stripped
 -keep class com.example.util.SecurityGuard { *; }
+
+# Film-Hub scraper/runtime and native media engine integration.
+-keep class com.dokar.quickjs.** { *; }
+-keep class com.nuvio.engine.** { *; }
+-keep class com.euthopiar.core.** { *; }
+-keepclassmembers class com.euthopiar.core.** { *; }
+-keepattributes RuntimeVisibleAnnotations, AnnotationDefault, Signature

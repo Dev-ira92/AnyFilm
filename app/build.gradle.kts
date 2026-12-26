@@ -16,10 +16,10 @@ android {
 
   defaultConfig {
     applicationId = "com.anyfilm.app"
-    minSdk = 24
+    minSdk = 26
     targetSdk = 36
-    versionCode = 15
-    versionName = "4.10"
+    versionCode = 16
+    versionName = "4.11"
   }
 
   val keystorePropertiesFile = rootProject.file("key.properties")
@@ -61,12 +61,15 @@ android {
     abortOnError = false
   }
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
   buildFeatures {
     compose = true
     buildConfig = true
+  }
+  packaging {
+    jniLibs { useLegacyPackaging = true }
   }
 }
 
@@ -80,6 +83,9 @@ googleServices {
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+  implementation(project(":filmhub-core"))
+  // Native runtimes required by Film-Hub's JavaScript scraper and torrent engines.
+  implementation(files(rootProject.file("filmhub-core/libs/lib-nuvio-engine-android-0.1.6.aar")))
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   // implementation(libs.accompanist.permissions)
@@ -96,7 +102,12 @@ dependencies {
   implementation(libs.androidx.compose.ui.graphics)
   implementation(libs.androidx.compose.ui.tooling.preview)
   implementation(libs.androidx.core.ktx)
-  // implementation(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.datastore.preferences)
+  // Film-Hub Catalog 5 full player port
+  implementation(libs.coil3.compose)
+  implementation(libs.coil3.network.okhttp)
+  implementation(libs.haze)
+  implementation(libs.jellyfin.media3.ffmpeg.decoder)
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
