@@ -401,7 +401,7 @@ private fun FilmHubDetail(item: MediaItem, repository: ProviderRepository, viewM
                                 url = option.url,
                                 headers = option.headers,
                                 quality = option.quality,
-                                posterUrl = item.posterUrl,
+                                posterUrl = item.posterUrl ?: "",
                                 isHls = isHls
                             )
                             downloadMessage = when {
