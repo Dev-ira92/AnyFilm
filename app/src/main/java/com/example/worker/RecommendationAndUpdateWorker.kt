@@ -109,9 +109,7 @@ class RecommendationAndUpdateWorker(
 
         val prefs = PreferencesManager(applicationContext)
 
-        if (prefs.notificationsUpdateEnabled) {
-            checkAndNotifyAppUpdate(prefs)
-        }
+        // In-app/background update checking has been disabled for this build.
 
         if (prefs.notificationsRecommendationsEnabled) {
             val now = System.currentTimeMillis()
