@@ -151,6 +151,16 @@ dependencies {
 // annotations; it was originally compiled with these same suppressions.
 tasks.withType<KotlinCompile>().configureEach {
   compilerOptions {
-    freeCompilerArgs.addAll("-Xskip-metadata-version-check", "-nowarn")
+    freeCompilerArgs.addAll(
+      "-Xskip-metadata-version-check",
+      "-nowarn",
+      "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
+      "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
+      "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+      "-opt-in=androidx.compose.animation.ExperimentalAnimationApi",
+      "-opt-in=androidx.compose.ui.ExperimentalComposeUiApi",
+      "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+      "-opt-in=androidx.media3.common.util.UnstableApi"
+    )
   }
 }
