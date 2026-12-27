@@ -6,6 +6,7 @@ import java.io.File
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.kotlin.serialization)
   alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.google.services)
 }
@@ -108,6 +109,8 @@ dependencies {
   implementation(libs.coil3.network.okhttp)
   implementation(libs.haze)
   implementation(libs.jellyfin.media3.ffmpeg.decoder)
+  implementation(libs.kotlinx.serialization.json)
+  implementation(libs.media3.datasource.okhttp)
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
