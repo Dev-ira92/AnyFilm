@@ -1826,6 +1826,24 @@ class MovieViewModel(application: Application) : AndroidViewModel(application) {
         isAniFam = isAniFam
     )
 
+    fun startFilmHubDownload(
+        context: android.content.Context,
+        title: String,
+        url: String,
+        headers: Map<String, String>,
+        quality: String = "",
+        posterUrl: String = "",
+        isHls: Boolean = false
+    ): Boolean = downloadsViewModel.startFilmHubDownload(
+        context = context,
+        title = title,
+        url = url,
+        headers = headers,
+        quality = quality,
+        posterUrl = posterUrl,
+        isHls = isHls
+    )
+
     fun startDownload(
         context: android.content.Context,
         subject: MovieSubject,

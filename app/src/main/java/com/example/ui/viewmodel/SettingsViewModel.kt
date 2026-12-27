@@ -195,103 +195,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun checkForUpdates(isManualCheck: Boolean = false, onComplete: ((Boolean, String) -> Unit)? = null) {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (isManualCheck) isCheckingUpdate = true
-            try {
-                val endpoints = listOf(
-                    String(Base64.decode("aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3NvbG8xMjM0NTY4OS9BbnlGaWxtQG1haW4vdmVyc2lvbi5qc29u", Base64.DEFAULT), Charsets.UTF_8).trim(),
-                    String(Base64.decode("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3NvbG8xMjM0NTY4OS9BbnlGaWxtL21haW4vdmVyc2lvbi5qc29u", Base64.DEFAULT), Charsets.UTF_8).trim()
-                )
-
-                val client = OkHttpClient.Builder()
-                    .connectTimeout(10, TimeUnit.SECONDS)
-                    .readTimeout(10, TimeUnit.SECONDS)
-                    .build()
-
-                var bodyString: String? = null
-                for (targetUrl in endpoints) {
-                    try {
-                        val finalUrl = if (targetUrl.contains("jsdelivr")) "$targetUrl?t=${System.currentTimeMillis()}" else targetUrl
-                        val request = Request.Builder()
-                            .url(finalUrl)
-                            .header("User-Agent", "AnyFilmApp")
-                            .header("Cache-Control", "no-cache")
-                            .build()
-
-                        val response = client.newCall(request).execute()
-                        if (response.isSuccessful) {
-                            bodyString = response.body?.string()
-                            if (!bodyString.isNullOrBlank()) break
-                        }
-                    } catch (_: Exception) {}
-                }
-
-                if (!bodyString.isNullOrBlank()) {
-                    val json = JSONObject(bodyString)
-                    val remoteVersionName = json.optString("versionName", "").trim()
-                    val remoteVersionCode = json.optInt("versionCode", 0)
-                    val forceUpdate = json.optBoolean("forceUpdate", false)
-                    val changelog = json.optString("changelog", "").trim()
-                    val downloadUrl = json.optString("downloadUrl", "").trim()
-
-                    val currentVersionCode = try {
-                        val pInfo = getApplication<Application>().packageManager.getPackageInfo(getApplication<Application>().packageName, 0)
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode.toInt() else pInfo.versionCode
-                    } catch (_: Exception) { 2 }
-
-                    val currentVersionName = try {
-                        getApplication<Application>().packageManager.getPackageInfo(getApplication<Application>().packageName, 0).versionName ?: "2.0"
-                    } catch (_: Exception) { "2.0" }
-
-                    val hasNewerVersion = (remoteVersionCode > currentVersionCode) || isVersionGreater(remoteVersionName, currentVersionName)
-
-                    if (hasNewerVersion && downloadUrl.isNotEmpty()) {
-                        @Suppress("DEPRECATION")
-                        val prefsManager = android.preference.PreferenceManager.getDefaultSharedPreferences(getApplication<Application>())
-                        val lastDismissedMillis = prefsManager.getLong("last_update_dismissed_timestamp", 0L)
-                        val fiveDaysMillis = 5L * 24 * 60 * 60 * 1000
-                        val isCooldownPassed = (System.currentTimeMillis() - lastDismissedMillis) >= fiveDaysMillis
-
-                        if (forceUpdate || isManualCheck || isCooldownPassed) {
-                            withContext(Dispatchers.Main) {
-                                availableUpdateInfo = AppUpdateInfo(
-                                    latestVersionName = remoteVersionName.ifEmpty { "v$remoteVersionCode" },
-                                    latestVersionCode = remoteVersionCode,
-                                    changelog = changelog,
-                                    downloadUrl = downloadUrl,
-                                    isForceUpdate = forceUpdate
-                                )
-                                onComplete?.invoke(true, "New update v$remoteVersionName available!")
-                            }
-                        } else {
-                            withContext(Dispatchers.Main) {
-                                if (isManualCheck) {
-                                    onComplete?.invoke(true, "New update v$remoteVersionName available!")
-                                }
-                            }
-                        }
-                    } else {
-                        withContext(Dispatchers.Main) {
-                            if (isManualCheck) {
-                                onComplete?.invoke(false, "You are using the latest version ($currentVersionName)")
-                            }
-                        }
-                    }
-                } else {
-                    withContext(Dispatchers.Main) {
-                        if (isManualCheck) onComplete?.invoke(false, "Unable to reach update server. Check your internet connection.")
-                    }
-                }
-            } catch (_: Exception) {
-                withContext(Dispatchers.Main) {
-                    if (isManualCheck) onComplete?.invoke(false, "Unable to reach update server. Check your internet connection.")
-                }
-            } finally {
-                withContext(Dispatchers.Main) {
-                    isCheckingUpdate = false
-                }
-            }
-        }
+        // In-app update checking/forced update has been disabled for this build.
+        availableUpdateInfo = null
+        onComplete?.invoke(false, "Update checks are disabled in this build.")
     }
 
     private fun isVersionGreater(remote: String, local: String): Boolean {
@@ -309,71 +215,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun downloadAndInstallUpdate(context: Context, downloadUrl: String) {
-        if (isDownloadingUpdate) return
-        isDownloadingUpdate = true
-        updateDownloadProgress = 0
-        updateStatusMessage = "Connecting..."
-
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val client = OkHttpClient.Builder()
-                    .followRedirects(true)
-                    .followSslRedirects(true)
-                    .build()
-
-                val request = Request.Builder()
-                    .url(downloadUrl)
-                    .header("User-Agent", "AnyFilmApp")
-                    .build()
-
-                val response = client.newCall(request).execute()
-                if (!response.isSuccessful) {
-                    withContext(Dispatchers.Main) {
-                        isDownloadingUpdate = false
-                        Toast.makeText(context, "Download failed: HTTP ${response.code}", Toast.LENGTH_SHORT).show()
-                    }
-                    return@launch
-                }
-
-                val body = response.body ?: throw Exception("Empty response body")
-                val contentLength = body.contentLength()
-                val cacheDir = context.externalCacheDir ?: context.cacheDir
-                val apkFile = File(cacheDir, "update.apk")
-                if (apkFile.exists()) apkFile.delete()
-
-                val inputStream = body.byteStream()
-                val outputStream = FileOutputStream(apkFile)
-                val buffer = ByteArray(8 * 1024)
-                var bytesRead: Int
-                var totalBytesRead: Long = 0
-
-                while (inputStream.read(buffer).also { bytesRead = it } != -1) {
-                    outputStream.write(buffer, 0, bytesRead)
-                    totalBytesRead += bytesRead
-                    if (contentLength > 0) {
-                        val progress = ((totalBytesRead * 100) / contentLength).toInt()
-                        withContext(Dispatchers.Main) {
-                            updateDownloadProgress = progress
-                            updateStatusMessage = "$progress%"
-                        }
-                    }
-                }
-                outputStream.flush()
-                outputStream.close()
-                inputStream.close()
-
-                withContext(Dispatchers.Main) {
-                    isDownloadingUpdate = false
-                    updateStatusMessage = "Ready to install"
-                    installApk(context, apkFile)
-                }
-            } catch (_: Exception) {
-                withContext(Dispatchers.Main) {
-                    isDownloadingUpdate = false
-                    Toast.makeText(context, "Update download failed. Check your internet connection.", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
+        // In-app update downloading/installing has been disabled for this build.
+        updateStatusMessage = "Update checks are disabled in this build."
     }
 
     private fun installApk(context: Context, apkFile: File) {

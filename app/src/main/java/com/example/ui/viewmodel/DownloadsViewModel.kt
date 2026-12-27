@@ -301,7 +301,7 @@ class DownloadsViewModel(application: Application) : AndroidViewModel(applicatio
                     .flatMap { dir ->
                         dir.walkTopDown()
                             .maxDepth(4)
-                            .filter { it.isFile && it.extension.equals("mp4", ignoreCase = true) }
+                            .filter { it.isFile && it.extension.lowercase() in setOf("mp4", "ts") }
                             .toList()
                     }
                     .distinctBy { it.absolutePath }
@@ -1046,6 +1046,77 @@ class DownloadsViewModel(application: Application) : AndroidViewModel(applicatio
         } else {
             startDirectMp4Download(context, subject, cleanTitle, streamUrl, cookies, subtitles)
         }
+    }
+
+    /**
+     * Entry point for Catalog 5 (Film-Hub). It deliberately routes supported HTTP direct and
+     * HLS sources through the same resumable in-app engines used by the main downloader.
+     * DASH and P2P are rejected by the caller until their dedicated download pipelines exist.
+     */
+    fun startFilmHubDownload(
+        context: Context,
+        title: String,
+        url: String,
+        headers: Map<String, String>,
+        quality: String = "",
+        posterUrl: String = "",
+        isHls: Boolean = false
+    ): Boolean {
+        if (!ensureStorageAccess(context)) return false
+        val parsed = runCatching { android.net.Uri.parse(url) }.getOrNull() ?: return false
+        if ((parsed.scheme != "http" && parsed.scheme != "https") || url.isBlank()) return false
+        if (url.contains(".mpd", ignoreCase = true)) return false
+
+        val downloadId = nextInAppDownloadId.incrementAndGet()
+        val cleanTitle = title.trim().replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            .trim('_').ifBlank { "filmhub_$downloadId" }
+        val qualitySuffix = quality.trim().replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            .takeIf { it.isNotBlank() }
+        val baseName = listOfNotNull(cleanTitle, qualitySuffix).joinToString("_").take(110)
+        val showDir = File(getDownloadStorageDir(context), "Film-Hub")
+        val itemDir = File(showDir, cleanTitle.take(100))
+        if (!itemDir.exists() && !itemDir.mkdirs()) return false
+
+        val kind = if (isHls || url.contains(".m3u8", ignoreCase = true)) "hls" else "direct"
+        // The current HLS engine concatenates MPEG-TS media segments; do not mislabel that
+        // byte stream as MP4. fMP4 playlists with EXT-X-MAP need a separate init-segment path.
+        val outputExtension = if (kind == "hls") "ts" else "mp4"
+        var suffix = 1
+        var fileStem = baseName
+        var targetFile = File(itemDir, "$fileStem.$outputExtension")
+        while (targetFile.exists() || File(itemDir, "$fileStem.$outputExtension.part").exists()) {
+            suffix++
+            fileStem = "${baseName}_$suffix"
+            targetFile = File(itemDir, "$fileStem.$outputExtension")
+        }
+        val outputPartFile = File(itemDir, "$fileStem.$outputExtension.part")
+        inAppPartFiles[downloadId] = outputPartFile
+
+        val requestHeaders = headers.toMutableMap().apply {
+            if (keys.none { it.equals("User-Agent", ignoreCase = true) }) {
+                put("User-Agent", defaultDownloadUserAgent(url))
+            }
+        }
+        persistJobRow(
+            downloadId = downloadId,
+            title = title,
+            url = url,
+            headers = requestHeaders,
+            targetFile = targetFile,
+            partFile = outputPartFile,
+            kind = kind,
+            state = "RUNNING",
+            downloadedBytes = 0L,
+            quality = quality,
+            posterUrl = posterUrl
+        )
+
+        if (kind == "hls") {
+            launchHlsWork(context, downloadId, title, url, requestHeaders, targetFile, outputPartFile, posterUrl, quality)
+        } else {
+            launchDirectWork(context, downloadId, title, url, requestHeaders, targetFile, outputPartFile, posterUrl)
+        }
+        return true
     }
 
     fun startDirectMp4Download(
