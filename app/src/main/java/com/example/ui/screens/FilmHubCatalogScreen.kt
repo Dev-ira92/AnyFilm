@@ -162,16 +162,6 @@ fun FilmHubCatalogScreen(onBack: () -> Unit, viewModel: MovieViewModel) {
             onManageSources = { showSourcesManager = true },
             onOpen = { route = FilmHubRoute.Detail(it) }
         )
-        if (showSourcesManager) {
-            FilmHubSourcesManagerDialog(
-                addonRepository = addonRepository,
-                pluginStorage = pluginStorage,
-                addonsState = addonsState.addons,
-                pluginRepositories = pluginRepositories,
-                pluginCount = pluginScrapers.size,
-                onDismiss = { showSourcesManager = false; loadHome() }
-            )
-        }
         is FilmHubRoute.Detail -> FilmHubDetail(
             item = current.item,
             repository = providerRepository,
@@ -189,6 +179,17 @@ fun FilmHubCatalogScreen(onBack: () -> Unit, viewModel: MovieViewModel) {
             initialSeason = current.episode?.seasonNumber,
             initialEpisode = current.episode?.episodeNumber,
             onBack = { route = FilmHubRoute.Detail(current.item) }
+        )
+    }
+
+    if (showSourcesManager) {
+        FilmHubSourcesManagerDialog(
+            addonRepository = addonRepository,
+            pluginStorage = pluginStorage,
+            addonsState = addonsState.addons,
+            pluginRepositories = pluginRepositories,
+            pluginCount = pluginScrapers.size,
+            onDismiss = { showSourcesManager = false; loadHome() }
         )
     }
 }
