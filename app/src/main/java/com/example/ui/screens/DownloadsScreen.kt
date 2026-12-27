@@ -760,7 +760,7 @@ fun DownloadScreen(viewModel: MovieViewModel) {
                     .flatMap { dir ->
                         dir.walkTopDown()
                             .maxDepth(4)
-                            .filter { it.isFile && it.extension.equals("mp4", ignoreCase = true) }
+                            .filter { it.isFile && it.extension.lowercase() in setOf("mp4", "ts") }
                             .toList()
                     }
                     .distinctBy { it.absolutePath }

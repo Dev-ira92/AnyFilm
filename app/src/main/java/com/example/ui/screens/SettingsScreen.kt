@@ -460,6 +460,7 @@ fun SettingsScreen(
                                     Text(
                                         text = when {
                                             viewModel.isMusic -> "Music"
+                                            com.example.data.filmhub.FilmHubCatalogSelection.isActive -> "Catalog 5 · Film-Hub"
                                             viewModel.isMxPlayer -> "Catalog 4"
                                             viewModel.isCastle -> "Catalog 3"
                                             viewModel.isAniFam -> "Catalog 2"
@@ -1538,25 +1539,37 @@ fun SettingsScreen(
                                 // Local-only key for Catalog 4 — same string HomeScreen's catalog
                                 // picker uses. It never touches viewModel.activeProvider.
                                 val internalCatalogKey = "internal_catalog4"
+                                val filmHubCatalogKey = "filmhub_catalog5"
                                 val providers = listOf(
                                     Triple(com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX, "Catalog 1", R.drawable.ic_provider_moviebox),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "Catalog 2", R.drawable.ic_provider_anifam),
-                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Catalog 3", R.drawable.ic_provider_castle),
-                                    Triple(internalCatalogKey, "Catalog 4", R.drawable.ic_provider_moviebox)
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_ANIFAM, "Catalog 2", R.drawable.ic_provider_moviebox),
+                                    Triple(com.example.data.preferences.PreferencesManager.PROVIDER_CASTLE, "Catalog 3", R.drawable.ic_provider_moviebox),
+                                    Triple(internalCatalogKey, "Catalog 4", R.drawable.ic_provider_moviebox),
+                                    Triple(filmHubCatalogKey, "Catalog 5 · Film-Hub", R.drawable.ic_provider_moviebox)
                                 )
                                 val isCatalog4Active = com.example.data.internal.InternalCatalogSelection.isActive
+                                val isCatalog5Active = com.example.data.filmhub.FilmHubCatalogSelection.isActive
                                 providers.forEach { prov ->
-                                    val isSelected = if (prov.first == internalCatalogKey) isCatalog4Active
-                                        else viewModel.activeProvider == prov.first && !isCatalog4Active
+                                    val isSelected = when (prov.first) {
+                                        internalCatalogKey -> isCatalog4Active
+                                        filmHubCatalogKey -> isCatalog5Active
+                                        else -> viewModel.activeProvider == prov.first && !isCatalog4Active && !isCatalog5Active
+                                    }
                                     val isMovieBox = prov.first == com.example.data.preferences.PreferencesManager.PROVIDER_MOVIEBOX
                                     val isUnlocked = true
 
                                     val onSelect = {
                                         if (prov.first == internalCatalogKey) {
+                                            com.example.data.filmhub.FilmHubCatalogSelection.setActive(context, false)
                                             com.example.data.internal.InternalCatalogSelection.setActive(context, true)
+                                            showProviderDialog = false
+                                        } else if (prov.first == filmHubCatalogKey) {
+                                            com.example.data.internal.InternalCatalogSelection.setActive(context, false)
+                                            com.example.data.filmhub.FilmHubCatalogSelection.setActive(context, true)
                                             showProviderDialog = false
                                         } else if (isUnlocked) {
                                             com.example.data.internal.InternalCatalogSelection.setActive(context, false)
+                                            com.example.data.filmhub.FilmHubCatalogSelection.setActive(context, false)
                                             viewModel.switchProvider(prov.first)
                                             showProviderDialog = false
                                         } else {

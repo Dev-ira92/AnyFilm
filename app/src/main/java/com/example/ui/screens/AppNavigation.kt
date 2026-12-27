@@ -940,7 +940,7 @@ fun MainContent(viewModel: MovieViewModel) {
         }
         Scaffold(
             bottomBar = {
-                if (!showMusicShell && viewModel.playInfo == null && viewModel.playingDownloadedFile == null && !viewModel.isLiveTvPlaying && !com.example.data.internal.InternalCatalogSelection.isPlaying) {
+                if (!showMusicShell && viewModel.playInfo == null && viewModel.playingDownloadedFile == null && !viewModel.isLiveTvPlaying && !com.example.data.internal.InternalCatalogSelection.isPlaying && !com.example.data.filmhub.FilmHubCatalogSelection.isPlaying) {
                     NavigationBar(
                         containerColor = ObsidianDark,
                         tonalElevation = 8.dp

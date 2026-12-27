@@ -74,8 +74,12 @@ fun HomeScreen(viewModel: MovieViewModel) {
     val internalCatalogContext = LocalContext.current
     // Shared with Settings' "Manage Providers" and the Search tab's catalog picker, and
     // persisted, so Catalog 4 stays selected across tab switches and app restarts.
-    LaunchedEffect(Unit) { com.example.data.internal.InternalCatalogSelection.ensureLoaded(internalCatalogContext) }
+    LaunchedEffect(Unit) {
+        com.example.data.internal.InternalCatalogSelection.ensureLoaded(internalCatalogContext)
+        com.example.data.filmhub.FilmHubCatalogSelection.ensureLoaded(internalCatalogContext)
+    }
     val showInternalCatalog = com.example.data.internal.InternalCatalogSelection.isActive
+    val showFilmHubCatalog = com.example.data.filmhub.FilmHubCatalogSelection.isActive
 
     val validSections = remember(categorySections) {
         categorySections.filter { sec ->
@@ -126,7 +130,9 @@ fun HomeScreen(viewModel: MovieViewModel) {
     val homeMoreSections = homeRows.second
     val homeVisibleSections = if (showMoreRows) homeRows.first + homeRows.second else homeRows.first
 
-    if (showInternalCatalog) {
+    if (showFilmHubCatalog) {
+        FilmHubCatalogScreen(onBack = { com.example.data.filmhub.FilmHubCatalogSelection.setActive(internalCatalogContext, false) }, viewModel = viewModel)
+    } else if (showInternalCatalog) {
         InternalCatalogScreen(onBack = { com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, false) })
     } else if (selectedCatalogSection != null) {
         AllCatalogScreen(
@@ -155,17 +161,19 @@ fun HomeScreen(viewModel: MovieViewModel) {
                 // Local-only key for Catalog 4: it never touches viewModel.activeProvider /
                 // switchProvider, so it can't disturb the MovieBox/AniFam/Castle pipeline.
                 val internalCatalogKey = "internal_catalog4"
-                // Add new catalogs here; the popup scrolls when the list grows
+                val filmHubCatalogKey = "filmhub_catalog5"
+                // Local catalog keys never mutate the legacy provider pipeline.
                 val catalogs = listOf(
                     prefsClass.PROVIDER_MOVIEBOX to "Catalog 1",
                     prefsClass.PROVIDER_ANIFAM to "Catalog 2",
                     prefsClass.PROVIDER_CASTLE to "Catalog 3",
-                    internalCatalogKey to "Catalog 4"
+                    internalCatalogKey to "Catalog 4",
+                    filmHubCatalogKey to "Catalog 5 · Film-Hub"
                 )
-                val current = if (showInternalCatalog) {
-                    internalCatalogKey to "Catalog 4"
-                } else {
-                    catalogs.firstOrNull { it.first == viewModel.activeProvider } ?: catalogs.first()
+                val current = when {
+                    showFilmHubCatalog -> filmHubCatalogKey to "Catalog 5 · Film-Hub"
+                    showInternalCatalog -> internalCatalogKey to "Catalog 4"
+                    else -> catalogs.firstOrNull { it.first == viewModel.activeProvider } ?: catalogs.first()
                 }
 
                 Row(
@@ -214,11 +222,20 @@ fun HomeScreen(viewModel: MovieViewModel) {
                                             .background(if (selected) CinematicRed else Color.White.copy(alpha = 0.06f))
                                             .clickable {
                                                 showCatalogs = false
-                                                if (key == internalCatalogKey) {
-                                                    com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, true)
-                                                } else {
-                                                    com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, false)
-                                                    if (!selected) viewModel.switchProvider(key)
+                                                when (key) {
+                                                    internalCatalogKey -> {
+                                                        com.example.data.filmhub.FilmHubCatalogSelection.setActive(internalCatalogContext, false)
+                                                        com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, true)
+                                                    }
+                                                    filmHubCatalogKey -> {
+                                                        com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, false)
+                                                        com.example.data.filmhub.FilmHubCatalogSelection.setActive(internalCatalogContext, true)
+                                                    }
+                                                    else -> {
+                                                        com.example.data.internal.InternalCatalogSelection.setActive(internalCatalogContext, false)
+                                                        com.example.data.filmhub.FilmHubCatalogSelection.setActive(internalCatalogContext, false)
+                                                        if (!selected) viewModel.switchProvider(key)
+                                                    }
                                                 }
                                             }
                                             .padding(horizontal = 16.dp, vertical = 14.dp),
