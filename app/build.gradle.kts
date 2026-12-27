@@ -2,6 +2,7 @@ import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesS
 import java.util.Properties
 import java.io.FileInputStream
 import java.io.File
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
   alias(libs.plugins.android.application)
@@ -144,4 +145,12 @@ dependencies {
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
   testImplementation("org.json:json:20240303")
+}
+
+// Film-Hub's player package relies on several Compose experimental APIs without local @OptIn
+// annotations; it was originally compiled with these same suppressions.
+tasks.withType<KotlinCompile>().configureEach {
+  compilerOptions {
+    freeCompilerArgs.addAll("-Xskip-metadata-version-check", "-nowarn")
+  }
 }
