@@ -183,14 +183,20 @@ fun FilmHubCatalogScreen(onBack: () -> Unit, viewModel: MovieViewModel) {
     }
 
     if (showSourcesManager) {
-        FilmHubSourcesManagerDialog(
-            addonRepository = addonRepository,
-            pluginStorage = pluginStorage,
-            addonsState = addonsState.addons,
-            pluginRepositories = pluginRepositories,
-            pluginCount = pluginScrapers.size,
-            onDismiss = { showSourcesManager = false; loadHome() }
-        )
+        // The full, unmodified Film-Hub "Plugins & Scrapers" settings page (repositories,
+        // marketplace, installed addons, live tester, priority ordering) rather than the
+        // lightweight dialog, as requested.
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { showSourcesManager = false; loadHome() },
+            properties = androidx.compose.ui.window.DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
+        ) {
+            com.euthopiar.ui.settings.pages.PluginsSettingsPage(
+                onBack = { showSourcesManager = false; loadHome() }
+            )
+        }
     }
 }
 
